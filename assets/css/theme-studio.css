@@ -19,7 +19,7 @@
 /* On the picture's own box, so the pool follows it at every size and stays off the words */
 [data-theme="dark"] .st-brothers-art { background: radial-gradient(50% 54% at 50% 55%, #57ACD6, transparent 100%); }
 [data-theme="dark"] .st-rates { background-image: radial-gradient(25% 62% at 25% 56%, #57ACD6, transparent 100%); }
-[data-theme="dark"] .studio .st-links a { color: var(--pine-950); }
+[data-theme="dark"] .studio :is(.st-links a, .st-try .link-arrow) { color: var(--pine-950); }
 [data-theme="dark"] .studio .st-btn-line:hover { background: #fff; color: #00132B; }
 [data-theme="dark"] .st-flow .flow-step::before { background: #1C6188; color: #fff; box-shadow: 0 0 0 8px var(--paper); }
 /* The phone in the picture is painted light, so its words stay dark */
@@ -36,7 +36,5 @@
   [data-theme="dark"] .studio-door { background: radial-gradient(75% 40% at 50% 80%, #5DB4DE, transparent 100%) #1C6188; }
 }
 
-/* The room picker: cards go dark; each room's stage keeps its own colours */
-[data-theme="dark"] .st-room-card { background: var(--surface); }
-[data-theme="dark"] :is(.st-room-card span, .st-thanks span) { color: var(--body); }
-[data-theme="dark"] .studio .st-stage-title { color: var(--room-ink); }
+/* Service pages: the pool sits on the picture's own box */
+[data-theme="dark"] .sv-head-inner > img { background: radial-gradient(50% 50% at 50% 54%, #57ACD6, transparent 100%); }
