@@ -66,10 +66,12 @@
 .st-stage-kicker {
   margin: 0 0 6px; text-transform: uppercase; letter-spacing: .14em;
   font: 700 .72rem/1 var(--f-body, sans-serif);
-  color: var(--room-accent);
+  color: var(--room-kicker, var(--room-accent));
 }
-.st-stage-title {
-  margin: 0 0 10px; font: var(--room-title-weight, 900) clamp(1.8rem, 4vw, 2.7rem)/1.05 var(--room-title-font, var(--f-head, sans-serif));
+/* .studio h3 in studios.css forces pine-950; win it back per room */
+.studio .st-stage-title {
+  margin: 0 0 10px; color: var(--room-ink);
+  font: var(--room-title-weight, 900) clamp(1.8rem, 4vw, 2.7rem)/1.05 var(--room-title-font, var(--f-head, sans-serif));
   letter-spacing: var(--room-title-spacing, -.02em);
 }
 .st-stage-desc { margin: 0 0 18px; font-size: 1.02rem; line-height: 1.5; color: var(--room-ink-soft, var(--room-ink)); }
@@ -106,6 +108,7 @@
   --room-ink:#24331f; --room-ink-soft:#44543b; --room-accent:#2f8f6a;
   --room-swatch-radius:12px;
   --sw1:#3f8f5a; --sw2:#5a4632; --sw3:#2f8f7a;
+  --room-kicker:#1d6b49;
 }
 .st-stage[data-room="tokyo"] {
   --room-bg: linear-gradient(165deg, #0c1230 0%, #151b44 55%, #0a0f28 100%);
@@ -119,12 +122,14 @@
   --room-title-font: Georgia, "Times New Roman", serif; --room-title-weight:700;
   --room-swatch-radius:10px;
   --sw1:#e4852f; --sw2:#3c7a43; --sw3:#fbe2b0;
+  --room-kicker:#9a4f12;
 }
 .st-stage[data-room="meadow"] {
   --room-bg: linear-gradient(160deg, #eaf6ea 0%, #dff0fb 100%);
   --room-ink:#223a2a; --room-ink-soft:#44614c; --room-accent:#3f9e5a;
   --room-swatch-radius:99px;
   --sw1:#7cc36b; --sw2:#74b7e8; --sw3:#e86aa0;
+  --room-kicker:#2a6f40;
 }
 .st-stage[data-room="racing"] {
   --room-bg: linear-gradient(120deg, #0a0c12 0%, #12161f 100%);
