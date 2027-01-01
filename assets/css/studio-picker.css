@@ -1,0 +1,29 @@
+/* ==========================================================================
+   The theme picker on studios.html, and the small "theme is on" bar that the
+   other Studio pages show. Built by studio-rooms.js.
+   ========================================================================== */
+.room-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; }
+.room-card {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 2px;
+  min-height: 168px; padding: 18px; border: 0; border-radius: 20px; cursor: pointer; text-align: left;
+  background: var(--rm-page); box-shadow: 0 0 0 1px rgba(0,19,43,.25); color: var(--rm-body);
+  font: 500 1rem/1.35 var(--f-body); transition: transform .25s var(--ease-out);
+}
+.room-card::before, .room-card::after { content: ''; position: absolute; top: 18px; height: 30px; }
+.room-card::before { left: 18px; width: 64px; background: var(--rm-panel); box-shadow: var(--rm-edge); border-radius: min(var(--rm-r), 10px); }
+.room-card::after { left: 94px; width: 46px; background: var(--rm-btn); border-radius: var(--rm-br); }
+.room-card b { font: var(--rm-hw) 1.3rem/1.15 var(--rm-head); letter-spacing: var(--rm-ls); text-transform: var(--rm-case); color: var(--rm-ink); }
+.room-card:hover { transform: translateY(-4px); }
+.room-card:focus-visible { outline: 3px solid var(--st-link); outline-offset: 4px; }
+.room-card[aria-pressed="true"] { outline: 4px solid var(--pine-950); outline-offset: 4px; }
+.room-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 28px; }
+.room-tools p { margin: 0 auto 0 0; max-width: 60ch; }
+.room-tools button, .room-bar button, .room-bar a {
+  min-height: 46px; padding: 10px 20px; border: 2px solid currentColor; border-radius: 999px; background: none; cursor: pointer;
+  font: 700 1rem/1.2 var(--f-body); color: var(--pine-950); text-decoration: none; display: inline-flex; align-items: center;
+}
+.room-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px 22px; margin-bottom: clamp(48px, 6vw, 80px); }
+.room-bar p { margin: 0 auto 0 0; color: inherit; }
+.st-try { margin: 14px 0 0; }
+@media (max-width: 920px) { .room-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (max-width: 640px) { .room-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; } .room-card { min-height: 158px; padding: 14px; } .room-card b { font-size: 1.15rem; } .room-card::before { left: 14px; top: 14px; } .room-card::after { left: 90px; top: 14px; } .room-tools p { margin: 0; } }

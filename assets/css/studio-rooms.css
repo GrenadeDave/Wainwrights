@@ -1,212 +1,109 @@
-/* File: assets/css/studio-rooms.css
-   Studios "rooms" showcase: six selectable theme moods, each a contained
-   live preview inside one stage panel. Client-side only, no backend.
-   Ported from Bryan's handoff (section 3.15). Motion is transform/opacity
-   only and is dropped for reduced-motion and when the stage is paused. */
+/* ==========================================================================
+   The twelve Studio themes: colours and materials only, one block each.
+   Used twice: on <html data-room> to dress the whole page, and on each picker
+   card as its own preview. studio-skin.css decides where the colours go.
 
-.st-rooms { margin-top: 28px; }
-
-/* ---- theme picker cards ---- */
-.st-room-pick {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 10px;
-  margin-bottom: 18px;
-}
-.st-room-card {
-  display: flex; flex-direction: column; gap: 3px;
-  padding: 12px 12px;
-  border: 1.5px solid var(--line, #d8e6ef);
-  border-radius: 14px;
-  background: var(--white, #fff);
-  font: 700 .95rem/1.1 var(--f-head, sans-serif);
-  color: var(--pine-950, #15323a);
-  text-align: left;
-  cursor: pointer;
-  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
-}
-.st-room-card span {
-  font: 600 .72rem/1.2 var(--f-body, sans-serif);
-  color: var(--pine-700, #3c6472);
-}
-/* each card shows its own room colours as a left edge */
-.st-room-card::before {
-  content: ""; display: block; height: 6px; width: 34px;
-  border-radius: 99px; margin-bottom: 4px;
-  background: linear-gradient(90deg, var(--rc-a), var(--rc-b));
-}
-.st-room-card:hover { transform: translateY(-2px); border-color: var(--rc-a); }
-.st-room-card[aria-pressed="true"] {
-  border-color: var(--rc-a);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rc-a) 30%, transparent);
-}
-.st-room-card[data-pick="hacker"] { --rc-a:#1fd65f; --rc-b:#0a3b1c; }
-.st-room-card[data-pick="nature"] { --rc-a:#3f8f5a; --rc-b:#2f8f7a; }
-.st-room-card[data-pick="tokyo"]  { --rc-a:#ff4fd8; --rc-b:#38e8ff; }
-.st-room-card[data-pick="citrus"] { --rc-a:#e4852f; --rc-b:#3c7a43; }
-.st-room-card[data-pick="meadow"] { --rc-a:#7cc36b; --rc-b:#74b7e8; }
-.st-room-card[data-pick="racing"] { --rc-a:#00e5ff; --rc-b:#ff2db7; }
-
-/* ---- the live stage ---- */
-.st-stage {
-  position: relative;
-  overflow: hidden;
-  min-height: 340px;
-  border-radius: var(--st-r, 28px);
-  display: grid;
-  align-items: center;
-  padding: clamp(28px, 4vw, 52px);
-  color: var(--room-ink);
-  background: var(--room-bg);
-  transition: background .5s ease, color .5s ease;
-  isolation: isolate;
-}
-.st-scene { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.st-stage-ui { position: relative; z-index: 2; max-width: 30rem; }
-.st-stage-kicker {
-  margin: 0 0 6px; text-transform: uppercase; letter-spacing: .14em;
-  font: 700 .72rem/1 var(--f-body, sans-serif);
-  color: var(--room-kicker, var(--room-accent));
-}
-/* .studio h3 in studios.css forces pine-950; win it back per room */
-.studio .st-stage-title {
-  margin: 0 0 10px; color: var(--room-ink);
-  font: var(--room-title-weight, 900) clamp(1.8rem, 4vw, 2.7rem)/1.05 var(--room-title-font, var(--f-head, sans-serif));
-  letter-spacing: var(--room-title-spacing, -.02em);
-}
-.st-stage-desc { margin: 0 0 18px; font-size: 1.02rem; line-height: 1.5; color: var(--room-ink-soft, var(--room-ink)); }
-.st-stage-swatches { display: flex; gap: 8px; }
-.st-stage-swatches i {
-  width: 30px; height: 30px; border-radius: var(--room-swatch-radius, 8px);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.18);
+   --rm-page   the background of the whole page     --rm-solid  its plain colour
+   --rm-ink/body/link   text that sits on the page
+   --rm-panel  cards    --rm-p-ink/body/link   text that sits on cards
+   Check contrast after a change: two kinds of ground, two sets of text.
+   ========================================================================== */
+[data-room], .room-card {
+  --rm-head: var(--f-head); --rm-hw: 800; --rm-ls: -.025em; --rm-case: none;
+  --rm-r: 24px; --rm-br: 999px; --rm-edge: 0 0 0 1px var(--rm-line); --rm-blur: none;
+  --rm-p-ink: var(--rm-ink); --rm-p-body: var(--rm-body); --rm-p-link: var(--rm-link); --rm-p-line: var(--rm-line);
+  --rm-rim: none; --rm-mode: light;
 }
 
-/* pause / play motion */
-.st-motion-toggle {
-  position: absolute; z-index: 3; right: 14px; bottom: 14px;
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 7px 12px; border-radius: 99px;
-  border: 1px solid color-mix(in srgb, var(--room-ink) 35%, transparent);
-  background: color-mix(in srgb, var(--room-bg) 70%, transparent);
-  color: var(--room-ink); font: 600 .8rem/1 var(--f-body, sans-serif);
-  cursor: pointer; backdrop-filter: none;
+/* ---- From Bryan's studio ------------------------------------------------ */
+:is(html, .room-card)[data-room="hacker"] {
+  --rm-solid: #050B07; --rm-page: radial-gradient(90% 70% at 80% 0%, #0D2A18, transparent 70%), repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px), #050B07;
+  --rm-ink: #C9FFDD; --rm-body: #9BE3B5; --rm-link: #3DF07E; --rm-line: #1C5A35;
+  --rm-panel: #08150D; --rm-btn: #27D968; --rm-btn-ink: #03160A; --rm-foot: #020503; --rm-bar: rgba(5,11,7,.94);
+  --rm-head: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; --rm-hw: 700; --rm-ls: -.05em;
+  --rm-r: 2px; --rm-br: 2px; --rm-mode: dark;
+  --rm-rim: drop-shadow(0 0 1px #3DF07E) drop-shadow(0 0 14px rgba(61,240,126,.55));
 }
-.st-note-small { margin: 12px 2px 0; font-size: .82rem; color: var(--muted, #5a6b74); }
-
-/* ============================================================
-   ROOM PALETTES  (data-room on .st-stage)
-   ============================================================ */
-.st-stage[data-room="hacker"] {
-  --room-bg: radial-gradient(120% 120% at 80% -10%, #0e2417 0%, #060a07 60%);
-  --room-ink:#c9ffe0; --room-ink-soft:#8fe6b0; --room-accent:#1fd65f;
-  --room-title-font: ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --room-title-weight:800; --room-title-spacing:-.01em; --room-swatch-radius:4px;
-  --sw1:#1fd65f; --sw2:#0a3b1c; --sw3:#061007;
+:is(html, .room-card)[data-room="nature"] {
+  --rm-solid: #EEF0E0; --rm-page: radial-gradient(40% 34% at 18% 12%, rgba(255,248,205,.95), transparent), radial-gradient(46% 40% at 84% 34%, rgba(190,216,168,.75), transparent), radial-gradient(60% 50% at 40% 96%, rgba(168,203,160,.7), transparent), #EEF0E0;
+  --rm-ink: #1F3320; --rm-body: #374A33; --rm-link: #1C5F45; --rm-line: #B9C8A2;
+  --rm-panel: #FAF7EA; --rm-btn: #2C6A3F; --rm-btn-ink: #fff; --rm-foot: #17291A; --rm-bar: rgba(244,244,230,.94);
+  --rm-head: 'Bitter', Georgia, serif; --rm-hw: 700; --rm-r: 36px;
 }
-.st-stage[data-room="nature"] {
-  --room-bg: linear-gradient(160deg, #f3efe2 0%, #e7ecd8 100%);
-  --room-ink:#24331f; --room-ink-soft:#44543b; --room-accent:#2f8f6a;
-  --room-swatch-radius:12px;
-  --sw1:#3f8f5a; --sw2:#5a4632; --sw3:#2f8f7a;
-  --room-kicker:#1d6b49;
+:is(html, .room-card)[data-room="tokyo"] {
+  --rm-solid: #0B1030; --rm-page: radial-gradient(46% 40% at 90% 6%, rgba(255,79,216,.34), transparent), radial-gradient(44% 46% at 4% 76%, rgba(30,160,215,.32), transparent), linear-gradient(170deg, #10163F, #090D26);
+  --rm-ink: #F2F0FF; --rm-body: #C5CAEE; --rm-link: #5FE8FF; --rm-line: #46509B;
+  --rm-panel: #141B48; --rm-btn: #FF62DB; --rm-btn-ink: #24062A; --rm-foot: #060919; --rm-bar: rgba(13,18,52,.95);
+  --rm-head: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', var(--f-head); --rm-hw: 800; --rm-r: 18px; --rm-mode: dark;
+  --rm-edge: 0 0 0 1px #FF62DB, 0 0 26px rgba(255,98,219,.28);
+  --rm-rim: drop-shadow(0 0 1px #5FE8FF) drop-shadow(0 0 16px rgba(95,232,255,.6));
 }
-.st-stage[data-room="tokyo"] {
-  --room-bg: linear-gradient(165deg, #0c1230 0%, #151b44 55%, #0a0f28 100%);
-  --room-ink:#eaf2ff; --room-ink-soft:#aeb8e6; --room-accent:#38e8ff;
-  --room-swatch-radius:6px;
-  --sw1:#ff4fd8; --sw2:#38e8ff; --sw3:#12183a;
+:is(html, .room-card)[data-room="citrus"] {
+  --rm-solid: #FFEFD2; --rm-page: radial-gradient(38% 34% at 88% 6%, #FFD277, transparent), radial-gradient(50% 40% at 6% 92%, rgba(177,205,140,.75), transparent), #FFEFD2;
+  --rm-ink: #43240C; --rm-body: #5B3E22; --rm-link: #8F3D08; --rm-line: #EBC68A;
+  --rm-panel: #FFF9EB; --rm-btn: #B34B08; --rm-btn-ink: #fff; --rm-foot: #27401F; --rm-bar: rgba(255,245,224,.95);
+  --rm-head: 'DM Serif Display', Georgia, serif; --rm-hw: 400; --rm-ls: -.01em; --rm-r: 14px;
 }
-.st-stage[data-room="citrus"] {
-  --room-bg: linear-gradient(160deg, #fff4e0 0%, #ffe9c6 100%);
-  --room-ink:#3a2a16; --room-ink-soft:#6a4f2c; --room-accent:#e4852f;
-  --room-title-font: Georgia, "Times New Roman", serif; --room-title-weight:700;
-  --room-swatch-radius:10px;
-  --sw1:#e4852f; --sw2:#3c7a43; --sw3:#fbe2b0;
-  --room-kicker:#9a4f12;
+:is(html, .room-card)[data-room="meadow"] {
+  --rm-solid: #E9F6EC; --rm-page: linear-gradient(180deg, #D6ECFB 0%, #EDF8EE 46%, #D5EDC9 100%);
+  --rm-ink: #17382A; --rm-body: #33503F; --rm-link: #1B6440; --rm-line: #B4DABF;
+  --rm-panel: #FFFFFF; --rm-btn: #B82E6C; --rm-btn-ink: #fff; --rm-foot: #173A2B; --rm-bar: rgba(236,247,250,.95);
+  --rm-head: 'Nunito', var(--f-body); --rm-hw: 800; --rm-r: 40px;
 }
-.st-stage[data-room="meadow"] {
-  --room-bg: linear-gradient(160deg, #eaf6ea 0%, #dff0fb 100%);
-  --room-ink:#223a2a; --room-ink-soft:#44614c; --room-accent:#3f9e5a;
-  --room-swatch-radius:99px;
-  --sw1:#7cc36b; --sw2:#74b7e8; --sw3:#e86aa0;
-  --room-kicker:#2a6f40;
-}
-.st-stage[data-room="racing"] {
-  --room-bg: linear-gradient(120deg, #0a0c12 0%, #12161f 100%);
-  --room-ink:#eaf7ff; --room-ink-soft:#9fb6c4; --room-accent:#00e5ff;
-  --room-swatch-radius:3px;
-  --sw1:#00e5ff; --sw2:#ff2db7; --sw3:#0a0c12;
+:is(html, .room-card)[data-room="racing"] {
+  --rm-solid: #0A0C12; --rm-page: linear-gradient(115deg, transparent 62%, rgba(255,45,183,.16) 62% 64%, transparent 64% 67%, rgba(0,229,255,.14) 67% 68%, transparent 68%), repeating-linear-gradient(45deg, #0C0F16 0 6px, #0A0C12 6px 12px);
+  --rm-ink: #F3FAFF; --rm-body: #BCCAD6; --rm-link: #2FE6FF; --rm-line: #2B3C4E;
+  --rm-panel: #131824; --rm-btn: #00D5EE; --rm-btn-ink: #03181D; --rm-foot: #050609; --rm-bar: rgba(10,12,18,.96);
+  --rm-head: 'Saira Condensed', var(--f-cond); --rm-hw: 800; --rm-ls: 0; --rm-case: uppercase; --rm-r: 4px; --rm-br: 4px; --rm-mode: dark;
+  --rm-edge: inset 5px 0 0 #FF2DB7, 0 0 0 1px var(--rm-line);
+  --rm-rim: drop-shadow(0 0 1px #2FE6FF) drop-shadow(0 0 14px rgba(0,229,255,.5));
 }
 
-/* ============================================================
-   SCENE PARTICLES (built by studio-rooms.js)
-   Motion uses transform/opacity only.
-   ============================================================ */
-/* Hacker: falling code columns */
-.st-scene .p-col {
-  position: absolute; top: -40%;
-  font: 700 15px/1.25 ui-monospace, Menlo, monospace;
-  color: #1fd65f; text-shadow: 0 0 6px rgba(31,214,95,.6);
-  white-space: pre; writing-mode: vertical-rl; opacity: .5;
-  animation: st-fall linear infinite;
+/* ---- The new six -------------------------------------------------------- */
+:is(html, .room-card)[data-room="glass"] {
+  --rm-solid: #DCE6FA; --rm-page: radial-gradient(38% 44% at 12% 14%, #9CD3FF, transparent), radial-gradient(40% 46% at 88% 20%, #D9B8FF, transparent), radial-gradient(44% 46% at 74% 86%, #FFC7D9, transparent), radial-gradient(44% 46% at 16% 84%, #ABF0E1, transparent), #E3EAFB;
+  --rm-ink: #10182E; --rm-body: #2C3653; --rm-link: #173F9E; --rm-line: rgba(255,255,255,.75);
+  --rm-panel: linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.26)); --rm-btn: #1D2A4D; --rm-btn-ink: #fff;
+  --rm-foot: #141D38; --rm-bar: rgba(255,255,255,.5);
+  --rm-head: 'Inter', var(--f-body); --rm-hw: 600; --rm-ls: -.045em; --rm-r: 38px;
+  --rm-blur: blur(22px) saturate(170%);
+  --rm-edge: inset 0 1px 1px rgba(255,255,255,.95), inset 0 -10px 22px -14px rgba(255,255,255,.9), 0 0 0 1px rgba(255,255,255,.55), 0 18px 44px -12px rgba(44,58,120,.3);
 }
-.st-scene::after { /* faint scanlines for hacker only */ content: none; }
-.st-stage[data-room="hacker"] .st-scene::after {
-  content: ""; position: absolute; inset: 0;
-  background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
-  opacity: .5;
+:is(html, .room-card)[data-room="barn"] {
+  --rm-solid: #40291A; --rm-page: radial-gradient(80% 60% at 50% 0%, rgba(255,190,110,.13), transparent), url("../img/studios/themes/barn-wood.webp") 0 0 / 1200px 900px;
+  --rm-ink: #FFF3DD; --rm-body: #F3DFC2; --rm-link: #FFCE85; --rm-line: #8B6340;
+  --rm-panel: #F4E8D0; --rm-p-ink: #33200F; --rm-p-body: #523A24; --rm-p-link: #8A2B16; --rm-p-line: #D5BC92;
+  --rm-btn: #A52F1A; --rm-btn-ink: #fff; --rm-foot: #1F130B; --rm-bar: rgba(48,30,18,.97);
+  --rm-head: 'Zilla Slab', Rockwell, Georgia, serif; --rm-hw: 700; --rm-ls: -.015em; --rm-r: 6px; --rm-br: 6px; --rm-mode: dark;
+  --rm-edge: 0 0 0 5px #7A5230, 0 0 0 6px #2A190D, 0 16px 30px rgba(0,0,0,.45);
 }
-
-/* Rain streaks (tokyo) */
-.st-scene .p-rain {
-  position: absolute; top: -20%; width: 2px; height: 70px;
-  background: linear-gradient(180deg, transparent, var(--accent, #38e8ff));
-  opacity: .5; transform: rotate(16deg);
-  animation: st-rain linear infinite;
+:is(html, .room-card)[data-room="steel"] {
+  --rm-solid: #CED3D8; --rm-page: linear-gradient(105deg, transparent 20%, rgba(255,255,255,.5) 38%, transparent 52%, rgba(255,255,255,.34) 74%, transparent 88%), url("../img/studios/themes/steel.webp") 0 0 / 1000px 600px;
+  --rm-ink: #14191F; --rm-body: #2C343D; --rm-link: #0B3F6E; --rm-line: #8E98A2;
+  --rm-panel: linear-gradient(168deg, #FBFCFD, #DDE2E7 46%, #EFF2F4 54%, #D3D9DF); --rm-btn: linear-gradient(180deg, #3A4653, #1B232C); --rm-btn-ink: #fff;
+  --rm-foot: #171C22; --rm-bar: rgba(228,232,236,.96);
+  --rm-head: var(--f-cond); --rm-hw: 700; --rm-ls: .01em; --rm-case: uppercase; --rm-r: 10px; --rm-br: 8px;
+  --rm-edge: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0,0,0,.25), 0 0 0 1px #7F8993, 0 12px 26px rgba(20,28,38,.26);
 }
-.st-stage[data-room="tokyo"] .st-scene::before {
-  content: ""; position: absolute; inset: 0;
-  background: radial-gradient(60% 40% at 85% 0%, rgba(255,79,216,.18), transparent 70%);
+:is(html, .room-card)[data-room="starry"] {
+  --rm-solid: #0B1733; --rm-page: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 90' preserveAspectRatio='none'%3E%3Cpath fill='%23081022' d='M0 90V64L9 33L18 59L30 22L42 60L49 48L56 58L68 17L80 62L87 38L94 66L104 35L114 60L121 36L128 61L135 36L142 62L151 42L160 62L170 29L180 59L190 28L200 66L209 41L218 61L230 35L242 59L252 52L262 62L272 20L282 61L294 25L306 67L316 25L326 65L335 38L344 62L354 50L364 59L371 23L378 68L388 19L398 66L410 31L422 60L431 48L440 64L449 24L458 62L467 30L476 64L478 17L480 64V90z'/%3E%3C/svg%3E") 0 100% / 900px 120px repeat-x, radial-gradient(60% 26% at 50% 104%, rgba(255,150,70,.26), transparent), linear-gradient(118deg, transparent 32%, rgba(150,160,235,.2) 46%, rgba(205,180,235,.16) 54%, transparent 68%), linear-gradient(180deg, #070F26, #122450 72%, #2C3566);
+  --rm-ink: #F6F3E7; --rm-body: #CBD4EC; --rm-link: #FFC987; --rm-line: #3D4F84;
+  --rm-panel: #15224A; --rm-btn: #FFB45E; --rm-btn-ink: #2B1503; --rm-foot: #060C1C; --rm-bar: rgba(10,19,44,.95);
+  --rm-head: 'Josefin Sans', var(--f-head); --rm-hw: 700; --rm-ls: -.02em; --rm-r: 22px; --rm-mode: dark;
+  --rm-rim: drop-shadow(0 0 1px #FFD9A3) drop-shadow(0 0 18px rgba(255,180,94,.55));
 }
-
-/* Speed lines (racing) */
-.st-scene .p-speed {
-  position: absolute; left: -30%; height: 2px; width: 140px;
-  background: linear-gradient(90deg, transparent, var(--accent, #00e5ff));
-  opacity: .55; animation: st-speed linear infinite;
+:is(html, .room-card)[data-room="goldrush"] {
+  --rm-solid: #ECD9B2; --rm-page: radial-gradient(75% 75% at 50% 45%, transparent 55%, rgba(122,78,26,.3)), url("../img/studios/themes/old-paper.webp") 0 0 / 900px 900px;
+  --rm-ink: #2E1A0A; --rm-body: #47301A; --rm-link: #7A2A0C; --rm-line: #A5814A;
+  --rm-panel: #F8ECCF; --rm-btn: #7E2C10; --rm-btn-ink: #FFF3D6; --rm-foot: #24150A; --rm-bar: rgba(240,224,188,.97);
+  --rm-head: 'Rye', Rockwell, Georgia, serif; --rm-hw: 400; --rm-ls: 0; --rm-r: 2px; --rm-br: 2px;
+  --rm-edge: inset 0 0 0 7px #F8ECCF, inset 0 0 0 9px #6B4519, 0 0 0 1px #6B4519, 0 8px 18px rgba(70,40,10,.28);
 }
-
-/* Leaves / petals / motes (nature, citrus, meadow) */
-.st-scene .p-leaf, .st-scene .p-petal, .st-scene .p-mote, .st-scene .p-fly {
-  position: absolute; top: -10%;
-}
-.st-scene .p-leaf { width: 12px; height: 8px; border-radius: 0 80% 0 80%; background: var(--c, #3f8f5a); opacity: .65; animation: st-drift linear infinite; }
-.st-scene .p-petal { width: 10px; height: 10px; border-radius: 60% 0 60% 0; background: var(--c, #e86aa0); opacity: .6; animation: st-drift linear infinite; }
-.st-scene .p-mote { width: 6px; height: 6px; border-radius: 50%; background: var(--c, #ffd27a); box-shadow: 0 0 8px var(--c, #ffd27a); opacity: .5; animation: st-rise ease-in-out infinite alternate; }
-.st-scene .p-fly { width: 5px; height: 5px; border-radius: 50%; background: #fff3a6; box-shadow: 0 0 10px #ffe85c; animation: st-fly ease-in-out infinite alternate; }
-
-@keyframes st-fall  { to { transform: translateY(160%); } }
-@keyframes st-rain  { to { transform: translateY(520%) rotate(16deg); } }
-@keyframes st-speed { to { transform: translateX(260%); } }
-@keyframes st-drift { to { transform: translate(40px, 420%) rotate(180deg); } }
-@keyframes st-rise  { to { transform: translateY(-14px); opacity: .9; } }
-@keyframes st-fly   { to { transform: translate(18px, -12px); } }
-
-/* Paused (user toggle) or reduced motion: freeze every scene layer */
-.st-stage.is-paused .st-scene * ,
-.st-stage.is-paused .st-scene::after {
-  animation-play-state: paused !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .st-scene * { animation: none !important; }
-  .st-stage, .st-room-card { transition: none; }
-}
-
-/* ---- responsive ---- */
-@media (max-width: 760px) {
-  .st-room-pick { grid-template-columns: repeat(3, 1fr); }
-}
-@media (max-width: 460px) {
-  .st-room-pick { grid-template-columns: repeat(2, 1fr); }
-  .st-stage { min-height: 300px; }
+:is(html, .room-card)[data-room="desktop"] {
+  --rm-solid: #006B6B; --rm-page: #006B6B;
+  --rm-ink: #FFFFFF; --rm-body: #F0FFFF; --rm-link: #FFF59A; --rm-line: #5DAFAF;
+  --rm-panel: #C6C6C6; --rm-p-ink: #000; --rm-p-body: #1C1C1C; --rm-p-link: #00007C; --rm-p-line: #8A8A8A;
+  --rm-btn: #C6C6C6; --rm-btn-ink: #000; --rm-foot: #002B2B; --rm-bar: #C6C6C6;
+  --rm-head: 'Pixelify Sans', 'Courier New', monospace; --rm-hw: 600; --rm-ls: 0; --rm-r: 0; --rm-br: 0;
+  --rm-edge: inset 2px 2px 0 #fff, inset -2px -2px 0 #5A5A5A, 0 0 0 1px #111;
 }

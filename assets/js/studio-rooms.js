@@ -1,95 +1,81 @@
-// File: assets/js/studio-rooms.js
-// Studios "rooms" showcase. Progressive enhancement: the stage shows one
-// room with no JS; this file enables switching, builds the scene motion,
-// and honours reduced-motion + a pause toggle. No network, no backend.
+/* ==========================================================================
+   The theme picker. Fills [data-room-picker] on studios.html with twelve
+   cards, and shows a small bar on the other Studio pages while a theme is on.
+   ========================================================================== */
 (function () {
-  var stage = document.querySelector('.st-stage');
-  var pick = document.querySelector('.st-room-pick');
-  if (!stage || !pick) return;
+  'use strict';
+  var T = window.StudioTheme;
+  if (!T) return;
+  var ROOMS = [
+    ['glass', 'Liquid Glass', 'Clear, soft and minimal'],
+    ['barn', 'Barn Wood', 'Rough boards and cream paint'],
+    ['steel', 'Stainless Steel', 'Brushed, polished, riveted'],
+    ['starry', 'Sierra Night', 'Stars, pines and firelight'],
+    ['goldrush', 'Gold Rush', 'A notice from 1849'],
+    ['desktop', '90s Desktop', 'Windows, pixels and beeps'],
+    ['hacker', 'Hacker', 'Green code on black'],
+    ['nature', 'Nature', 'Moss, leaves and daylight'],
+    ['tokyo', 'Rainy Lofi Tokyo', 'Neon through a wet window'],
+    ['citrus', 'Orange Trees', 'A warm grove at noon'],
+    ['meadow', 'Meadow', 'Petals and pale sky'],
+    ['racing', 'Street Racing', 'Night asphalt and speed lines']
+  ];
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  var ROOMS = {
-    hacker: { name: 'Hacker', accent: '#1fd65f',
-      desc: 'Terminal green on near-black, scanlines and hard edges, monospaced headings. For the client who wants it to look like the command line.' },
-    nature: { name: 'Nature', accent: '#2f8f6a',
-      desc: 'Moss and bark with dappled daylight on warm paper, soft rounded corners. A calm, outdoor feel.' },
-    tokyo:  { name: 'Rainy Lofi Tokyo', accent: '#38e8ff',
-      desc: 'Midnight blue with neon pink and cyan edges against a rain-window backdrop. A late-night, lo-fi mood.' },
-    citrus: { name: 'Orange Trees', accent: '#e4852f',
-      desc: 'Sun-warmed cream, clay orange and grove green, a serif display like a crate label. Bright and grounded.' },
-    meadow: { name: 'Meadow', accent: '#3f9e5a',
-      desc: 'Airy greens and pale blue light with wildflower specks. Light, open and friendly.' },
-    racing: { name: 'Street Racing', accent: '#00e5ff',
-      desc: 'Near-black panels, cyan speed lines and neon magenta edges. Fast and high-contrast.' }
-  };
-
-  var titleEl = stage.querySelector('.st-stage-title');
-  var descEl = stage.querySelector('.st-stage-desc');
-  var scene = stage.querySelector('.st-scene');
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function rand(a, b) { return a + Math.random() * (b - a); }
-
-  // Build the animated scene for a room into .st-scene
-  function buildScene(room) {
-    scene.innerHTML = '';
-    if (reduce) return; // static look only; CSS still paints palette + swatches
-    var accent = ROOMS[room].accent;
-    var add = function (cls, style) { var s = document.createElement('span'); s.className = cls; s.setAttribute('style', style); scene.appendChild(s); };
-
-    if (room === 'hacker') {
-      var glyphs = '01<>/{}=+*$#01';
-      for (var i = 0; i < 16; i++) {
-        var col = document.createElement('span');
-        col.className = 'p-col';
-        var str = ''; for (var j = 0; j < 14; j++) str += glyphs[Math.floor(rand(0, glyphs.length))];
-        col.textContent = str;
-        col.setAttribute('style', 'left:' + rand(2, 96).toFixed(1) + '%;animation-duration:' + rand(3.5, 7).toFixed(1) + 's;animation-delay:' + (-rand(0, 6)).toFixed(1) + 's;opacity:' + rand(.25, .6).toFixed(2));
-        scene.appendChild(col);
-      }
-    } else if (room === 'tokyo') {
-      for (var r = 0; r < 42; r++) add('p-rain', 'left:' + rand(-5, 100).toFixed(1) + '%;height:' + rand(40, 90).toFixed(0) + 'px;--accent:' + accent + ';animation-duration:' + rand(.8, 1.6).toFixed(2) + 's;animation-delay:' + (-rand(0, 2)).toFixed(2) + 's;opacity:' + rand(.25, .6).toFixed(2));
-    } else if (room === 'racing') {
-      for (var s2 = 0; s2 < 20; s2++) add('p-speed', 'top:' + rand(4, 96).toFixed(1) + '%;width:' + rand(90, 220).toFixed(0) + 'px;--accent:' + (Math.random() < .3 ? '#ff2db7' : accent) + ';animation-duration:' + rand(.7, 1.5).toFixed(2) + 's;animation-delay:' + (-rand(0, 2)).toFixed(2) + 's');
-    } else if (room === 'nature' || room === 'citrus') {
-      var leafC = room === 'nature' ? ['#3f8f5a', '#5a8f3a', '#2f8f7a'] : ['#e4852f', '#3c7a43', '#f0a24a'];
-      for (var l = 0; l < 13; l++) add('p-leaf', 'left:' + rand(2, 96).toFixed(1) + '%;--c:' + leafC[l % 3] + ';animation-duration:' + rand(5, 9).toFixed(1) + 's;animation-delay:' + (-rand(0, 8)).toFixed(1) + 's');
-      var mC = room === 'nature' ? '#fff3a6' : '#ffd27a';
-      var mCls = room === 'nature' ? 'p-fly' : 'p-mote';
-      for (var m = 0; m < 9; m++) add(mCls, 'left:' + rand(4, 94).toFixed(1) + '%;top:' + rand(20, 85).toFixed(0) + '%;--c:' + mC + ';animation-duration:' + rand(2, 4).toFixed(1) + 's;animation-delay:' + (-rand(0, 3)).toFixed(1) + 's');
-    } else if (room === 'meadow') {
-      var petC = ['#e86aa0', '#7cc36b', '#74b7e8', '#f4c64a'];
-      for (var p = 0; p < 18; p++) add('p-petal', 'left:' + rand(2, 96).toFixed(1) + '%;--c:' + petC[p % 4] + ';animation-duration:' + rand(5, 9).toFixed(1) + 's;animation-delay:' + (-rand(0, 8)).toFixed(1) + 's');
-    }
+  function pick(id) {
+    var go = function () { T.set(id); };
+    if (document.startViewTransition && !still.matches) document.startViewTransition(go); else go();
   }
-
-  function setRoom(room) {
-    if (!ROOMS[room]) return;
-    stage.setAttribute('data-room', room);
-    titleEl.textContent = ROOMS[room].name;
-    descEl.textContent = ROOMS[room].desc;
-    buildScene(room);
-    var cards = pick.querySelectorAll('.st-room-card');
-    for (var i = 0; i < cards.length; i++) {
-      cards[i].setAttribute('aria-pressed', cards[i].getAttribute('data-pick') === room ? 'true' : 'false');
-    }
+  function button(text, run) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = text; b.addEventListener('click', run);
+    return b;
   }
+  function name(id) { for (var i = 0; i < ROOMS.length; i++) if (ROOMS[i][0] === id) return ROOMS[i][1]; return ''; }
 
-  pick.addEventListener('click', function (e) {
-    var card = e.target.closest('.st-room-card');
-    if (card) setRoom(card.getAttribute('data-pick'));
-  });
-
-  // Pause / play motion
-  var toggle = stage.querySelector('.st-motion-toggle');
-  if (toggle) {
-    toggle.addEventListener('click', function () {
-      var paused = stage.classList.toggle('is-paused');
-      toggle.textContent = paused ? 'Play motion' : 'Pause motion';
-      toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+  var box = document.querySelector('[data-room-picker]');
+  if (box) {
+    var grid = document.createElement('div');
+    grid.className = 'room-grid'; grid.setAttribute('role', 'group'); grid.setAttribute('aria-label', 'Themes');
+    ROOMS.forEach(function (r) {
+      var c = button('', function () { pick(T.get() === r[0] ? '' : r[0]); });
+      c.className = 'room-card'; c.setAttribute('data-room', r[0]);
+      c.innerHTML = '<b>' + r[1] + '</b><span>' + r[2] + '</span>';
+      grid.appendChild(c);
     });
-    if (reduce) { toggle.hidden = true; }
+    var tools = document.createElement('div'), say = document.createElement('p');
+    tools.className = 'room-tools'; say.setAttribute('role', 'status');
+    var back = button('Back to our own look', function () { pick(''); });
+    var hold = button('Pause motion', function () {
+      var off = document.documentElement.toggleAttribute('data-room-still');
+      hold.textContent = off ? 'Play motion' : 'Pause motion';
+      document.dispatchEvent(new CustomEvent('studio-motion'));
+    });
+    tools.append(say, hold, back);
+    box.append(grid, tools);
+    if (window.IntersectionObserver) {   // each card in its own lettering, fetched only when the picker is near
+      var near = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { T.fonts(); near.disconnect(); } }, { rootMargin: '400px' });
+      near.observe(box);
+    }
+    var mark = function () {
+      var id = T.get();
+      grid.querySelectorAll('.room-card').forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-room') === id)); });
+      say.textContent = id ? name(id) + ' is on. It stays on across the Studio pages until you change it.' : 'You are looking at our own look.';
+      back.hidden = !id; hold.hidden = !id || still.matches;
+    };
+    document.addEventListener('studio-theme', mark);
+    mark();
+    return;
   }
 
-  // Initialise on the room the markup shipped with
-  setRoom(stage.getAttribute('data-room') || 'hacker');
+  var main = document.querySelector('main.studio');
+  if (!main) return;
+  var wrap = document.createElement('div'), bar = document.createElement('div'), p = document.createElement('p'), a = document.createElement('a');
+  wrap.className = 'wrap'; bar.className = 'room-bar';
+  a.href = 'studios.html#studio-showcase'; a.textContent = 'Change theme';
+  bar.append(p, a, button('Back to our own look', function () { pick(''); }));
+  wrap.appendChild(bar); main.appendChild(wrap);
+  var show = function () { wrap.hidden = !T.get(); p.textContent = 'Theme: ' + name(T.get()); };
+  document.addEventListener('studio-theme', show);
+  show();
 })();

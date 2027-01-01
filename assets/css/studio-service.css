@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Studio service pages — studio-websites, -apps, -computers, -special.
+   After studios.css and studio-plans.css.
+   ========================================================================== */
+.sv-head { padding-bottom: 0; }
+.sv-head-inner { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 40px; align-items: end; }
+.sv-head-inner > div { align-self: center; padding-bottom: clamp(36px, 5vw, 64px); }
+.sv-head .lede { max-width: 54ch; margin-bottom: 28px; }
+.sv-head-inner img { width: auto; height: 420px; max-width: 100%; justify-self: center; object-fit: contain; object-position: bottom; }
+
+.sv-cols { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
+.sv-gets { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+.sv-gets li { padding: 18px 0; margin: 0; border-top: 1px solid var(--st-sky-200); }
+.sv-gets b { display: block; color: var(--pine-950); font-size: 1.1rem; }
+.sv-price { padding: 36px; }
+.sv-price h2 { font-size: 1.5rem; }
+.sv-rate { font-family: var(--f-head); font-weight: 900; font-size: 2.2rem; line-height: 1.1; letter-spacing: -.03em; color: var(--pine-950); margin: 0 0 12px; }
+
+.sv-refs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px; }
+.sv-refs figure { margin: 0; }
+.sv-refs img { width: 100%; height: auto; display: block; }
+.sv-refs--wide img { border-radius: 16px; box-shadow: 0 10px 30px rgba(0,19,43,.18); }
+.sv-refs--phones figure { text-align: center; }
+.sv-refs--phones img { max-width: 250px; margin-inline: auto; }
+.sv-refs figcaption { padding-top: 20px; }
+.sv-refs h3 { font-size: 1.3rem; margin-bottom: 6px; }
+.sv-refs p { margin: 0 0 12px; }
+.sv-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+.sv-tags li { margin: 0; padding: 5px 12px; border-radius: 99px; background: var(--st-sky-100); color: var(--pine-950); font-size: .95rem; font-weight: 600; }
+.sv-note { margin: 28px 0 0; font-size: 1rem; }
+
+.sv-asks { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 36px; }
+.sv-asks > div { border-top: 3px solid var(--st-sky); padding-top: 18px; }
+.sv-asks h3 { font-size: 1.25rem; }
+
+.sv-start { padding: 44px 48px; }
+.sv-start p { max-width: 60ch; }
+.sv-more { margin: 56px 0 20px; font-size: 1.6rem; }
+.sv-nexts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+.sv-next { display: block; padding: 22px 24px; border: 2px solid var(--st-sky-200); border-radius: 20px; text-decoration: none; color: var(--body); transition: border-color .2s var(--ease); }
+.sv-next:hover { border-color: var(--st-link); }
+.sv-next b { display: block; color: var(--pine-950); font-size: 1.1rem; }
+
+@media (max-width: 920px) {
+  .sv-cols, .sv-refs--wide, .sv-asks, .sv-nexts { grid-template-columns: 1fr; }
+  .sv-head-inner img { height: 320px; }
+}
+@media (max-width: 640px) {
+  .sv-head-inner, .sv-gets { grid-template-columns: 1fr; gap: 0; }
+  .sv-refs--phones { grid-template-columns: 1fr; gap: 40px; }
+  .sv-price, .sv-start { padding: 28px 22px; }
+  .sv-head-inner img { height: 280px; }
+}
