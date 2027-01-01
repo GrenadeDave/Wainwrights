@@ -94,8 +94,16 @@ window.WAINWRIGHTS_RATES = {
      contractor limits above apply. */
   tech: {
     label: 'Tech Help',
-    from:  55,
+    from:  60,
+    to:    70,
     unit:  'per hour'
+  },
+
+  /* The same work, split the way Bryan's Studio site quotes it (January 2027).
+     Keep these equal to the Studio's own rates, and keep tech above in step. */
+  studio: {
+    simple:  { from: 60, unit: 'per hour', minimum: 30, minimumMinutes: 30, stepMinutes: 15 },
+    project: { from: 70, unit: 'per hour' }
   },
 
   /* "$35–45" or "$30". The dash is an en dash, as a range should be. */
