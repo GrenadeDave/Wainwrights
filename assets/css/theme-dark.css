@@ -18,6 +18,8 @@
 
 /* Blue-as-text that the light theme draws in deep navy */
 [data-theme="dark"] :is(.form-status, .story-turn, .story-quote, .tech-ic, .legal a, .photo-ph b) { color: var(--pine-600); }
+/* "Sent" / "Saved" messages: the scripts set deep navy text inline */
+[data-theme="dark"] .form-status[style*="--moss-800"] { color: var(--ink) !important; border-color: var(--sky-line) !important; }
 [data-theme="dark"] .zone-tally.is-done { background: #154483; }
 [data-theme="dark"] .svc-card:hover .svc-num,
 [data-theme="dark"] .star-pick button:hover { color: var(--amber-ink); }
