@@ -35,3 +35,8 @@
   [data-theme="dark"] .st-build { background-image: radial-gradient(80% 30% at 50% 20%, #57ACD6, transparent 100%); }
   [data-theme="dark"] .studio-door { background: radial-gradient(75% 40% at 50% 80%, #5DB4DE, transparent 100%) #1C6188; }
 }
+
+/* The room picker: cards go dark; each room's stage keeps its own colours */
+[data-theme="dark"] .st-room-card { background: var(--surface); }
+[data-theme="dark"] :is(.st-room-card span, .st-thanks span) { color: var(--body); }
+[data-theme="dark"] .studio .st-stage-title { color: var(--room-ink); }
