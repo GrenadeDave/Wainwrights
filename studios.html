@@ -24,7 +24,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="assets/css/site.css?v=5d564671">
-<link rel="stylesheet" href="assets/css/studios.css?v=ac9ce230">
+<link rel="stylesheet" href="assets/css/studios.css?v=00fc8f21">
+<link rel="stylesheet" href="assets/css/studio-rooms.css?v=184f2388">
 <link rel="stylesheet" href="assets/css/studio-effects.css?v=4f20b00e">
 <link rel="stylesheet" href="assets/css/fx-pill.css?v=b5c2fee2">
 </head>
@@ -224,6 +225,37 @@
   </div>
 </section>
 
+<!-- ============================ WHAT WE CAN BUILD (ROOMS SHOWCASE) ============================ -->
+<section class="section" id="studio-showcase">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <h2>Six looks, one studio</h2>
+      <p>A theme is a whole mood: colour, type and a little motion working together. Here are six we built. Pick one and watch the panel change. This is the kind of thing we can bring to your own site.</p>
+    </div>
+    <div class="st-rooms reveal">
+      <div class="st-room-pick" role="group" aria-label="Choose a theme to preview">
+        <button type="button" class="st-room-card" data-pick="hacker" aria-pressed="true">Hacker<span>Terminal green</span></button>
+        <button type="button" class="st-room-card" data-pick="nature" aria-pressed="false">Nature<span>Moss &amp; daylight</span></button>
+        <button type="button" class="st-room-card" data-pick="tokyo" aria-pressed="false">Rainy Lofi Tokyo<span>Neon &amp; rain</span></button>
+        <button type="button" class="st-room-card" data-pick="citrus" aria-pressed="false">Orange Trees<span>Sun-warmed</span></button>
+        <button type="button" class="st-room-card" data-pick="meadow" aria-pressed="false">Meadow<span>Airy &amp; light</span></button>
+        <button type="button" class="st-room-card" data-pick="racing" aria-pressed="false">Street Racing<span>Fast &amp; neon</span></button>
+      </div>
+      <div class="st-stage" data-room="hacker">
+        <div class="st-scene" aria-hidden="true"></div>
+        <div class="st-stage-ui">
+          <p class="st-stage-kicker">Live preview</p>
+          <h3 class="st-stage-title">Hacker</h3>
+          <p class="st-stage-desc">Terminal green on near-black, scanlines and hard edges, monospaced headings. For the client who wants it to look like the command line.</p>
+          <div class="st-stage-swatches" aria-hidden="true"><i style="background:var(--sw1)"></i><i style="background:var(--sw2)"></i><i style="background:var(--sw3)"></i></div>
+        </div>
+        <button type="button" class="st-motion-toggle" aria-pressed="false">Pause motion</button>
+      </div>
+      <p class="st-note-small">Each theme carries its own palette, type and motion. Motion pauses for you automatically if your device asks for reduced motion.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ============================ THE BROTHERS ============================ -->
 <section class="section section--tight" id="studio-people">
   <div class="wrap">
@@ -232,6 +264,7 @@
         <h2>Same family, different toolbox</h2>
         <p>Wainwright’s handyman business is Bryan’s. The Studio the brothers own together: Bryan is the one who fixes your deck, and David is the one who builds your website and fixes your laptop.</p>
         <p>Call or text the same number you would for any Wainwright’s job, and you reach the family either way.</p>
+        <p class="st-thanks">“Thank you, David, for building all of this.”<span>— Bryan</span></p>
       </div>
       <div class="st-brothers-art">
         <img src="assets/img/studios/brothers-fistbump.webp" width="1279" height="952" alt="An illustration of Bryan with a hammer and David with a laptop, bumping fists" loading="lazy">
@@ -350,6 +383,7 @@
 <script src="assets/js/fx.js?v=a88a3837"></script>
 <script src="assets/js/studios.js?v=a87655c1"></script>
 <script src="assets/js/studio-open.js?v=b8d9883a"></script>
+<script src="assets/js/studio-rooms.js?v=e8319d90" defer></script>
 <script src="assets/js/fx-skeleton.js?v=edb42e99"></script>
 <script src="assets/js/fx-pill.js?v=4aed23b3"></script>
 <script src="assets/js/fx-magnetic.js?v=ef69fc65"></script>

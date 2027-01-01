@@ -1,0 +1,207 @@
+/* File: assets/css/studio-rooms.css
+   Studios "rooms" showcase: six selectable theme moods, each a contained
+   live preview inside one stage panel. Client-side only, no backend.
+   Ported from Bryan's handoff (section 3.15). Motion is transform/opacity
+   only and is dropped for reduced-motion and when the stage is paused. */
+
+.st-rooms { margin-top: 28px; }
+
+/* ---- theme picker cards ---- */
+.st-room-pick {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.st-room-card {
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 12px 12px;
+  border: 1.5px solid var(--line, #d8e6ef);
+  border-radius: 14px;
+  background: var(--white, #fff);
+  font: 700 .95rem/1.1 var(--f-head, sans-serif);
+  color: var(--pine-950, #15323a);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.st-room-card span {
+  font: 600 .72rem/1.2 var(--f-body, sans-serif);
+  color: var(--pine-700, #3c6472);
+}
+/* each card shows its own room colours as a left edge */
+.st-room-card::before {
+  content: ""; display: block; height: 6px; width: 34px;
+  border-radius: 99px; margin-bottom: 4px;
+  background: linear-gradient(90deg, var(--rc-a), var(--rc-b));
+}
+.st-room-card:hover { transform: translateY(-2px); border-color: var(--rc-a); }
+.st-room-card[aria-pressed="true"] {
+  border-color: var(--rc-a);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rc-a) 30%, transparent);
+}
+.st-room-card[data-pick="hacker"] { --rc-a:#1fd65f; --rc-b:#0a3b1c; }
+.st-room-card[data-pick="nature"] { --rc-a:#3f8f5a; --rc-b:#2f8f7a; }
+.st-room-card[data-pick="tokyo"]  { --rc-a:#ff4fd8; --rc-b:#38e8ff; }
+.st-room-card[data-pick="citrus"] { --rc-a:#e4852f; --rc-b:#3c7a43; }
+.st-room-card[data-pick="meadow"] { --rc-a:#7cc36b; --rc-b:#74b7e8; }
+.st-room-card[data-pick="racing"] { --rc-a:#00e5ff; --rc-b:#ff2db7; }
+
+/* ---- the live stage ---- */
+.st-stage {
+  position: relative;
+  overflow: hidden;
+  min-height: 340px;
+  border-radius: var(--st-r, 28px);
+  display: grid;
+  align-items: center;
+  padding: clamp(28px, 4vw, 52px);
+  color: var(--room-ink);
+  background: var(--room-bg);
+  transition: background .5s ease, color .5s ease;
+  isolation: isolate;
+}
+.st-scene { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.st-stage-ui { position: relative; z-index: 2; max-width: 30rem; }
+.st-stage-kicker {
+  margin: 0 0 6px; text-transform: uppercase; letter-spacing: .14em;
+  font: 700 .72rem/1 var(--f-body, sans-serif);
+  color: var(--room-accent);
+}
+.st-stage-title {
+  margin: 0 0 10px; font: var(--room-title-weight, 900) clamp(1.8rem, 4vw, 2.7rem)/1.05 var(--room-title-font, var(--f-head, sans-serif));
+  letter-spacing: var(--room-title-spacing, -.02em);
+}
+.st-stage-desc { margin: 0 0 18px; font-size: 1.02rem; line-height: 1.5; color: var(--room-ink-soft, var(--room-ink)); }
+.st-stage-swatches { display: flex; gap: 8px; }
+.st-stage-swatches i {
+  width: 30px; height: 30px; border-radius: var(--room-swatch-radius, 8px);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.18);
+}
+
+/* pause / play motion */
+.st-motion-toggle {
+  position: absolute; z-index: 3; right: 14px; bottom: 14px;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border-radius: 99px;
+  border: 1px solid color-mix(in srgb, var(--room-ink) 35%, transparent);
+  background: color-mix(in srgb, var(--room-bg) 70%, transparent);
+  color: var(--room-ink); font: 600 .8rem/1 var(--f-body, sans-serif);
+  cursor: pointer; backdrop-filter: none;
+}
+.st-note-small { margin: 12px 2px 0; font-size: .82rem; color: var(--muted, #5a6b74); }
+
+/* ============================================================
+   ROOM PALETTES  (data-room on .st-stage)
+   ============================================================ */
+.st-stage[data-room="hacker"] {
+  --room-bg: radial-gradient(120% 120% at 80% -10%, #0e2417 0%, #060a07 60%);
+  --room-ink:#c9ffe0; --room-ink-soft:#8fe6b0; --room-accent:#1fd65f;
+  --room-title-font: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --room-title-weight:800; --room-title-spacing:-.01em; --room-swatch-radius:4px;
+  --sw1:#1fd65f; --sw2:#0a3b1c; --sw3:#061007;
+}
+.st-stage[data-room="nature"] {
+  --room-bg: linear-gradient(160deg, #f3efe2 0%, #e7ecd8 100%);
+  --room-ink:#24331f; --room-ink-soft:#44543b; --room-accent:#2f8f6a;
+  --room-swatch-radius:12px;
+  --sw1:#3f8f5a; --sw2:#5a4632; --sw3:#2f8f7a;
+}
+.st-stage[data-room="tokyo"] {
+  --room-bg: linear-gradient(165deg, #0c1230 0%, #151b44 55%, #0a0f28 100%);
+  --room-ink:#eaf2ff; --room-ink-soft:#aeb8e6; --room-accent:#38e8ff;
+  --room-swatch-radius:6px;
+  --sw1:#ff4fd8; --sw2:#38e8ff; --sw3:#12183a;
+}
+.st-stage[data-room="citrus"] {
+  --room-bg: linear-gradient(160deg, #fff4e0 0%, #ffe9c6 100%);
+  --room-ink:#3a2a16; --room-ink-soft:#6a4f2c; --room-accent:#e4852f;
+  --room-title-font: Georgia, "Times New Roman", serif; --room-title-weight:700;
+  --room-swatch-radius:10px;
+  --sw1:#e4852f; --sw2:#3c7a43; --sw3:#fbe2b0;
+}
+.st-stage[data-room="meadow"] {
+  --room-bg: linear-gradient(160deg, #eaf6ea 0%, #dff0fb 100%);
+  --room-ink:#223a2a; --room-ink-soft:#44614c; --room-accent:#3f9e5a;
+  --room-swatch-radius:99px;
+  --sw1:#7cc36b; --sw2:#74b7e8; --sw3:#e86aa0;
+}
+.st-stage[data-room="racing"] {
+  --room-bg: linear-gradient(120deg, #0a0c12 0%, #12161f 100%);
+  --room-ink:#eaf7ff; --room-ink-soft:#9fb6c4; --room-accent:#00e5ff;
+  --room-swatch-radius:3px;
+  --sw1:#00e5ff; --sw2:#ff2db7; --sw3:#0a0c12;
+}
+
+/* ============================================================
+   SCENE PARTICLES (built by studio-rooms.js)
+   Motion uses transform/opacity only.
+   ============================================================ */
+/* Hacker: falling code columns */
+.st-scene .p-col {
+  position: absolute; top: -40%;
+  font: 700 15px/1.25 ui-monospace, Menlo, monospace;
+  color: #1fd65f; text-shadow: 0 0 6px rgba(31,214,95,.6);
+  white-space: pre; writing-mode: vertical-rl; opacity: .5;
+  animation: st-fall linear infinite;
+}
+.st-scene::after { /* faint scanlines for hacker only */ content: none; }
+.st-stage[data-room="hacker"] .st-scene::after {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
+  opacity: .5;
+}
+
+/* Rain streaks (tokyo) */
+.st-scene .p-rain {
+  position: absolute; top: -20%; width: 2px; height: 70px;
+  background: linear-gradient(180deg, transparent, var(--accent, #38e8ff));
+  opacity: .5; transform: rotate(16deg);
+  animation: st-rain linear infinite;
+}
+.st-stage[data-room="tokyo"] .st-scene::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(60% 40% at 85% 0%, rgba(255,79,216,.18), transparent 70%);
+}
+
+/* Speed lines (racing) */
+.st-scene .p-speed {
+  position: absolute; left: -30%; height: 2px; width: 140px;
+  background: linear-gradient(90deg, transparent, var(--accent, #00e5ff));
+  opacity: .55; animation: st-speed linear infinite;
+}
+
+/* Leaves / petals / motes (nature, citrus, meadow) */
+.st-scene .p-leaf, .st-scene .p-petal, .st-scene .p-mote, .st-scene .p-fly {
+  position: absolute; top: -10%;
+}
+.st-scene .p-leaf { width: 12px; height: 8px; border-radius: 0 80% 0 80%; background: var(--c, #3f8f5a); opacity: .65; animation: st-drift linear infinite; }
+.st-scene .p-petal { width: 10px; height: 10px; border-radius: 60% 0 60% 0; background: var(--c, #e86aa0); opacity: .6; animation: st-drift linear infinite; }
+.st-scene .p-mote { width: 6px; height: 6px; border-radius: 50%; background: var(--c, #ffd27a); box-shadow: 0 0 8px var(--c, #ffd27a); opacity: .5; animation: st-rise ease-in-out infinite alternate; }
+.st-scene .p-fly { width: 5px; height: 5px; border-radius: 50%; background: #fff3a6; box-shadow: 0 0 10px #ffe85c; animation: st-fly ease-in-out infinite alternate; }
+
+@keyframes st-fall  { to { transform: translateY(160%); } }
+@keyframes st-rain  { to { transform: translateY(520%) rotate(16deg); } }
+@keyframes st-speed { to { transform: translateX(260%); } }
+@keyframes st-drift { to { transform: translate(40px, 420%) rotate(180deg); } }
+@keyframes st-rise  { to { transform: translateY(-14px); opacity: .9; } }
+@keyframes st-fly   { to { transform: translate(18px, -12px); } }
+
+/* Paused (user toggle) or reduced motion: freeze every scene layer */
+.st-stage.is-paused .st-scene * ,
+.st-stage.is-paused .st-scene::after {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-scene * { animation: none !important; }
+  .st-stage, .st-room-card { transition: none; }
+}
+
+/* ---- responsive ---- */
+@media (max-width: 760px) {
+  .st-room-pick { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 460px) {
+  .st-room-pick { grid-template-columns: repeat(2, 1fr); }
+  .st-stage { min-height: 300px; }
+}
