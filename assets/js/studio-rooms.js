@@ -12,7 +12,7 @@
     ['steel', 'Stainless Steel', 'Brushed, polished, riveted'],
     ['starry', 'Sierra Night', 'Stars, pines and firelight'],
     ['goldrush', 'Gold Rush', 'A notice from 1849'],
-    ['desktop', '90s Desktop', 'Windows, pixels and beeps'],
+    ['desktop', '90s Desktop', 'Gray windows, chunky pixels'],
     ['hacker', 'Hacker', 'Green code on black'],
     ['nature', 'Nature', 'Moss, leaves and daylight'],
     ['tokyo', 'Rainy Lofi Tokyo', 'Neon through a wet window'],
