@@ -110,6 +110,9 @@
 /* Closing band */
 .st-start-inner { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 40px; align-items: end; padding-top: clamp(56px, 7vw, 88px); }
 .st-start-copy { align-self: center; padding-bottom: clamp(56px, 7vw, 88px); }
+.st-send { margin: 0 0 14px; padding-left: 20px; color: var(--pine-950); }
+.st-safe { margin: 0 0 26px; color: var(--pine-950); font-weight: 600; }
+.studio .faq-body li { margin-bottom: 6px; }
 .st-links { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 6px 26px; }
 .st-links li { margin: 0; }
 .st-links a { display: inline-block; padding: 10px 0; font-weight: 700; color: var(--pine-950); }

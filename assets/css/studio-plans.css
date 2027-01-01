@@ -1,0 +1,17 @@
+/* ==========================================================================
+   Studio payment plans and terms — studio-plans.html only, after studios.css
+   ========================================================================== */
+.st-plans-head { background: var(--st-sky); padding: clamp(36px, 5vw, 64px) 0; }
+.st-plans-head h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); }
+.st-plans-head .lede { color: var(--pine-950); margin: 0; }
+.st-crumbs, .st-crumbs a { color: var(--pine-950); font-weight: 600; }
+.st-crumbs a { display: inline-block; padding: 10px 0; text-decoration: underline; }
+.st-terms > h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 56px 0 16px; }
+.st-terms > h2:first-child { margin-top: 0; }
+.st-table { overflow-x: auto; margin: 24px 0; border-radius: 20px; background: var(--st-sky-100); }
+.st-table table { width: 100%; min-width: 560px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.st-table caption { caption-side: bottom; text-align: left; padding: 14px 20px; color: var(--body); font-size: 1rem; }
+.st-table th, .st-table td { padding: 14px 20px; text-align: right; border-bottom: 1px solid var(--st-sky-200); }
+.st-table th:first-child { text-align: left; }
+.st-table th { color: var(--pine-950); font-weight: 700; }
+.st-plans-cta { margin-top: 48px; }
