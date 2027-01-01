@@ -16,7 +16,8 @@
 [data-theme="dark"] .st-hero .ridge::after { background: var(--paper); }
 [data-theme="dark"] .st-build { background-image: radial-gradient(20% 58% at 50% 62%, #57ACD6, transparent 100%); }
 [data-theme="dark"] .st-fix { background-image: radial-gradient(58% 38% at 50% 78%, #57ACD6, transparent 100%); }
-[data-theme="dark"] .st-brothers { background-image: radial-gradient(22% 80% at 23% 66%, #57ACD6, transparent 100%); }
+/* On the picture's own box, so the pool follows it at every size and stays off the words */
+[data-theme="dark"] .st-brothers-art { background: radial-gradient(50% 54% at 50% 55%, #57ACD6, transparent 100%); }
 [data-theme="dark"] .st-rates { background-image: radial-gradient(25% 62% at 25% 56%, #57ACD6, transparent 100%); }
 [data-theme="dark"] .studio .st-links a { color: var(--pine-950); }
 [data-theme="dark"] .studio .st-btn-line:hover { background: #fff; color: #00132B; }
@@ -28,7 +29,6 @@
 @media (max-width: 920px) {
   [data-theme="dark"] .st-build { background-image: radial-gradient(70% 34% at 50% 78%, #57ACD6, transparent 100%); }
   [data-theme="dark"] .st-rates { background-image: radial-gradient(70% 34% at 50% 24%, #57ACD6, transparent 100%); }
-  [data-theme="dark"] .st-brothers { background-image: radial-gradient(70% 50% at 50% 84%, #57ACD6, transparent 100%); }
 }
 @media (max-width: 640px) {
   [data-theme="dark"] .st-hero, [data-theme="dark"] .st-start { background-image: radial-gradient(80% 32% at 50% 78%, #5DB4DE, transparent 100%); }
