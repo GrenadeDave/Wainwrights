@@ -31,7 +31,7 @@
 
 /* Empty / not-configured state --------------------------------------------- */
 .portal-empty {
-  background: var(--white); border: 1px solid var(--line-soft); border-radius: var(--r-xl);
+  background: var(--surface, var(--white)); border: 1px solid var(--line-soft); border-radius: var(--r-xl);
   padding: clamp(32px, 6vw, 60px); text-align: center; box-shadow: var(--sh-sm);
   max-width: 620px; margin: 0 auto;
 }
@@ -42,7 +42,7 @@
 
 /* Sign in ------------------------------------------------------------------ */
 .signin-card {
-  background: var(--white); border: 1px solid var(--line-soft); border-radius: var(--r-xl);
+  background: var(--surface, var(--white)); border: 1px solid var(--line-soft); border-radius: var(--r-xl);
   padding: clamp(28px, 5vw, 44px); box-shadow: var(--sh-md);
   max-width: 480px; margin: 0 auto;
 }
@@ -55,7 +55,7 @@
 
 /* Google / third-party sign-in --------------------------------------------- */
 .btn-google {
-  background: var(--white); color: var(--ink); border-color: var(--line);
+  background: var(--surface, var(--white)); color: var(--ink); border-color: var(--line);
   box-shadow: var(--sh-xs);
 }
 .btn-google:hover { background: var(--cream); color: var(--ink); border-color: var(--stone); }
@@ -73,7 +73,7 @@
 .job-list { display: grid; gap: 18px; }
 
 .job-card {
-  background: var(--white); border: 1px solid var(--line-soft); border-radius: var(--r-lg);
+  background: var(--surface, var(--white)); border: 1px solid var(--line-soft); border-radius: var(--r-lg);
   padding: 26px 28px; box-shadow: var(--sh-xs); text-decoration: none; color: inherit;
   display: block; transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
 }
@@ -114,7 +114,7 @@ a.job-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); border
 .track li:last-child::after { display: none; }
 .track .track-dot {
   position: absolute; top: 4px; left: 50%; transform: translateX(-50%); z-index: 2;
-  width: 15px; height: 15px; border-radius: 50%; background: var(--white);
+  width: 15px; height: 15px; border-radius: 50%; background: var(--surface, var(--white));
   border: 3px solid var(--line);
 }
 .track li.is-done::before, .track li.is-done::after,
@@ -126,7 +126,7 @@ a.job-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); border
 
 /* Job detail --------------------------------------------------------------- */
 .panel-card {
-  background: var(--white); border: 1px solid var(--line-soft); border-radius: var(--r-xl);
+  background: var(--surface, var(--white)); border: 1px solid var(--line-soft); border-radius: var(--r-xl);
   padding: clamp(24px, 4vw, 36px); box-shadow: var(--sh-sm); margin-bottom: 20px;
 }
 .panel-card > h2 { font-size: 1.4rem; margin-bottom: 18px; }
@@ -169,7 +169,7 @@ a.job-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); border
 }
 .admin-bar .chip {
   padding: 9px 16px; border-radius: var(--r-pill); border: 1.5px solid var(--line);
-  background: var(--white); color: var(--body); font-weight: 600; font-size: .9375rem;
+  background: var(--surface, var(--white)); color: var(--body); font-weight: 600; font-size: .9375rem;
   cursor: pointer; font-family: var(--f-body);
 }
 .admin-bar .chip:hover { border-color: var(--sage); color: var(--moss-700); }
@@ -213,7 +213,7 @@ a.job-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); border
 .wk-bar .chip {
   font-family: var(--f-body); font-weight: 650; font-size: .9375rem; cursor: pointer;
   min-height: 42px; padding: 0 16px; border-radius: var(--r-pill);
-  background: var(--white); border: 1px solid var(--line); color: var(--ink);
+  background: var(--surface, var(--white)); border: 1px solid var(--line); color: var(--ink);
   transition: border-color .18s var(--ease), background-color .18s var(--ease), color .18s var(--ease);
 }
 .wk-bar .chip:hover { border-color: var(--pine-500); color: var(--pine-700); }
@@ -262,7 +262,7 @@ a.job-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); border
 .wk-cell {
   display: grid; align-content: center; gap: 3px; min-width: 0;
   padding: 12px; border-radius: var(--r); text-decoration: none;
-  border: 1px solid var(--line-soft); background: var(--white);
+  border: 1px solid var(--line-soft); background: var(--surface, var(--white));
 }
 
 /* Free: quiet, so the eye goes to the work, not the gaps. */
@@ -302,7 +302,7 @@ a.job-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); border
 
 .wk-none {
   display: grid; gap: 6px; margin-top: 20px; padding: 22px;
-  background: var(--white); border: 1px solid var(--line-soft); border-radius: var(--r);
+  background: var(--surface, var(--white)); border: 1px solid var(--line-soft); border-radius: var(--r);
   text-align: center;
 }
 .wk-none b    { font-family: var(--f-head); font-size: 1.0625rem; color: var(--ink); }
@@ -326,7 +326,7 @@ a.job-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); border
   .wk-times, .wk-day { grid-template-rows: none; }
   .wk-day {
     display: grid; gap: 8px; padding: 14px;
-    background: var(--white); border: 1px solid var(--line-soft); border-radius: var(--r);
+    background: var(--surface, var(--white)); border: 1px solid var(--line-soft); border-radius: var(--r);
   }
   .wk-head {
     grid-template-columns: 1fr auto; justify-items: start; align-items: center;
@@ -365,7 +365,7 @@ a.job-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); border
 .demo-banner a { color: var(--white); font-weight: 700; margin-left: 12px; white-space: nowrap; }
 
 /* Tabs under the header */
-.ptabs { background: var(--white); border-bottom: 1px solid var(--line); position: sticky; top: 70px; z-index: 50; }
+.ptabs { background: var(--surface, var(--white)); border-bottom: 1px solid var(--line); position: sticky; top: 70px; z-index: 50; }
 .ptabs-inner { display: flex; gap: 4px; max-width: 860px; overflow-x: auto; scrollbar-width: none; }
 .ptabs-inner::-webkit-scrollbar { display: none; }
 .ptabs a {
@@ -439,7 +439,7 @@ a.hero-card-p--act:hover { color: var(--white); }
   padding: 14px 16px; background: var(--paper); border: 2px solid var(--line); border-radius: var(--r);
   transition: border-color .2s var(--ease), box-shadow .2s var(--ease), background-color .2s var(--ease);
 }
-.composer textarea:focus { outline: none; border-color: var(--pine-600); background: var(--white); box-shadow: 0 0 0 4px rgba(238,100,36,.35); }
+.composer textarea:focus { outline: none; border-color: var(--pine-600); background: var(--surface, var(--white)); box-shadow: 0 0 0 4px rgba(238,100,36,.35); }
 .composer-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 10px; flex-wrap: wrap; }
 .composer-foot .btn { min-height: 50px; padding: 13px 26px; }
 
@@ -454,7 +454,7 @@ a.hero-card-p--act:hover { color: var(--white); }
 .bubble { max-width: min(560px, 88%); padding: 12px 16px; border-radius: 16px 16px 16px 4px; background: var(--paper-2); color: var(--ink); }
 .bubble b { display: block; font-family: var(--f-cond); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
 .bubble p { margin: 0; font-size: 1rem; white-space: pre-wrap; line-height: 1.55; }
-.thread-msg--customer .bubble { background: var(--ink); color: var(--white); border-radius: 16px 16px 4px 16px; }
+.thread-msg--customer .bubble { background: var(--ink-fill, var(--ink)); color: var(--white); border-radius: 16px 16px 4px 16px; }
 .thread-msg--customer .bubble b { color: var(--amber); }
 .thread-msg--bryan .bubble { background: var(--pine-050); border: 1px solid var(--pine-200); }
 .thread-msg--bryan .bubble b { color: var(--pine-600); }
@@ -462,7 +462,7 @@ a.hero-card-p--act:hover { color: var(--white); }
 /* Confirmation dialog */
 .p-dialog {
   border: 0; border-radius: var(--r-xl); padding: clamp(24px, 5vw, 36px); max-width: min(480px, calc(100vw - 32px));
-  background: var(--white); color: var(--body); box-shadow: var(--sh-xl);
+  background: var(--surface, var(--white)); color: var(--body); box-shadow: var(--sh-xl);
 }
 .p-dialog::backdrop { background: rgba(7,14,10,.6); backdrop-filter: blur(4px); }
 .p-dialog[open] { animation: rise .3s var(--ease-out) both; }
@@ -530,7 +530,7 @@ a.hero-card-p--act:hover { color: var(--white); }
   font: inherit; font-weight: 700; font-size: .9375rem; color: var(--muted); padding: 8px 12px; line-height: 1.2;
   transition: background-color .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease);
 }
-.auth-tabs button[aria-selected="true"] { background: var(--white); color: var(--ink); box-shadow: var(--sh-xs); }
+.auth-tabs button[aria-selected="true"] { background: var(--surface, var(--white)); color: var(--ink); box-shadow: var(--sh-xs); }
 .auth-tabs button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
 .pw-wrap { position: relative; }
 .pw-wrap input { padding-right: 78px; }
@@ -563,7 +563,7 @@ a.hero-card-p--act:hover { color: var(--white); }
 .acct-btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
 .acct-menu {
   position: absolute; right: 0; top: calc(100% + 10px); z-index: 120; width: min(310px, calc(100vw - 32px));
-  background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg);
+  background: var(--surface, var(--white)); border: 1px solid var(--line); border-radius: var(--r-lg);
   box-shadow: var(--sh-xl); overflow: hidden; animation: rise .22s var(--ease-out) both;
 }
 .acct-menu a, .acct-menu button {
@@ -647,7 +647,7 @@ a.hero-card-p--act:hover { color: var(--white); }
 /* Junk hauling interest, on the job board */
 .haul-tally {
   display: grid; gap: 6px; margin: 0 0 20px; padding: 14px 18px;
-  background: var(--amber-050); border: 1px solid #F3C3AB; border-left: 4px solid var(--amber);
+  background: var(--amber-050); border: 1px solid var(--amber-line, #F3C3AB); border-left: 4px solid var(--amber);
   border-radius: var(--r);
 }
 .haul-tally p { margin: 0; font-size: .875rem; color: var(--muted); }
@@ -676,7 +676,7 @@ a.hero-card-p--act:hover { color: var(--white); }
    afternoon), a strip of the month's numbers, and the chosen day laid out
    like a day planner beside it (under it on a phone).
    ========================================================================== */
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--white); padding: 3px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--surface, var(--white)); padding: 3px; }
 .seg-b {
   border: 0; background: none; font: inherit; font-weight: 650; font-size: .875rem; color: var(--muted);
   padding: 7px 16px; border-radius: var(--r-pill); cursor: pointer; min-height: 36px;
@@ -696,7 +696,7 @@ a.hero-card-p--act:hover { color: var(--white); }
 .mo-title h1 small { font-weight: 600; color: var(--muted); font-size: .55em; letter-spacing: 0; }
 .mo-arrow {
   width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
-  background: var(--white); border: 1px solid var(--line); color: var(--pine-700);
+  background: var(--surface, var(--white)); border: 1px solid var(--line); color: var(--pine-700);
   transition: transform .18s var(--spring), border-color .18s var(--ease), background-color .18s var(--ease);
 }
 .mo-arrow:hover { border-color: var(--pine-500); background: var(--sky-050); transform: scale(1.06); }
@@ -704,14 +704,14 @@ a.hero-card-p--act:hover { color: var(--white); }
 .mo-tools { display: flex; align-items: center; gap: 10px; }
 .mo-today {
   font: inherit; font-weight: 650; font-size: .875rem; min-height: 42px; padding: 0 18px; cursor: pointer;
-  border-radius: var(--r-pill); background: var(--white); border: 1px solid var(--line); color: var(--ink);
+  border-radius: var(--r-pill); background: var(--surface, var(--white)); border: 1px solid var(--line); color: var(--ink);
 }
 .mo-today:hover { border-color: var(--pine-500); color: var(--pine-700); }
 
 /* The month in numbers */
 .mo-stats { display: grid; grid-template-columns: repeat(3, auto) 1fr; gap: 10px; margin-bottom: 18px; }
 .mo-stat {
-  background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 12px 18px;
+  background: var(--surface, var(--white)); border: 1px solid var(--line); border-radius: 14px; padding: 12px 18px;
   display: flex; align-items: baseline; gap: 8px; box-shadow: var(--sh-sm);
 }
 .mo-stat b { font-family: var(--f-head); font-size: 1.6rem; font-weight: 800; color: var(--pine-800); line-height: 1; }
@@ -726,7 +726,7 @@ a.hero-card-p--act:hover { color: var(--white); }
 /* Calendar beside the day */
 .mo-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
 .mo-cal {
-  background: var(--white); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--sh-md);
+  background: var(--surface, var(--white)); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--sh-md);
   padding: 10px 10px 14px; min-width: 0;
 }
 .mo { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
@@ -739,7 +739,7 @@ a.hero-card-p--act:hover { color: var(--white); }
 .mo-day {
   position: relative; min-width: 0; min-height: 124px; padding: 8px 8px 10px;
   display: flex; flex-direction: column; gap: 5px; cursor: pointer;
-  border-radius: 12px; background: var(--white); border: 1px solid transparent;
+  border-radius: 12px; background: var(--surface, var(--white)); border: 1px solid transparent;
   transition: background-color .15s var(--ease), border-color .15s var(--ease), box-shadow .15s var(--ease);
 }
 .mo-day:hover { background: var(--sky-050); border-color: var(--sky-line); }
@@ -802,7 +802,7 @@ a.hero-card-p--act:hover { color: var(--white); }
 
 /* The chosen day */
 .mo-side {
-  background: var(--white); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--sh-md);
+  background: var(--surface, var(--white)); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--sh-md);
   padding: 20px; position: sticky; top: 96px; scroll-margin-top: 130px;
 }
 .mo-side-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
@@ -810,7 +810,7 @@ a.hero-card-p--act:hover { color: var(--white); }
 .mo-side h2 { font-family: var(--f-head); font-weight: 800; font-size: 1.6rem; letter-spacing: -.01em; margin: 2px 0 0; color: var(--ink); }
 .mo-block {
   font: inherit; font-size: .8125rem; font-weight: 650; cursor: pointer; white-space: nowrap;
-  padding: 7px 12px; border-radius: var(--r-pill); background: var(--white); color: var(--muted); border: 1px solid var(--line);
+  padding: 7px 12px; border-radius: var(--r-pill); background: var(--surface, var(--white)); color: var(--muted); border: 1px solid var(--line);
 }
 .mo-block:hover { color: var(--amber-ink); border-color: var(--amber); }
 .mo-slots { display: grid; grid-auto-rows: minmax(76px, auto); gap: 8px; }
@@ -906,7 +906,7 @@ a.hero-card-p--act:hover { color: var(--white); }
 /* Documents (2026-10-03) */
 .doc-list { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; }
 .doc-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 12px;
-  border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface, var(--white)); }
 .doc-list li.is-off { opacity: .75; background: var(--paper-2); }
 .doc-list li > span { color: var(--muted); font-size: .875rem; }
 .doc-list li > .linkish { margin-left: auto; }
