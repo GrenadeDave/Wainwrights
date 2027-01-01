@@ -100,12 +100,11 @@
 .st-flow .flow-step::before { border-radius: 50%; background: var(--pine-950); color: var(--st-sky); box-shadow: 0 0 0 8px #F7FBFD; }
 
 /* The brothers */
-.st-brothers { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: 40px; align-items: end; padding: 36px 48px 0; }
-.st-brothers-art { display: flex; align-items: flex-start; justify-content: center; height: 300px; }
-.st-brothers-art img { flex: none; width: auto; height: 300px; }
-.st-brothers-art img:first-child { height: 470px; margin-right: -20px; }
-.st-brothers-copy { align-self: center; padding-bottom: 36px; }
+.st-brothers { padding: 40px 48px 0; text-align: center; }
+.st-brothers-copy { max-width: 62ch; margin: 0 auto; }
 .st-brothers-copy h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); }
+.st-brothers-art { margin-top: 14px; }
+.st-brothers-art img { display: block; width: 100%; max-width: 880px; height: auto; margin: 0 auto; }
 
 /* Closing band */
 .st-start-inner { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 40px; align-items: end; padding-top: clamp(56px, 7vw, 88px); }
@@ -130,8 +129,8 @@
   .st-special { grid-template-columns: 1fr; }
   .st-rates-inner { grid-template-columns: 1fr; }
   .st-rates-inner img { max-width: 460px; width: 100%; margin-inline: auto; }
-  .st-brothers { grid-template-columns: 1fr; gap: 20px; padding-inline: 32px; }
-  .st-brothers-copy { order: -1; padding-bottom: 0; }
+  .st-brothers { padding-inline: 32px; }
+  .st-brothers-art img { max-width: 620px; }
   .st-fix { padding: 32px 28px 0; }
   .st-fix img { height: 300px; }
 }
@@ -145,9 +144,6 @@
   .st-pair { grid-template-columns: 1fr; }
   .st-special { padding: 26px 22px; }
   .st-brothers { padding: 28px 22px 0; }
-  .st-brothers-art { height: 190px; }
-  .st-brothers-art img { height: 190px; }
-  .st-brothers-art img:first-child { height: 300px; margin-right: -14px; }
   .st-phone { max-width: 330px; }
   .st-links { flex-direction: column; gap: 0; }
 }
