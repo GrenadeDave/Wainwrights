@@ -26,11 +26,12 @@
 <script src="assets/js/studio-theme.js?v=726c3c67"></script>
 <link rel="stylesheet" href="assets/css/site.css?v=5d564671">
 <link rel="stylesheet" href="assets/css/studios.css?v=f860ee72">
-<link rel="stylesheet" href="assets/css/studio-plans.css?v=323a555c">
+<link rel="stylesheet" href="assets/css/studio-plans.css?v=124b13b3">
+<link rel="stylesheet" href="assets/css/studio-calc.css?v=67bd1741">
 <link rel="stylesheet" href="assets/css/studio-effects.css?v=4f20b00e">
 <link rel="stylesheet" href="assets/css/fx-pill.css?v=b5c2fee2">
 <link rel="stylesheet" href="assets/css/studio-rooms.css?v=68ab05dc">
-<link rel="stylesheet" href="assets/css/studio-skin.css?v=0d9d2138">
+<link rel="stylesheet" href="assets/css/studio-skin.css?v=1deef84e">
 <link rel="stylesheet" href="assets/css/studio-picker.css?v=b5f210d2">
 </head>
 <body>
@@ -79,26 +80,90 @@
 
 <main id="main" class="studio">
 
-<section class="st-plans-head">
-  <div class="wrap-narrow">
-    <p class="st-crumbs"><a href="studios.html">Studios</a> &rsaquo; Payment plans and terms</p>
-    <h1>What it costs, and how to pay</h1>
-    <p class="lede">These terms cover the Studio’s tech work only. Your written estimate has the final hours, price and dates for your job.</p>
+<!-- ============================ HEADLINE + PAYMENT CALCULATOR ============================ -->
+<section class="st-hero pl-hero">
+  <div class="wrap pl-hero-inner">
+    <div class="pl-hero-copy">
+      <p class="st-crumbs"><a href="studios.html">Studios</a> &rsaquo; Payment plans and terms</p>
+      <h1>What it costs, and how to pay</h1>
+      <form class="pc st-panel" data-plan-calc data-plan-from="350">
+        <div class="pc-row"><label for="pc-hours">Size of the project</label><output id="pc-size" for="pc-hours">20 hours</output></div>
+        <input id="pc-hours" type="range" min="1" max="80" value="20">
+        <fieldset>
+          <legend>How you want to pay</legend>
+          <div class="pc-ways">
+            <label><input type="radio" name="way" value="1"><span>In full</span></label>
+            <label><input type="radio" name="way" value="3"><span>3 months</span></label>
+            <label><input type="radio" name="way" value="6"><span>6 months</span></label>
+            <label><input type="radio" name="way" value="12" checked><span>12 months</span></label>
+          </div>
+        </fieldset>
+        <div aria-live="polite">
+          <p class="pc-pay"><b id="pc-amount">$116.66</b> <span id="pc-unit">a month</span></p>
+          <p class="pc-sum" id="pc-sum">12 payments, $1,400 in total. No interest. The last payment is $116.74.</p>
+        </div>
+      </form>
+      <p class="st-hero-note">An example at the project rate. Your written estimate has the final hours, price and dates.</p>
+    </div>
+    <div class="st-phone">
+      <img src="assets/img/studios/david-bigphone.webp" width="978" height="1483" alt="An illustration of David leaning on a giant phone" fetchpriority="high">
+      <div class="st-phone-screen pl-screen" aria-hidden="true">
+        <b id="pc-head">12 payments</b>
+        <ol id="pc-tiles" data-n="12"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li></ol>
+      </div>
+    </div>
+  </div>
+  <div class="ridge" aria-hidden="true">
+    <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+      <path d="M0,130 L0,84 L48,66 L92,90 L136,58 L184,86 L228,52 L276,82 L320,62 L368,92 L412,64 L458,88 L500,54 L548,84 L592,68 L640,94 L684,60 L730,86 L774,50 L820,80 L864,64 L910,90 L954,58 L1000,84 L1044,66 L1090,92 L1134,62 L1180,86 L1224,54 L1270,82 L1314,68 L1360,90 L1404,66 L1440,80 L1440,130 Z" fill="#12407A" opacity=".55"/>
+      <path d="M0,130 L0,100 L40,84 L84,104 L128,78 L176,102 L220,74 L268,98 L312,82 L360,106 L404,84 L450,104 L492,76 L540,100 L584,88 L632,108 L676,80 L722,102 L766,72 L812,96 L856,84 L902,106 L946,78 L992,100 L1036,86 L1082,108 L1126,82 L1172,102 L1216,76 L1262,98 L1306,86 L1352,106 L1396,86 L1440,98 L1440,130 Z" fill="#FAF7F0"/>
+    </svg>
   </div>
 </section>
 
-<section class="section section--tight">
-  <div class="wrap-narrow st-terms">
+<!-- ============================ RATES ============================ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Two rates, in writing first</h2>
+      <p class="lede">If the work takes less time than estimated, your bill goes down. If it needs more, work stops until you approve the change in writing.</p>
+    </div>
+    <div class="st-pair pl-rates">
+      <div class="st-panel st-fix">
+        <div>
+          <h3>Simple remote help</h3>
+          <p class="st-rate pl-big" data-studio-rate="simple">Ask for the rate</p>
+          <p>One small job.<span data-studio-minimum></span></p>
+        </div>
+        <img src="assets/img/studios/david-network.webp" width="1224" height="1192" alt="An illustration of David kneeling beside a router with a thumbs up" loading="lazy">
+      </div>
+      <div class="st-panel st-fix">
+        <div>
+          <h3>Project work</h3>
+          <p class="st-rate pl-big" data-studio-rate="project">Ask for the rate</p>
+          <p>Websites, apps and larger jobs, billed in 15-minute steps.</p>
+        </div>
+        <img src="assets/img/studios/david-apps.webp" width="1183" height="1186" alt="An illustration of David holding up a phone and a tablet" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
 
-    <h2>Rates</h2>
-    <dl class="st-rate-list">
-      <div><dt>Simple remote help</dt><dd class="st-rate" data-studio-rate="simple">Ask for the rate</dd><dd>One small job.<span data-studio-minimum></span></dd></div>
-      <div><dt>Project work</dt><dd class="st-rate" data-studio-rate="project">Ask for the rate</dd><dd>Websites, apps and larger jobs, billed in 15-minute steps.</dd></div>
-    </dl>
-    <p>If the work takes less time than estimated, your bill goes down. If it needs more, work stops until you approve the change in writing.</p>
-
-    <h2 id="plans">Payment plans</h2>
-    <p>Project work of $350 or more can be split into 3, 6 or 12 equal monthly payments. There is no interest, no credit check, no deposit and no larger payment at the end. The first payment is due when the work is scheduled, then on the same day each month. You can pay it off early at no cost.</p>
+<!-- ============================ PAYMENT PLANS ============================ -->
+<section class="section st-rates" id="plans">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>How a payment plan runs</h2>
+      <p class="lede">Project work of $350 or more can be split into 3, 6 or 12 equal monthly payments. No interest, no credit check, no deposit, and no larger payment at the end.</p>
+    </div>
+    <div class="flow st-flow reveal">
+      <div class="flow-step"><h3>Pick a length</h3><p>3, 6 or 12 months, written into your estimate.</p></div>
+      <div class="flow-step"><h3>First payment</h3><p>Due when the work is scheduled.</p></div>
+      <div class="flow-step"><h3>Same day monthly</h3><p>You get a reminder 7 days before each one.</p></div>
+      <div class="flow-step"><h3>Done, or done early</h3><p>Pay it off early any time at no cost.</p></div>
+    </div>
+    <details class="pl-more">
+      <summary>See common project sizes side by side</summary>
     <div class="st-table" role="region" aria-label="Example payment plans" tabindex="0">
       <table>
         <caption>Examples of the monthly payment. The last payment is adjusted by a few cents for rounding.</caption>
@@ -114,18 +179,54 @@
         </tbody>
       </table>
     </div>
-    <p><b>Paying in full:</b> take 10% off project work when you pay the whole estimate before the first day of work.</p>
-    <p><b>Ways to pay:</b> Venmo, Zelle, PayPal, Google Pay or cash. This website does not take payments.</p>
+    </details>
+  </div>
+</section>
 
-    <h2>Evenings, weekends and holidays</h2>
-    <p>The standard rate covers Monday to Friday, 7am to 10pm. Any extra is written in your estimate before you agree to it, and only one applies per day.</p>
-    <ul>
-      <li>Weekends and after hours: 10% more.</li>
-      <li>US federal holidays: 10% to 30% more, with the figure named in the estimate.</li>
-      <li>A standard work day is 3 hours. Up to 6 hours a day can be requested in writing for 10% more.</li>
-    </ul>
+<!-- ============================ WAYS TO PAY ============================ -->
+<section class="section">
+  <div class="wrap">
+    <div class="st-pair pl-pay">
+      <div class="st-panel">
+        <h2>Pay in full</h2>
+        <p class="pl-big">10% off</p>
+        <p>Pay the whole estimate before the first day of work and project work costs 10% less.</p>
+      </div>
+      <div class="st-panel">
+        <h2>Pay how you like</h2>
+        <ul class="pl-ways"><li>Venmo</li><li>Zelle</li><li>PayPal</li><li>Google Pay</li><li>Cash</li></ul>
+        <p>This website does not take payments.</p>
+      </div>
+    </div>
 
-    <h2>Questions about terms</h2>
+    <!-- ============================ HOURS ============================ -->
+    <div class="pl-hours" id="hours">
+      <div>
+        <h2>Evenings, weekends and holidays</h2>
+        <p>The standard rate covers Monday to Friday, 7am to 10pm. Weekends and after hours are 10% more.</p>
+        <p><b>US federal holidays</b> are 10% to 30% more, with the figure named in the estimate.</p>
+        <p><b>Longer days:</b> a standard work day is 3 hours. Up to 6 hours a day can be requested in writing for 10% more.</p>
+        <p>Any extra is written in your estimate before you agree to it, and only one applies per day.</p>
+      </div>
+      <div class="wk" role="img" aria-label="A week at a glance: Monday to Friday, 7am to 10pm, is the standard rate. Before 7am, after 10pm and all weekend are 10% more.">
+        <span class="wk-d">Mon</span><span class="wk-d">Tue</span><span class="wk-d">Wed</span><span class="wk-d">Thu</span><span class="wk-d">Fri</span><span class="wk-d">Sat</span><span class="wk-d">Sun</span>
+        <span class="wk-t wk-t1">7am</span><span class="wk-t wk-t2">10pm</span>
+        <span class="wk-x wk-early">10% more</span>
+        <span class="wk-std">Standard rate</span>
+        <span class="wk-x wk-late">10% more</span>
+        <span class="wk-x wk-end">10% more</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TERMS ============================ -->
+<section class="section st-rates" id="terms">
+  <div class="wrap pl-terms">
+    <div class="pl-terms-head">
+      <h2>The fine print, in plain English</h2>
+      <p>These terms cover the Studio’s tech work only.</p>
+    </div>
     <div class="faq reveal">
       <details>
         <summary>What if I miss a payment?</summary>
@@ -160,11 +261,22 @@
         <div class="faq-body"><p>No. That limit is for handyman work under California contractor law. Websites, apps and computer help are not construction work.</p></div>
       </details>
     </div>
+  </div>
+</section>
 
-    <div class="btn-row st-plans-cta">
-      <a class="btn btn-primary btn-lg" href="contact.html?service=tech#estimate">Get a free tech estimate</a>
-      <a class="btn st-btn-line btn-lg" href="tel:+12094591846">Call (209) 459-1846</a>
+<!-- ============================ START ============================ -->
+<section class="st-start">
+  <div class="wrap st-start-inner">
+    <div class="st-start-copy">
+      <h2>Want a real number for your job?</h2>
+      <p class="lede">Send a few sentences and you get a written estimate before any paid work.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-lg" href="contact.html?service=tech#estimate">Get a free tech estimate</a>
+        <a class="btn st-btn-line btn-lg" href="tel:+12094591846">Call (209) 459-1846</a>
+      </div>
+      <ul class="st-links"><li><a href="studios.html">Back to the Studio</a></li></ul>
     </div>
+    <img class="pl-end" src="assets/img/studios/david-present.webp" width="645" height="971" alt="" loading="lazy">
   </div>
 </section>
 
@@ -240,6 +352,7 @@
 <script src="assets/js/config.js?v=82fdb64d"></script>
 <script src="assets/js/site.js?v=3791ca65"></script>
 <script src="assets/js/fx.js?v=a88a3837"></script>
+<script src="assets/js/studio-calc.js?v=fd3ebe34"></script>
 <script src="assets/js/studios.js?v=a87655c1"></script>
 <script src="assets/js/fx-pill.js?v=4aed23b3"></script>
 <script src="assets/js/fx-magnetic.js?v=ef69fc65"></script>
