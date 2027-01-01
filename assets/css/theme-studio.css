@@ -18,7 +18,7 @@
 [data-theme="dark"] .st-fix { background-image: radial-gradient(58% 38% at 50% 78%, #57ACD6, transparent 100%); }
 /* On the picture's own box, so the pool follows it at every size and stays off the words */
 [data-theme="dark"] .st-brothers-art { background: radial-gradient(50% 54% at 50% 55%, #57ACD6, transparent 100%); }
-[data-theme="dark"] .st-rates { background-image: radial-gradient(25% 62% at 25% 56%, #57ACD6, transparent 100%); }
+[data-theme="dark"] .st-rates:has(.st-rates-inner) { background-image: radial-gradient(25% 62% at 25% 56%, #57ACD6, transparent 100%); }
 [data-theme="dark"] .studio :is(.st-links a, .st-try .link-arrow) { color: var(--pine-950); }
 [data-theme="dark"] .studio .st-btn-line:hover { background: #fff; color: #00132B; }
 [data-theme="dark"] .st-flow .flow-step::before { background: #1C6188; color: #fff; box-shadow: 0 0 0 8px var(--paper); }
@@ -28,7 +28,7 @@
 [data-theme="dark"] .nav.has-pill .fx-pill { background: var(--paper-3); }
 @media (max-width: 920px) {
   [data-theme="dark"] .st-build { background-image: radial-gradient(70% 34% at 50% 78%, #57ACD6, transparent 100%); }
-  [data-theme="dark"] .st-rates { background-image: radial-gradient(70% 34% at 50% 24%, #57ACD6, transparent 100%); }
+  [data-theme="dark"] .st-rates:has(.st-rates-inner) { background-image: radial-gradient(70% 34% at 50% 24%, #57ACD6, transparent 100%); }
 }
 @media (max-width: 640px) {
   [data-theme="dark"] .st-hero, [data-theme="dark"] .st-start { background-image: radial-gradient(80% 32% at 50% 78%, #5DB4DE, transparent 100%); }
@@ -38,3 +38,10 @@
 
 /* Service pages: the pool sits on the picture's own box */
 [data-theme="dark"] .sv-head-inner > img { background: radial-gradient(50% 50% at 50% 54%, #57ACD6, transparent 100%); }
+
+/* Payment plans page */
+[data-theme="dark"] .pc { background: var(--surface); }
+[data-theme="dark"] .pc input[type="range"]::-webkit-slider-thumb { border-color: var(--surface); }
+[data-theme="dark"] .pc input[type="range"]::-moz-range-thumb { border-color: var(--surface); }
+[data-theme="dark"] .pl-more .st-table { background: var(--surface); }
+[data-theme="dark"] .st-rates .st-flow .flow-step::before { box-shadow: 0 0 0 8px var(--st-panel-night); }
