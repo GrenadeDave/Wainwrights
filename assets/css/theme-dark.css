@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Dark theme: how the site behaves at night, apart from the
+   colours themselves (theme-midnight.css). It repairs the places where one
+   light token did two jobs. theme.js switches it on with data-theme="dark".
+   ========================================================================== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --cream: #F6F4EE;                 /* text on navy bands, never a ground */
+  --amber-ink: #FF9C6B;             /* orange text on dark grounds */
+  --clay-600: var(--amber-ink); --clay-ink: var(--amber-ink);
+  --pine-600: #8FC0F2;              /* links */
+  --fire: #FF9480;
+  --sh-xs: 0 1px 2px rgba(0,0,0,.3);
+  --sh-sm: 0 2px 6px rgba(0,0,0,.3), 0 6px 16px rgba(0,0,0,.25);
+  --sh-md: 0 8px 20px rgba(0,0,0,.3), 0 16px 40px rgba(0,0,0,.28);
+  --sh-lg: 0 20px 44px rgba(0,0,0,.42), 0 6px 14px rgba(0,0,0,.28);
+}
+
+/* Blue-as-text that the light theme draws in deep navy */
+[data-theme="dark"] :is(.form-status, .story-turn, .story-quote, .tech-ic, .legal a, .photo-ph b) { color: var(--pine-600); }
+[data-theme="dark"] .zone-tally.is-done { background: #154483; }
+[data-theme="dark"] .svc-card:hover .svc-num,
+[data-theme="dark"] .star-pick button:hover { color: var(--amber-ink); }
+[data-theme="dark"] :is(.jumpbar .fx-pill, .jumpbar :not(.has-pill) > a.is-active) { background: #25589E; }
+[data-theme="dark"] .cta-band { background: var(--cta); }
+[data-theme="dark"] .cta-band .btn-light:hover { color: #A33200; }
+[data-theme="dark"] .btn-light:hover { background: #fff; color: #0D1723; }
+[data-theme="dark"] .btn-outline { border-color: rgba(255,255,255,.5); }
+[data-theme="dark"] .svc-grid .svc-icon { background: var(--paper-3); }
+[data-theme="dark"] :is(.svc-grid .card:hover .svc-icon, .m-link:hover .m-ic) { background: var(--amber-600); color: #fff; }
+[data-theme="dark"] .svc-num { color: var(--muted); }
+[data-theme="dark"] .mobile-nav a.m-link[aria-current="page"] .m-ic { color: var(--amber-ink); }
+[data-theme="dark"] :is(.site-header .brand-mark, .story-sign img) { content: url("../img/logo-badge-dark-256.png"); }
+
+/* Dozens of tinted rules in a row turn the page brown; the orange edge is enough */
+[data-theme="dark"] .rule--trade { background: var(--surface); border-left-color: var(--amber); }
+
+/* Cards lift by tone at night, so they get a lit top edge, not a bigger shadow */
+[data-theme="dark"] :is(.card, .form-card, .stat, .quote-card, .zone, .dst-panel, .rule) { box-shadow: inset 0 1px 0 rgba(255,255,255,.05), var(--sh-xs); }
+[data-theme="dark"] .card:hover { border-color: var(--line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), var(--sh-lg); }
+
+/* Pictures: painted daylight scenes ease down a little; cut-outs are untouched */
+[data-theme="dark"] :is(.media-frame img:not(.work-figure):not(.figure-tile), .shot img) { filter: brightness(.9); }
+[data-theme="dark"] .media-frame .work-figure { background: radial-gradient(70% 62% at 50% 56%, var(--glow), var(--paper-3) 100%); }
+
+/* Arrows and ticks drawn in dark ink */
+[data-theme="dark"] .jump-select, [data-theme="dark"] .field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23C9D3DE' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+[data-theme="dark"] .faq summary::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F2F5F8' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+}
+[data-theme="dark"] .faq details[open] summary::after { background-color: var(--amber-600); }
+[data-theme="dark"] .faq { border-top-color: var(--line); }
+
+[data-theme="dark"] ::placeholder { color: var(--muted); opacity: 1; }
+
+/* The defensible-space map, redrawn for night */
+[data-theme="dark"] .zone-map stop:first-child { stop-color: var(--paper-2); }
+[data-theme="dark"] .zone-map stop:last-child { stop-color: var(--paper); }
+[data-theme="dark"] .zone-map circle[fill="#EFF4FA"] { fill: #1B3A5E; }
+[data-theme="dark"] .zone-map circle[fill="#FDEEE6"] { fill: #5A2E1B; stroke: #FF9C6B; }
+[data-theme="dark"] .zone-map circle[fill="#FAE2DB"] { fill: #7A2C20; stroke: #FF9480; }
+[data-theme="dark"] .zone-map path[stroke="#D3C9B4"] { stroke: #2B2F36; }
+[data-theme="dark"] .zone-map path[stroke="#EFE8DA"] { stroke: #4A4F58; }
+[data-theme="dark"] .zone-map rect[fill="#F6F4EE"] { fill: #0D1723; }
+[data-theme="dark"] .zone-map :is(text[fill="#154483"], text[fill="#25589E"]) { fill: #B9D8F7; }
+[data-theme="dark"] .zone-map text[fill="#A33200"] { fill: #FFB48F; }
+[data-theme="dark"] .zone-map text[fill="#B4452E"] { fill: #FFC0B3; }
+[data-theme="dark"] .zone-map g[fill="#566276"] { fill: #DCE5EE; }
+[data-theme="dark"] .zone-map rect[fill="#0B3468"] { fill: #0A2A52; }

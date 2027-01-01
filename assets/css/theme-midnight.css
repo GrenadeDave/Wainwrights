@@ -1,0 +1,28 @@
+/* ==========================================================================
+   Midnight navy: the dark palette, and nothing else. David's pick, 2027-01-01.
+   To change a dark colour site-wide, change it here. Re-check text contrast.
+   ========================================================================== */
+:root[data-theme="dark"] {
+  --paper: #0A1626;
+  --paper-2: #0F1F34;
+  --paper-3: #1A2F4B;
+  --surface: #14273F;
+  --line: #2A4260;
+  --line-soft: #213751;
+  --glass-rgb: 10,22,38;
+  --ink: #F2F6FB;
+  --body: #C6D1DE;
+  --muted: #9DADC0;
+  --pine-050: #1B3556;
+  --amber-050: #3A2318;
+  --amber-line: #7A4428;
+  --sky-050: #132A45;
+  --sky-100: #1A3A5E;
+  --sky-line: #2C4B70;
+  --fire-050: #3D1C1A;
+  --pine-950: #00101F;
+  --cta: #9C3000;
+  --glow: #3B6E9F;
+  --st-panel-night: #163C57;
+  --ink-fill: #020C18;
+}

@@ -1,0 +1,37 @@
+/* ==========================================================================
+   Studios at night: the daytime sky becomes dusk. David's navy clothes vanish
+   on navy, so each figure stands in a pool of lighter sky.
+   ========================================================================== */
+[data-theme="dark"] .studio {
+  --st-sky: #1C6188; --st-sky-200: #2C5F7F; --st-sky-100: var(--st-panel-night); --st-link: #8FD3F5;
+  --pine-950: #F3F9FD;              /* inside the Studio this token is text */
+  background: var(--paper);
+}
+[data-theme="dark"] .studio-door { background: radial-gradient(300px 260px at calc(100% - 180px) 70%, #5DB4DE, transparent 100%) #1C6188; --pine-950: #F3F9FD; }
+[data-theme="dark"] .st-hero { background-image: radial-gradient(29% 60% at 78% 58%, #62BAE4, transparent 100%); }
+[data-theme="dark"] .st-start { background-image: radial-gradient(28% 66% at 78% 62%, #5DB4DE, transparent 100%); }
+[data-theme="dark"] :is(.st-hero, .st-start)::before { opacity: .35; }
+[data-theme="dark"] .st-hero .ridge path:first-child { fill: #0B2F47; opacity: .7; }
+[data-theme="dark"] .st-hero .ridge path:last-child { fill: var(--paper); }
+[data-theme="dark"] .st-hero .ridge::after { background: var(--paper); }
+[data-theme="dark"] .st-build { background-image: radial-gradient(20% 58% at 50% 62%, #57ACD6, transparent 100%); }
+[data-theme="dark"] .st-fix { background-image: radial-gradient(58% 38% at 50% 78%, #57ACD6, transparent 100%); }
+[data-theme="dark"] .st-brothers { background-image: radial-gradient(22% 80% at 23% 66%, #57ACD6, transparent 100%); }
+[data-theme="dark"] .st-rates { background-image: radial-gradient(25% 62% at 25% 56%, #57ACD6, transparent 100%); }
+[data-theme="dark"] .studio .st-links a { color: var(--pine-950); }
+[data-theme="dark"] .studio .st-btn-line:hover { background: #fff; color: #00132B; }
+[data-theme="dark"] .st-flow .flow-step::before { background: #1C6188; color: #fff; box-shadow: 0 0 0 8px var(--paper); }
+/* The phone in the picture is painted light, so its words stay dark */
+[data-theme="dark"] .st-phone-screen { --pine-950: #00132B; }
+[data-theme="dark"] .st-phone-screen b { color: #00132B; }
+[data-theme="dark"] .nav.has-pill .fx-pill { background: var(--paper-3); }
+@media (max-width: 920px) {
+  [data-theme="dark"] .st-build { background-image: radial-gradient(70% 34% at 50% 78%, #57ACD6, transparent 100%); }
+  [data-theme="dark"] .st-rates { background-image: radial-gradient(70% 34% at 50% 24%, #57ACD6, transparent 100%); }
+  [data-theme="dark"] .st-brothers { background-image: radial-gradient(70% 50% at 50% 84%, #57ACD6, transparent 100%); }
+}
+@media (max-width: 640px) {
+  [data-theme="dark"] .st-hero, [data-theme="dark"] .st-start { background-image: radial-gradient(80% 32% at 50% 78%, #5DB4DE, transparent 100%); }
+  [data-theme="dark"] .st-build { background-image: radial-gradient(80% 30% at 50% 20%, #57ACD6, transparent 100%); }
+  [data-theme="dark"] .studio-door { background: radial-gradient(75% 40% at 50% 80%, #5DB4DE, transparent 100%) #1C6188; }
+}
