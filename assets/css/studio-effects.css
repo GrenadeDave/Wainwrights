@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Studio effects — studios.html only. Each block pairs with one small script;
+   if a script does not load, the page simply stays still.
+   ========================================================================== */
+
+/* Magnetic button (fx-magnetic.js): uses translate, so it adds to the
+   button's own hover lift instead of replacing it. */
+.studio .btn-primary {
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), background-color .2s var(--ease),
+              color .2s var(--ease), translate .45s var(--spring);
+}
+.studio .btn-primary.is-pulled { translate: var(--pull-x, 0) var(--pull-y, 0); transition-duration: .2s, .2s, .2s, .2s, .12s; }
+
+/* Button to progress (fx-progress.js): the label gives way to a moving bar
+   while the Studio's own site opens. */
+.btn.is-opening { pointer-events: none; }
+.btn.is-opening::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px;
+  background: linear-gradient(90deg, transparent, var(--white), transparent);
+  background-size: 50% 100%; background-repeat: no-repeat;
+  animation: st-opening 1.1s linear infinite;
+}
+@keyframes st-opening { from { background-position: -100% 0; } to { background-position: 200% 0; } }
+
+/* Skeleton handoff (fx-skeleton.js): a soft block holds the picture's place,
+   then the picture takes over. */
+img.is-waiting {
+  color: transparent; border-radius: 28px 28px 0 0;
+  background: linear-gradient(100deg, rgba(255,255,255,.35) 35%, rgba(255,255,255,.85) 50%, rgba(255,255,255,.35) 65%) 0 0 / 250% 100%;
+  animation: st-wait 1.5s linear infinite;
+}
+img.is-arriving { animation: st-arrive .5s var(--ease-out); }
+@keyframes st-wait { from { background-position: 120% 0; } to { background-position: -60% 0; } }
+@keyframes st-arrive { from { opacity: 0; } }
+
+/* Velocity tilt (fx-lean.js): the figures lean with the speed of the scroll,
+   from the feet. */
+.js .st-build img, .js .st-fix img, .js .st-brothers-art img { transform-origin: 50% 100%; rotate: var(--lean, 0deg); }

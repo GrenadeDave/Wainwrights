@@ -1,0 +1,15 @@
+/* ==========================================================================
+   Pill glide — one highlight slides between links instead of each link
+   switching its own on and off. Pairs with fx-pill.js; without the script
+   the links keep their normal highlight.
+   ========================================================================== */
+.has-pill { position: relative; isolation: isolate; }
+.fx-pill {
+  position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none;
+  border-radius: var(--r-pill); background: var(--ink); opacity: 0;
+}
+.fx-pill.is-on { opacity: 1; }
+.fx-pill.is-ready { transition: transform .38s var(--ease-out), width .38s var(--ease-out), opacity .2s var(--ease); }
+.jumpbar .has-pill a.is-active { background: transparent; }
+.nav.has-pill .fx-pill { background: #BFE4F7; }
+.nav.has-pill a::after { display: none; }
