@@ -36,7 +36,5 @@
   [data-theme="dark"] .studio-door { background: radial-gradient(75% 40% at 50% 80%, #5DB4DE, transparent 100%) #1C6188; }
 }
 
-/* The room picker: cards go dark; each room's stage keeps its own colours */
-[data-theme="dark"] .st-room-card { background: var(--surface); }
-[data-theme="dark"] :is(.st-room-card span, .st-thanks span) { color: var(--body); }
-[data-theme="dark"] .studio .st-stage-title { color: var(--room-ink); }
+/* Service pages: the pool sits on the picture's own box */
+[data-theme="dark"] .sv-head-inner > img { background: radial-gradient(50% 50% at 50% 54%, #57ACD6, transparent 100%); }
