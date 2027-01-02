@@ -43,6 +43,10 @@ html[data-room] .bx {
 .bx-tabs button:hover { background: var(--bx-bg); }
 .bx-tabs [aria-selected="true"] { background: var(--bx-ink) !important; color: var(--bx-panel); }
 
+/* Full screen covers the rest of the site */
+.bx.is-full { position: fixed; inset: 0; z-index: 200; border: 0; } .bx.is-full .bx-app { height: 100dvh; }
+.bx-locked { overflow: hidden; }
+
 /* Preview hides the tools and gives the page the whole width */
 .bx[data-mode="preview"] .bx-app { grid-template-areas: 'bar bar bar' 'stage stage stage'; }
 .bx[data-mode="preview"] :is(.bx-tabs, .bx-panel) { display: none; }

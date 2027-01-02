@@ -12,6 +12,7 @@ function syncField(el, next, active) {
 }
 function syncNode(el, next, active) {
   if (el.nodeType !== 1) { if (el.nodeValue !== next.nodeValue) el.nodeValue = next.nodeValue; return; }
+  if (el.nodeName === 'CANVAS') return;                      // its size belongs to the effect drawing in it
   for (const { name } of [...el.attributes]) if (!next.hasAttribute(name) && !(name === 'open' && el.nodeName === 'DETAILS')) el.removeAttribute(name);
   for (const { name, value } of next.attributes) if (el.getAttribute(name) !== value && !(name === 'open' && el.nodeName === 'DETAILS')) el.setAttribute(name, value);
   /* Words being typed right now belong to the person typing. */

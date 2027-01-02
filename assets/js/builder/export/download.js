@@ -1,7 +1,8 @@
 /* Collects fonts and pictures, builds the files and hands them to the browser. */
-import { FONTS, FONT_LICENCE } from '../catalog/fonts.js';
+import { FONT_LICENCE } from '../catalog/fonts.js';
 import { slugify } from '../model/text.js';
 import { asDataUrl, getPicture, packPictures, pictureIds } from '../store/images.js';
+import { facesUsed } from '../render/used.js';
 import { buildFiles, singleFile } from './build.js';
 import { writeDesign } from './design-file.js';
 import { makeZip } from './zip.js';
@@ -16,7 +17,7 @@ function give(name, data, type) {
 const ready = async (blob) => ({ bytes: new Uint8Array(await blob.arrayBuffer()), url: await asDataUrl(blob) });
 
 async function gather(s) {
-  const fonts = {}, pictures = {}, faces = FONTS[s.style.font].faces.map((f) => f.file);
+  const fonts = {}, pictures = {}, faces = facesUsed(s).map((f) => f.file);
   for (const file of faces.length ? [...faces, FONT_LICENCE] : []) {
     const r = await fetch(new URL(file, FONT_FOLDER));
     if (!r.ok) throw new Error('The fonts could not be fetched. Check your connection and try again.');

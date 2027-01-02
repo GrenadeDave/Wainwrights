@@ -1,15 +1,10 @@
-/* Ready-made starting points. Each one only changes what is listed here. */
+/* Whole-site starting points: which sections Home gets, and the look. */
+const site = (label, note, home, pages, goal, style) => ({ label, note, home, pages, goal, style });
+const on = (services, products, about, contact) => ({ services, products, about, contact });
 export const STARTERS = [
-  { id: 'services', label: 'Service business', note: 'Trades, cleaning, pet care',
-    pages: { services: true, products: false, about: true, contact: true }, goal: 'calls', style: { palette: 'ember', font: 'studio' },
-    home: ['hero', 'features', 'services', 'about', 'cta'] },
-  { id: 'shop', label: 'Small shop', note: 'Makers, food, gifts',
-    pages: { services: false, products: true, about: true, contact: true }, goal: 'sales', style: { palette: 'sunrise', font: 'classic' },
-    home: ['announce', 'hero', 'products', 'media', 'cta'] },
-  { id: 'portfolio', label: 'Show my work', note: 'Photos first, then contact',
-    pages: { services: true, products: false, about: true, contact: true }, goal: 'info', style: { palette: 'slate', font: 'modern' },
-    home: ['hero', 'gallery', 'services', 'testimonials', 'cta'] },
-  { id: 'onepage', label: 'One page', note: 'Everything on a single page',
-    pages: { services: false, products: false, about: false, contact: false }, goal: 'calls', style: { palette: 'ocean', font: 'industrial' },
-    home: ['hero', 'services', 'about', 'faq', 'contact'] },
+  { id: 'trades', ...site('Local service', 'Trades, cleaning, care', ['hero', 'features', 'services', 'testimonials', 'cta'], on(true, false, true, true), 'calls', { palette: 'ember', font: 'studio', mood: 'light', corners: 'round', header: 'solid' }) },
+  { id: 'shop', ...site('Small shop', 'Things to sell', ['photo', 'products', 'about', 'faq', 'cta'], on(false, true, true, true), 'sales', { palette: 'sunrise', font: 'friendly', mood: 'light', corners: 'pill', header: 'glass' }) },
+  { id: 'maker', ...site('Maker or artist', 'Pictures first', ['centre', 'gallery', 'about', 'contact'], on(false, false, true, true), 'info', { palette: 'plum', font: 'elegant', mood: 'light', corners: 'soft', header: 'solid' }) },
+  { id: 'bold', ...site('Bold and dark', 'Night colours, big type', ['centre', 'numbers', 'pricing', 'faq', 'cta'], on(true, false, true, true), 'bookings', { palette: 'ocean', font: 'tech', mood: 'dark', corners: 'round', header: 'glass' }) },
+  { id: 'empty', ...site('Start empty', 'One blank section', ['blank'], on(false, false, false, false), 'info', {}) },
 ];

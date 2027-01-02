@@ -1,7 +1,10 @@
-/* The little script inside every customer's site: menu, gentle reveal, message
+/* The little script inside every customer's site: menu, effects, message
    form, and page switching for the single-file version. Written as a normal
    function so it can be read and checked, then turned into text. */
-/* global document, window, location, IntersectionObserver */
+import { effectsUsed } from './used.js';
+import { fxEngine } from './fx-engine.js';
+
+/* global document, window, location, FX */
 function siteScript() {
   var site = document.querySelector('.site');
   if (!site) return;
@@ -29,13 +32,7 @@ function siteScript() {
   }
   if (pages.length) { window.addEventListener('hashchange', route); route(); }
 
-  var items = [].slice.call(site.querySelectorAll('.reveal'));
-  if ('IntersectionObserver' in window) {
-    var seen = new IntersectionObserver(function (list) {
-      list.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('is-in'); seen.unobserve(x.target); } });
-    }, { rootMargin: '0px 0px -6% 0px' });
-    items.forEach(function (el) { seen.observe(el); });
-  } else items.forEach(function (el) { el.classList.add('is-in'); });
+  fxEngine(site, FX, {}).sync();
 
   site.querySelectorAll('[data-contact-form]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
@@ -46,4 +43,9 @@ function siteScript() {
     });
   });
 }
-export const SITE_SCRIPT = `(${siteScript})();\n`;
+/* Effects are written as methods, so "run(el, p, env) {" becomes a function. */
+const asFunction = (fn) => `function ${String(fn)}`;
+export function siteScriptFor(s) {
+  const runs = effectsUsed(s).filter((e) => e.run).map((e) => `${e.id}:${asFunction(e.run)}`);
+  return `(function(){\nvar FX={${runs.join(',\n')}};\n${fxEngine}\n(${siteScript})();\n})();\n`;
+}

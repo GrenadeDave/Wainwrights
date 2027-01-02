@@ -20,6 +20,8 @@ export function createStore(initial) {
       tell({ from });
       return result;
     },
+    /* Tidying that follows from the last change, so it is not a step of its own. */
+    amend(edit) { const draft = clone(state); edit(draft); const next = normalize(draft); if (JSON.stringify(next) === JSON.stringify(state)) return; state = next; tell({ from: null }); },
     undo: () => jump(history.undo(state)),
     redo: () => jump(history.redo(state)),
     canUndo: () => history.canUndo,

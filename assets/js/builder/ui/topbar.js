@@ -15,6 +15,8 @@ export function createTopbar({ root, store, session, actions, canvas }) {
     if (b.dataset.do) actions[b.dataset.do]();
     if (b.dataset.device) actions.device(b.dataset.device);
     if (b.dataset.mode) actions.mode(session.get().mode === 'edit' ? 'preview' : 'edit');
+    if ('grid' in b.dataset) session.set({ grid: !session.get().grid });
+    if ('full' in b.dataset) session.set({ full: !session.get().full });
     if ('replay' in b.dataset) canvas.replay();
     if ('keys' in b.dataset) help.showModal();
   });
@@ -38,7 +40,10 @@ export function createTopbar({ root, store, session, actions, canvas }) {
       bar.querySelector('[data-do="redo"]').disabled = !store.canRedo();
       bar.querySelectorAll('[data-device]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.device === v.device)));
       bar.querySelector('[data-mode]').textContent = v.mode === 'edit' ? 'Preview' : 'Back to editing';
-      bar.querySelector('[data-replay]').hidden = v.mode === 'edit' || s.style.motion === 'off';
+      bar.querySelector('[data-replay]').hidden = v.mode === 'edit';
+      bar.querySelector('[data-grid]').setAttribute('aria-pressed', String(v.grid)); bar.querySelector('[data-grid]').hidden = v.mode !== 'edit';
+      bar.querySelector('[data-full]').setAttribute('aria-pressed', String(v.full));
+      root.classList.toggle('is-full', v.full); document.documentElement.classList.toggle('bx-locked', v.full);
       root.dataset.mode = v.mode;
     },
   };

@@ -10,12 +10,12 @@ function base(state, page, extra) {
   return { state, page, theme, edit: false, mark: svgUrl(markSvg(state, theme)), year: new Date().getFullYear(), ...extra };
 }
 export function folderContext(state, page, picture) {
-  return base(state, page, { picture, mark: 'assets/img/mark.svg', href: fileOf, homeAnchor: (t) => `${page === 'home' ? '' : 'index.html'}#s-${t}` });
+  return base(state, page, { picture, mark: 'assets/img/mark.svg', href: fileOf, homeAnchor: (t) => `${page === 'home' ? '' : 'index.html'}#${t}` });
 }
 export function singleContext(state, page, picture) {
   const prefix = page === 'home' ? '' : `${page}-`;
-  return base(state, page, { picture, prefix, href: (id) => `#${id}`, homeAnchor: (t) => `#s-${t}` });
+  return base(state, page, { picture, prefix, href: (id) => `#${id}`, homeAnchor: (t) => `#${t}` });
 }
-export function editorContext(state, page, picture, { edit, editable }) {
-  return base(state, page, { picture, edit, editable, href: (id) => `#page:${id}`, homeAnchor: (t) => `#s-${t}` });
+export function editorContext(state, page, picture, { edit }) {
+  return base(state, page, { picture, edit, href: (id) => `#page:${id}`, homeAnchor: (t) => `#${t}` });
 }

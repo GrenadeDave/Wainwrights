@@ -1,33 +1,34 @@
 /* The keyboard. SHORTCUTS is also what the help window lists. */
 export const SHORTCUTS = [
-  ['Ctrl + Z', 'Undo'], ['Ctrl + Shift + Z', 'Redo'], ['Up / Down', 'Choose the block above or below'], ['Enter', 'Type in the chosen block'],
-  ['Escape', 'Stop typing, then let go of the block'], ['Alt + Up / Down', 'Move the block'], ['Alt + Left / Right', 'Narrower or wider'], ['Ctrl + D', 'Duplicate the block'], ['Delete', 'Delete the block'],
+  ['Ctrl + Z', 'Undo'], ['Ctrl + Shift + Z', 'Redo'], ['Arrow keys', 'Move what is chosen'], ['Shift + arrows', 'Move it further'], ['Alt + arrows', 'Make it bigger or smaller'],
+  ['Enter', 'Type in it'], ['Escape', 'Stop typing, then let go'], ['Shift + click', 'Choose more than one'], ['Alt while dragging', 'Place it without snapping'], ['Shift while resizing', 'Keep the proportions'],
+  ['Ctrl + D', 'Duplicate'], ['Ctrl + C, X, V', 'Copy, cut, paste'], ['Ctrl + G', 'Group'], ['Ctrl + Shift + G', 'Ungroup'], ['Ctrl + ]', 'Bring forward'], ['Ctrl + [', 'Send back'], ['Ctrl + A', 'Choose everything in the section'],
+  ['Ctrl + B, I, U', 'Bold, italic, underline'], ['Delete', 'Delete'],
 ];
-export function bindKeys({ root, canvas, session, actions, say }) {
+const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+export function bindKeys({ root, canvas, session, actions, edit, menu, say }) {
   document.addEventListener('keydown', (e) => {
     const path = e.composedPath(), el = path[0], inside = path.includes(root);
-    if (!inside && el !== document.body) return;
-    if (document.querySelector('dialog[open]')) return;
+    if ((!inside && el !== document.body) || document.querySelector('dialog[open]') || e.defaultPrevented) return;
     const cmd = e.ctrlKey || e.metaKey, key = e.key.toLowerCase(), typing = el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.nodeName), v = session.get();
     const run = (name, ...args) => { e.preventDefault(); actions[name](...args); };
     if (cmd && key === 'z') return run(e.shiftKey ? 'redo' : 'undo');
     if (cmd && key === 'y') return run('redo');
     if (cmd && key === 's') { e.preventDefault(); say('Your design saves by itself in this browser.'); return; }
-    if (v.mode !== 'edit') return;
-    const onPage = path.includes(canvas.host) || el === document.body;
-    if (e.key === 'Escape') {
-      if (el.isContentEditable) { e.preventDefault(); const b = el.closest('[data-block]'); if (b) b.focus({ preventScroll: true }); else el.blur(); } else if (v.selected && !typing) run('select', null);
+    if (v.mode !== 'edit') { if (e.key === 'Escape') run('mode', 'edit'); return; }
+    const some = v.ids.length > 0, mark = cmd && { b: 'b', i: 'i', u: 'u' }[key];
+    if (mark && (el.isContentEditable || (some && !(typing && path.includes(root.querySelector('[data-panel]')))))) { e.preventDefault(); edit.mark(mark); return; }
+    if (e.key === 'Escape') { if (menu.close()) return; if (v.typing) { e.preventDefault(); edit.end(); } else if (!typing && (some || v.sec)) run('nothing'); else if (!typing && v.full) session.set({ full: false }); return; }
+    if (typing || !(path.includes(canvas.host) || path.includes(root.querySelector('[data-overlay]')) || el === document.body)) return;
+    if (cmd) {
+      const what = { d: ['duplicate'], c: ['copy'], x: ['cut'], v: ['paste'], a: ['all'], g: [e.shiftKey ? 'ungroup' : 'group'], ']': ['layer', e.shiftKey ? 'front' : 'up'], '[': ['layer', e.shiftKey ? 'back' : 'down'], '}': ['layer', 'front'], '{': ['layer', 'back'] }[key];
+      if (what && (some || /[vad]/.test(key) || (key === 'c' && some))) run(...what);
       return;
     }
-    if (typing && el.isContentEditable && e.key === 'Enter' && !('multi' in el.dataset)) { e.preventDefault(); el.closest('[data-block]')?.focus({ preventScroll: true }); return; }
-    if (typing || !v.selected || !onPage) return;
-    const follow = () => { const b = canvas.blockEl(session.get().selected); if (b) { b.focus({ preventScroll: true }); canvas.show(session.get().selected); } };
-    if (cmd && key === 'd') { run('duplicate'); follow(); return; }
-    if (e.altKey && { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'narrower', ArrowRight: 'wider' }[e.key]) { run({ ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'narrower', ArrowRight: 'wider' }[e.key]); follow(); return; }
-    if (cmd || e.altKey) return;
-    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { run('step', e.key === 'ArrowUp' ? -1 : 1); follow(); return; }
-    if (el.closest?.('button,a')) return;
-    if (e.key === 'Delete' || e.key === 'Backspace') { run('remove'); follow(); return; }
-    if (e.key === 'Enter') { e.preventDefault(); const t = canvas.blockEl(v.selected)?.querySelector('[data-edit]'); if (t) { t.focus(); getSelection().selectAllChildren(t); } }
+    const by = ARROWS[e.key];
+    if (by && some) { const far = e.shiftKey ? 4 : 1; if (e.altKey) run('stretch', by[0] * far, by[1] * far); else run('nudge', by[0] * far, by[1] * far); return; }
+    if (el.closest?.('button,a') && path.includes(root.querySelector('[data-overlay]'))) return;
+    if ((e.key === 'Delete' || e.key === 'Backspace') && (some || v.sec)) { run('remove'); return; }
+    if (e.key === 'Enter' && v.ids.length === 1) { e.preventDefault(); const t = canvas.elOf(v.ids[0])?.querySelector('[data-edit]'); if (t) edit.begin(t.dataset.edit); }
   });
 }

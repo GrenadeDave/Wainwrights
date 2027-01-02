@@ -1,54 +1,72 @@
 /* Accepts anything (an old draft, a file someone edited by hand) and returns a
-   design that is safe to draw: known choices, sane lengths, unique ids. */
+   design that is safe to draw: known choices, sane sizes, unique ids. */
 import { PAGES } from '../catalog/pages.js';
-import { LISTS, LIST_IDS } from '../catalog/items.js';
-import { BLOCKS, BLOCK_LIMIT } from '../catalog/blocks.js';
-import { PALETTES, CUSTOM } from '../catalog/palettes.js';
+import { ELEMENTS } from '../catalog/elements.js';
+import { PROPS, SHARED } from '../catalog/props.js';
+import { BACKS, EFFECTS, fitsType } from '../catalog/effects/index.js';
+import { PALETTES, SITE_COLORS } from '../catalog/palettes.js';
 import { FONTS } from '../catalog/fonts.js';
-import { ALIGN, CONTENT, GOALS, LINKS, PICTURE_PLACE, PICTURE_SIDE, SITE_KIND, SPANS, STYLE_OPTIONS, TONES, values } from '../catalog/options.js';
+import { CONTENT, GOALS, LINKS, SITE_KIND, STYLE_OPTIONS, values } from '../catalog/options.js';
 import { clip } from './text.js';
 import { normalizeHex } from './color.js';
-import { freshState, newBlock, VERSION } from './state.js';
+import { cleanColor } from './paint.js';
+import { clampTo, cleanFrame, LIMIT } from './grid.js';
+import { cleanRuns } from './runs.js';
+import { freshState, VERSION } from './state.js';
 import { migrate } from './migrate.js';
 
 const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+const arr = (v) => (Array.isArray(v) ? v : []);
 const pick = (v, allowed, fallback) => (allowed.includes(v) ? v : fallback);
+const flag = (v, fallback) => (typeof v === 'boolean' ? v : fallback);
 const picture = (v) => (v && /^img-[a-z0-9-]{4,60}$/.test(v.id) ? { id: v.id, alt: clip(v.alt, 160) } : null);
 
-function block(raw, id, type) {
-  const def = BLOCKS[type], out = newBlock(id, type);
-  out.span = pick(Number(raw.span), values(SPANS), 12);
-  out.tone = pick(raw.tone, values(TONES), 'auto');
-  out.align = pick(raw.align, values(ALIGN), 'left');
-  const text = obj(raw.text);
-  for (const f of def.fields) if (!f.bind && typeof text[f.key] === 'string') out.text[f.key] = clip(text[f.key], f.max);
-  if (def.picture) out.picture = picture(raw.picture);
-  if (def.pictures) out.pictures = (Array.isArray(raw.pictures) ? raw.pictures : []).map(picture).filter(Boolean).slice(0, def.pictures);
-  if (def.place) out.place = pick(raw.place, values(PICTURE_PLACE), 'beside');
-  if (def.side) out.side = pick(raw.side, values(PICTURE_SIDE), 'right');
-  if (def.link) {
-    out.link = pick(raw.link, [...values(LINKS), ...PAGES.map((p) => `page:${p.id}`)], 'auto');
-    out.url = clip(raw.url, 300);
-  }
+export function cleanProp(p, v) {
+  if (p.kind === 'num') { const n = v === '' || v === null || v === undefined ? NaN : Number(v); return n === p.def ? n : Number.isFinite(n) ? clampTo(Math.round(n * 1000) / 1000, p.min, p.max) : p.def; }
+  if (p.kind === 'pick') return pick(v, values(p.options), p.def);
+  if (p.kind === 'flag') return flag(v, p.def);
+  if (p.kind === 'color') return cleanColor(v, p.def);
+  return typeof v === 'string' ? clip(v, p.max) : p.def;
+}
+const props = (defs, raw) => Object.fromEntries(Object.entries(defs).map(([k, p]) => [k, cleanProp(p, raw[k])]));
+const effect = (raw) => (Object.hasOwn(EFFECTS, obj(raw).id) ? { id: raw.id, ...props(EFFECTS[raw.id].fields, raw) } : null);
+
+const LINK_IDS = [...values(LINKS), ...PAGES.map((p) => `page:${p.id}`)];
+function element(raw, id) {
+  const { type } = raw, seen = new Set(), out = {
+    id, type, f: cleanFrame(raw.f) || cleanFrame({}), p: cleanFrame(raw.p, 'p'), g: /^g\d{1,6}$/.test(raw.g) ? raw.g : '',
+    hide: pick(raw.hide, ['', 'phone', 'computer'], ''), lock: flag(raw.lock, false), rot: cleanProp(SHARED.rot, raw.rot), op: cleanProp(SHARED.op, raw.op),
+    st: props(PROPS[type], obj(raw.st)),
+    fx: arr(raw.fx).map(effect).filter((e) => e && fitsType(EFFECTS[e.id], type) && !seen.has(e.id) && seen.add(e.id)),
+  };
+  /* One way in is enough: the last one chosen wins. */
+  const ways = out.fx.filter((e) => EFFECTS[e.id].group === 'enter');
+  if (ways.length > 1) out.fx = out.fx.filter((e) => EFFECTS[e.id].group !== 'enter' || e === ways.at(-1));
+  if (ELEMENTS[type].link) { out.link = pick(raw.link, LINK_IDS, type === 'button' ? 'auto' : ''); out.url = clip(raw.url, 300); }
+  if (type === 'text') out.text = cleanRuns(raw.text);
+  if (type === 'button') out.label = clip(raw.label, 80).replace(/\n/g, ' ');
+  if (type === 'image') out.pic = picture(raw.pic);
+  if (type === 'faq') out.items = arr(raw.items).slice(0, 30).map((r) => ({ q: clip(obj(r).q, 200), a: clip(obj(r).a, 1200) }));
+  if (type === 'embed') out.video = clip(raw.video, 300);
   return out;
 }
 
 export function normalize(input) {
-  const d = freshState(), raw = obj(migrate(obj(input)));
-  const b = obj(raw.business), pages = obj(raw.pages), legal = obj(raw.legal), layouts = obj(raw.layouts);
-  const items = obj(raw.items), st = obj(raw.style), n = obj(raw.notes);
+  const raw = obj(migrate(obj(input))), d = freshState();
+  const b = obj(raw.business), pages = obj(raw.pages), legal = obj(raw.legal), given = obj(raw.sections), st = obj(raw.style), n = obj(raw.notes);
+  const own0 = st.palette === 'custom' ? { accent: st.accent } : obj(st.own);
 
-  const seen = new Set();
-  const nextId = () => { let i = 1; while (seen.has(`b${i}`)) i += 1; return `b${i}`; };
-  const given = PAGES.flatMap((p) => (Array.isArray(layouts[p.id]) ? layouts[p.id] : [])).map((x) => obj(x).id).filter((id) => /^b\d{1,5}$/.test(id));
-  const layout = (p) => {
-    const list = Array.isArray(layouts[p.id]) ? layouts[p.id] : d.layouts[p.id].map((x) => ({ ...x, id: '' }));
-    return list.map(obj).filter((x) => Object.hasOwn(BLOCKS, x.type)).slice(0, BLOCK_LIMIT).map((x) => {
-      let id = /^b\d{1,5}$/.test(x.id) && !seen.has(x.id) ? x.id : '';
-      if (!id) { given.forEach((g) => seen.add(g)); id = nextId(); }
-      seen.add(id);
-      return block(x, id, x.type);
-    });
+  const seen = new Set(), ids = JSON.stringify(given).match(/"[se]\d{1,6}"/g) || [];
+  let top = Math.max(0, ...ids.map((x) => Number(x.slice(2, -1))));
+  const own = (id, letter) => { const ok = typeof id === 'string' && new RegExp(`^${letter}\\d{1,6}$`).test(id) && !seen.has(id) ? id : `${letter}${top += 1}`; seen.add(ok); return ok; };
+  const section = (r) => {
+    const els = arr(r.els).map(obj).filter((e) => Object.hasOwn(ELEMENTS, e.type)).slice(0, LIMIT.els).map((e) => element(e, own(e.id, 'e')));
+    const low = Math.max(0, ...els.map((e) => e.f.y + e.f.h)), phoneLow = Math.max(0, ...els.map((e) => (e.p ? e.p.y + e.p.h : 0)));
+    const back = effect(r.back);
+    return {
+      id: own(r.id, 's'), name: clip(r.name, 40) || 'Section', rows: clampTo(Math.round(Number(r.rows)) || 50, Math.max(3, low), LIMIT.rows * 2), prows: r.own ? clampTo(Math.round(Number(r.prows)) || 0, phoneLow, LIMIT.rows * 4) : 0,
+      fill: cleanColor(r.fill, 't:bg') || 't:bg', image: picture(r.image), shade: clampTo(Number.isFinite(Number(r.shade)) ? Math.round(Number(r.shade)) : 50, 0, 95), back: back && BACKS.includes(EFFECTS[back.id]) ? back : null, own: flag(r.own, false), els,
+    };
   };
 
   return {
@@ -59,22 +77,12 @@ export function normalize(input) {
     },
     pages: Object.fromEntries(PAGES.map((p) => {
       const r = obj(pages[p.id]);
-      return [p.id, { on: p.fixed || (typeof r.on === 'boolean' ? r.on : p.on), label: typeof r.label === 'string' ? clip(r.label, 24) : p.label }];
+      return [p.id, { on: p.fixed || flag(r.on, p.on), label: typeof r.label === 'string' ? clip(r.label, 24) : p.label }];
     })),
-    legal: { on: typeof legal.on === 'boolean' ? legal.on : true, privacy: clip(legal.privacy, 6000), terms: clip(legal.terms, 6000) },
-    layouts: Object.fromEntries(PAGES.map((p) => [p.id, layout(p)])),
-    items: Object.fromEntries(LIST_IDS.map((k) => {
-      const rows = Array.isArray(items[k]) ? items[k] : d.items[k];
-      return [k, rows.slice(0, LISTS[k].max).map(obj).map((row) => {
-        const out = Object.fromEntries(LISTS[k].fields.map((f) => [f.key, clip(row[f.key], f.max)]));
-        if (LISTS[k].picture) out.picture = picture(row.picture);
-        return out;
-      })];
-    })),
+    legal: { on: flag(legal.on, true), privacy: clip(legal.privacy, 6000), terms: clip(legal.terms, 6000) },
+    sections: Object.fromEntries(PAGES.map((p) => [p.id, (Array.isArray(given[p.id]) ? given[p.id] : d.sections[p.id].map((x) => ({ ...x, id: '', els: x.els.map((e) => ({ ...e, id: '' })) }))).map(obj).slice(0, LIMIT.sections).map(section)])),
     style: {
-      palette: pick(st.palette, [...Object.keys(PALETTES), CUSTOM], d.style.palette),
-      accent: normalizeHex(st.accent, d.style.accent),
-      font: pick(st.font, Object.keys(FONTS), d.style.font),
+      palette: pick(st.palette === 'custom' ? 'slate' : st.palette, Object.keys(PALETTES), d.style.palette), own: Object.fromEntries(SITE_COLORS.map(([k]) => [k, /^#[0-9a-f]{3,6}$/i.test(own0[k]) ? normalizeHex(own0[k], '') : ''])), font: pick(st.font, Object.keys(FONTS), d.style.font),
       ...Object.fromEntries(Object.entries(STYLE_OPTIONS).map(([k, o]) => [k, pick(st[k], values(o.options), o.options[0][0])])),
     },
     content: pick(raw.content, values(CONTENT), d.content),
