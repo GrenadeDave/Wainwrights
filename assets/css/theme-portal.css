@@ -1,0 +1,22 @@
+/* ==========================================================================
+   Dark theme: the customer portal and sign-in. Loaded after theme-dark.css.
+   Colours only. The admin has its own dark look and never loads this.
+   ========================================================================== */
+/* Navy-as-text from the light theme */
+[data-theme="dark"] :is(.picked, .picked b, .panel-card--ok > h2, .auth-aside a, .pw-toggle, .doc-open,
+  .device .device-ok) { color: var(--pine-600); }
+[data-theme="dark"] .admin-bar .chip:hover { color: var(--ink); }
+
+/* Borders and dots that were pale blue */
+[data-theme="dark"] :is(.picked, .panel-card--ok, .pill--good, .thread-msg--bryan .bubble) { border-color: var(--sky-line); }
+[data-theme="dark"] .pill--act { border-color: var(--amber-line); }
+[data-theme="dark"] .pill--off { border-color: #7A3A33; }
+[data-theme="dark"] .timeline li::before { border-color: var(--surface); }
+[data-theme="dark"] .timeline li:not(:first-child)::before { background: var(--sky-line); box-shadow: 0 0 0 2px var(--sky-line); }
+
+/* Filled chips keep white text, so they keep a deep fill */
+[data-theme="dark"] :is(.pill--done, .admin-bar .chip[aria-pressed="true"]) { background: #25589E; border-color: #25589E; color: #fff; }
+/* A customer's own message: blue, so it stands off the card */
+[data-theme="dark"] .thread-msg--customer .bubble { background: #25589E; }
+[data-theme="dark"] .thread-msg--customer .bubble b { color: #FFD3BD; }
+[data-theme="dark"] .btn-google:hover { background: var(--paper-3); border-color: var(--line); }

@@ -1,0 +1,42 @@
+/* ==========================================================================
+   The Auto / Light / Dark buttons (theme-control.js), both themes
+   ========================================================================== */
+.theme-seg { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--line); border-radius: var(--r); background: var(--paper-2); }
+.theme-seg button {
+  flex: 1; min-height: 44px; padding: 0 14px; border: 0; border-radius: 9px; cursor: pointer;
+  background: transparent; color: var(--body); font: 600 .9375rem/1 var(--f-body);
+}
+.theme-seg button:hover { color: var(--ink); background: var(--paper-3); }
+.theme-seg button[aria-pressed="true"] { background: var(--pine-700); color: var(--white); }
+
+/* Header */
+.theme-pop { position: relative; }
+.theme-pop summary {
+  list-style: none; display: grid; place-items: center; width: 44px; height: 44px;
+  border-radius: var(--r); cursor: pointer; color: var(--ink);
+}
+.theme-pop summary::-webkit-details-marker { display: none; }
+.theme-pop summary:hover { background: var(--paper-2); }
+.theme-pop .theme-seg { position: absolute; top: calc(100% + 10px); right: 0; box-shadow: var(--sh-lg); background: var(--surface, var(--white)); }
+@media (max-width: 760px) { .theme-pop { display: none; } }   /* small screens: it is in the menu */
+
+/* Seven page links (once Studios is live) plus this button need more room on
+   mid-size desktops: links sit closer and Customer Login drops to its lock. */
+@media (min-width: 1281px) and (max-width: 1500px) {
+  .nav:has(a:nth-child(7)) a { padding-inline: 7px; }
+  .nav:has(a:nth-child(7)) a::after { left: 7px; right: 7px; }
+  .nav:has(a:nth-child(7)) + .header-cta { gap: 4px; }
+  .nav:has(a:nth-child(7)) + .header-cta .hp-label { display: none; }
+}
+
+/* Menu */
+.mobile-nav .theme-seg { display: flex; margin: 8px 2px 2px; }
+
+/* Footer: always on navy, in both themes */
+.footer-bottom { align-items: center; }
+.footer-bottom .theme-seg { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); }
+.footer-bottom .theme-seg button { color: rgba(240,246,242,.8); }
+.footer-bottom .theme-seg button:hover { background: rgba(255,255,255,.1); color: var(--white); }
+.footer-bottom .theme-seg button[aria-pressed="true"] { background: var(--white); color: #0D1723; }
+
+@media print { .theme-pop, .theme-seg { display: none; } }
