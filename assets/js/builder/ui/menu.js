@@ -14,8 +14,8 @@ export function createMenu({ root, canvas, store, session, actions }) {
     const id = e.target.closest('[data-el]')?.dataset.el, sec = e.target.closest('[data-sec]')?.dataset.sec;
     if (!sec) return;
     if (id && !v.ids.includes(id)) actions.choose([id]); else if (!id) actions.section(sec);
-    const el = id && findEl(store.get(), id).el, many = session.get().ids.length > 1, rows = id ? [['duplicate', 'Duplicate'], ['copy', 'Copy'], ['cut', 'Cut'], ['paste', 'Paste'], null, ['layer', 'Bring to the front', ['front']], ['layer', 'Bring forward', ['up']], ['layer', 'Send back', ['down']], ['layer', 'Send to the back', ['back']], null, ...(many ? [['group', 'Group']] : []), ...(el.g ? [['ungroup', 'Ungroup']] : []), ['lock', el.lock ? 'Unlock' : 'Lock in place'], ['remove', 'Delete']]
-      : [['paste', 'Paste here'], ['all', 'Choose everything in it'], null, ['secCopy', 'Duplicate section'], ['secRemove', 'Delete section']];
+    const el = id && findEl(store.get(), id).el, many = session.get().ids.length > 1, rows = id ? [['panel', 'Effects and animations', ['effects']], null, ['duplicate', 'Duplicate'], ['copy', 'Copy'], ['cut', 'Cut'], ['paste', 'Paste'], null, ['layer', 'Bring to the front', ['front']], ['layer', 'Bring forward', ['up']], ['layer', 'Send back', ['down']], ['layer', 'Send to the back', ['back']], null, ...(many ? [['group', 'Group']] : []), ...(el.g ? [['ungroup', 'Ungroup']] : []), ['lock', el.lock ? 'Unlock' : 'Lock in place'], ['remove', 'Delete']]
+      : [['panel', 'Effects and animations', ['effects']], null, ['paste', 'Paste here'], ['all', 'Choose everything in it'], null, ['secCopy', 'Duplicate section'], ['secRemove', 'Delete section']];
     box.innerHTML = rows.map((r) => (r ? act(r[0], r[1], r[2] || [], '', 'role="menuitem"') : '<hr>')).join('');
     box.hidden = false;
     const s = box.getBoundingClientRect();

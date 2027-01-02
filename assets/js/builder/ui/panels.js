@@ -11,6 +11,7 @@ import { morph } from './morph.js';
 import { makeSortable } from './sortable.js';
 import { addPanel } from './panels/add.js';
 import { businessPanel } from './panels/business.js';
+import { effectsPanel } from './panels/effects.js';
 import { elementPanel } from './panels/element.js';
 import { estimatePanel } from './panels/estimate.js';
 import { finishPanel } from './panels/finish.js';
@@ -19,7 +20,7 @@ import { pagesPanel } from './panels/pages.js';
 import { sectionPanel } from './panels/section.js';
 import { stylePanel } from './panels/style.js';
 
-const PANELS = { add: addPanel, layers: layersPanel, pages: pagesPanel, business: businessPanel, style: stylePanel, estimate: estimatePanel, finish: finishPanel };
+const PANELS = { add: addPanel, effects: effectsPanel, layers: layersPanel, pages: pagesPanel, business: businessPanel, style: stylePanel, estimate: estimatePanel, finish: finishPanel };
 
 export function createPanels({ root, store, session, actions, canvas, gesture, files, rate }) {
   const panel = root.querySelector('[data-panel]'), demos = createDemos({ panel, store });
@@ -34,8 +35,8 @@ export function createPanels({ root, store, session, actions, canvas, gesture, f
     if (now === shown && fx.length > worn) fx.forEach((d, i) => { d.open = i === fx.length - 1; });
     worn = fx.length;
     if (now !== shown) { panel.scrollTop = 0; shown = now; }
-    root.querySelectorAll('[data-tab]').forEach((t) => { const on = t.dataset.tab === v.panel; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on) panel.setAttribute('aria-labelledby', t.id); });
-    demos();
+    root.querySelectorAll('[data-tab]').forEach((t) => { const on = t.dataset.tab === (chosen && v.tab === 'effects' ? 'effects' : chosen && v.panel === 'effects' ? 'add' : v.panel); t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on) panel.setAttribute('aria-labelledby', t.id); });
+    demos.draw();
   }
   panel.addEventListener('click', (e) => {
     const file = e.target.closest('[data-file]'), go = e.target.closest('[data-goto]');
@@ -44,14 +45,17 @@ export function createPanels({ root, store, session, actions, canvas, gesture, f
   });
   /* Tiles drag with a mouse; on touch the list must scroll, and a tap adds. */
   panel.addEventListener('pointerdown', (e) => {
-    const tile = e.target.closest('[data-part],[data-section]');
+    const tile = e.target.closest('[data-part],[data-section],[data-give]');
     if (!tile || e.pointerType === 'touch') return;
+    if (tile.dataset.give) { gesture.lend(e, tile.dataset.give); return; }
     const { part, section } = tile.dataset;
     gesture.bring(e, { part, section, label: part ? PARTS[part].label : SECTIONS[section].label, box: part && boxOf(PARTS[part].make().map((x) => x.f)) });
   });
   /* Point at an effect to see it on the thing itself. */
   const calm = () => { clearTimeout(timer); canvas.tryOn(null); };
   panel.addEventListener('pointerover', (e) => {
+    const small = e.target.closest('[data-try],[data-give]');
+    if (small && !small.contains(e.relatedTarget)) demos.play(small.querySelector('[data-demo]'));
     const look = e.target.closest('[data-look]'), tile = e.target.closest('[data-try]');
     if (look && e.pointerType !== 'touch') { clearTimeout(timer); timer = setTimeout(() => canvas.tryOn(look.dataset.look === store.get().style.palette ? null : { look: look.dataset.look }), 120); return; }
     if (!tile || e.pointerType === 'touch') return;

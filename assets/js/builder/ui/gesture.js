@@ -1,6 +1,7 @@
 /* The pointer on the page: choose, drag to move, drag to resize, draw a box to
    choose several, and drop something new in from the panel. Everything lands on
    the grid; hold Alt for the finest steps. */
+import { EFFECTS, fitsType, SECTION_ENTERS } from '../catalog/effects/index.js';
 import { boxOf, cleanFrame, GRID } from '../model/grid.js';
 import { withGroup } from '../model/els.js';
 import { findEl, findSection } from '../model/paths.js';
@@ -84,6 +85,27 @@ export function createGesture({ root, canvas, store, session, actions, edit, mar
     follow(e, { far: 2, move: (m, from) => { rows = Math.max(3, rows0 + Math.round((m.clientY - from.y) / z / 8)); el.style.setProperty(key() === 'p' ? '--prows' : '--rows', rows); marks.place(); }, drop: () => actions.rows(id, rows), stop: () => canvas.draw() });
   }
 
+  /* What an effect would land on: the topmost piece under the pointer that can
+     have it, else the section for backgrounds and entrances. */
+  function takes(id, x, y) {
+    const e = EFFECTS[id], s = store.get(), h = host.getBoundingClientRect();
+    if (x < h.left || x > h.right || y < h.top || y > h.bottom) return null;
+    const secEl = [...site.querySelectorAll('[data-sec]')].find((el) => { const r = el.getBoundingClientRect(); return y >= r.top && y < r.bottom; });
+    if (!secEl) return null;
+    const hit = [...secEl.querySelectorAll('[data-el]')].filter((el) => { const r = el.getBoundingClientRect(), at = findEl(s, el.dataset.el).el; return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom && !at.lock && fitsType(e, at.type); }).sort((a, b) => b.style.zIndex - a.style.zIndex)[0];
+    return hit ? { ids: [hit.dataset.el], node: hit } : e.group === 'back' || SECTION_ENTERS.includes(e) ? { sec: secEl.dataset.sec, node: secEl } : null;
+  }
+  function lend(e, id) {
+    if (e.button) return;
+    let to = null;
+    follow(e, {
+      far: 6, start: () => { ghost.textContent = EFFECTS[id].label; ghost.hidden = false; root.classList.add('is-dragging'); },
+      move(m) { ghost.style.transform = `translate(${m.clientX + 12}px,${m.clientY + 12}px)`; to = takes(id, m.clientX, m.clientY); marks.clear(); if (to) marks.box(to.node.getBoundingClientRect()); },
+      drop: () => { if (to) actions.give(id, to); },
+      stop: () => { ghost.hidden = true; root.classList.remove('is-dragging'); },
+    });
+  }
+
   /* ---- new things from the panel. what: { part } or { section }, and a label ---- */
   function bring(e, what) {
     if (e.button) return;
@@ -127,6 +149,7 @@ export function createGesture({ root, canvas, store, session, actions, edit, mar
   const wordsIn = (node, target) => target.closest?.('[data-edit]') || node.querySelector('[data-edit]');
   site.addEventListener('pointerdown', (e) => {
     if (session.get().mode !== 'edit' || e.button) return;
+    if (session.get().arm) { e.preventDefault(); const { arm } = session.get(), to = takes(arm, e.clientX, e.clientY); if (to) actions.give(arm, to); return; }
     const v = session.get(), head = e.target.closest('.site-head, .site-foot, .legal');
     if (head) { const w = e.target.closest('[data-edit]'); if (w && v.typing !== w.dataset.edit) { e.preventDefault(); edit.begin(w.dataset.edit, { x: e.clientX, y: e.clientY }); } else if (!w) { edit.end(); actions.panel(head.classList.contains('legal') ? 'pages' : 'business'); } return; }
     const node = e.target.closest('[data-el]'), secEl = e.target.closest('[data-sec]');
@@ -155,5 +178,5 @@ export function createGesture({ root, canvas, store, session, actions, edit, mar
     if (words) edit.begin(words.dataset.edit, { x: e.clientX, y: e.clientY }); else if (el.type === 'image') actions.picture(`el.${el.id}.pic`);
   });
   site.addEventListener('focusin', (e) => { const node = e.target.closest('[data-el]'); if (node && e.target === node && session.get().mode === 'edit' && !session.get().ids.includes(node.dataset.el) && node.matches(':focus-visible')) actions.choose([node.dataset.el]); });
-  return { bring, resize, stretch };
+  return { bring, lend, resize, stretch };
 }

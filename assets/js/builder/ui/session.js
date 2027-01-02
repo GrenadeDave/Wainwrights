@@ -2,9 +2,10 @@
    it is saved, exported or undone.
    ids     the chosen elements          sec    the chosen section
    typing  address of the words being typed right now
+   arm     an effect waiting for a click on what should get it
    after   a new section goes below this one */
 export function createSession() {
-  const view = { page: 'home', panel: 'add', ids: [], sec: null, typing: null, tab: 'look', add: 'parts', after: null, grid: true, full: false, device: matchMedia('(max-width: 600px)').matches ? 'phone' : 'computer', mode: 'edit' };
+  const view = { page: 'home', panel: 'add', ids: [], sec: null, typing: null, tab: 'look', add: 'parts', after: null, arm: null, grid: true, full: false, device: matchMedia('(max-width: 600px)').matches ? 'phone' : 'computer', mode: 'edit' };
   const listeners = new Set();
   return {
     get: () => view,

@@ -46,4 +46,6 @@ export const EFFECT_GROUPS = [['hover', 'Under the pointer'], ['click', 'When pr
 export const fitsType = (e, type) => e.group !== 'back' && (!e.for || e.for.includes(type));
 export const effectsFor = (type) => Object.values(EFFECTS).filter((e) => fitsType(e, type));
 export const BACKS = Object.values(EFFECTS).filter((e) => e.group === 'back');
+/* Entrances that suit a whole section, not only words. */
+export const SECTION_ENTERS = Object.values(EFFECTS).filter((e) => e.group === 'enter' && !e.for);
 export const startingEffect = (id) => ({ id, ...Object.fromEntries(Object.entries(EFFECTS[id].fields).map(([k, f]) => [k, f.def])) });

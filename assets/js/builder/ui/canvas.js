@@ -11,6 +11,7 @@ import { CANVAS_CSS } from './canvas-css.js';
 import { putTheme } from '../model/look.js';
 import { clone } from '../model/state.js';
 import { findEl, findSection } from '../model/paths.js';
+import { pretend, pretendCss } from './pretend.js';
 import { morph } from './morph.js';
 
 const WIDTH = { computer: 1280, tablet: 820, phone: 390 };
@@ -42,13 +43,13 @@ export function createCanvas({ root, store, session }) {
     const d = clone(s);
     if (trial.look) { putTheme(d, trial.look); return d; }
     for (const id of trial.ids) { const at = findEl(d, id); if (at) at.el.fx = [...at.el.fx.filter((p) => p.id !== trial.fx.id && !(EFFECTS[p.id].group === 'enter' && EFFECTS[trial.fx.id].group === 'enter')), trial.fx]; }
-    if (trial.sec) { const at = findSection(d, trial.sec); if (at) at.sec.back = trial.fx; }
+    if (trial.sec) { const at = findSection(d, trial.sec); if (at) at.sec[EFFECTS[trial.fx.id].group === 'enter' ? 'enter' : 'back'] = trial.fx; }
     return d;
   }
   function draw({ jump = false, redraw = false } = {}) {
     const s = tried(), v = session.get(), edit = editing(), ctx = editorContext(s, v.page, findPicture, { edit });
     let sheet = siteCss(s, ctx.theme, undefined, true) + CANVAS_CSS;
-    sheet = sheet.replace(/(\.fx-\w+):hover/g, '$1:is(:hover,.is-demo)');
+    sheet = pretendCss(sheet);
     if (css.textContent !== sheet) css.textContent = sheet;
     const tag = document.createElement('template');
     tag.innerHTML = `<div class="site js${edit ? ' is-edit' : ''}${busy ? ' is-busy' : ''}${v.grid ? ' has-grid' : ''}" ${siteTag(s)}></div>`;
@@ -80,19 +81,7 @@ export function createCanvas({ root, store, session }) {
   }
   /* Show what an effect does, once. */
   let quiet = 0, still = () => {};
-  /* Hover effects are shown by an imaginary pointer that circles the thing. */
-  function hover(ids, ms) {
-    still();
-    const els = ids.map(elOf).filter(Boolean), t0 = performance.now();
-    let raf = 0;
-    const turn = (now) => {
-      const a = (now - t0) / 420;
-      for (const el of els) { el.classList.add('is-demo'); const r = el.getBoundingClientRect(), to = { clientX: r.left + r.width * (0.5 + 0.42 * Math.sin(a)), clientY: r.top + r.height * (0.5 + 0.38 * Math.sin(a * 1.7)) }; el.dispatchEvent(new PointerEvent('pointermove', { ...to, pointerType: 'mouse' })); dispatchEvent(new PointerEvent('pointermove', { ...to, pointerType: 'mouse' })); }
-      if (now - t0 < ms) raf = requestAnimationFrame(turn); else still();
-    };
-    still = () => { cancelAnimationFrame(raf); for (const el of els) { el.classList.remove('is-demo'); el.dispatchEvent(new PointerEvent('pointerleave')); } dispatchEvent(new PointerEvent('pointermove', { clientX: -9999, clientY: -9999 })); still = () => {}; };
-    raf = requestAnimationFrame(turn);
-  }
+  function hover(ids, ms) { still(); still = pretend(ids.map(elOf).filter(Boolean), ms); }
   function play(ids, fxId) {
     const e = EFFECTS[fxId];
     clearTimeout(quiet); still();
@@ -105,6 +94,8 @@ export function createCanvas({ root, store, session }) {
     }
     if (e.group === 'enter') quiet = setTimeout(() => { for (const id of ids) { const el = elOf(id); if (el) { engine.stop(el); el.classList.remove('is-in'); } } draw({ redraw: true }); }, 4500);
   }
+
+  const playSection = (id) => { const list = [...secOf(id).querySelectorAll('[data-el].en')]; if (list.length) play(list.map((el) => el.dataset.el), 'move'); };
 
   site.addEventListener('click', (e) => {
     const at = (sel) => e.target.closest?.(sel), link = at('a');
@@ -121,9 +112,9 @@ export function createCanvas({ root, store, session }) {
   new ResizeObserver(fit).observe(stage);
 
   return {
-    draw, fit, show, play, elOf, secOf, host, site, shadow, zoom: () => zoom,
+    draw, fit, show, play, playSection, elOf, secOf, host, site, shadow, zoom: () => zoom,
     setBusy(on) { busy = on; site.classList.toggle('is-busy', on); },
-    tryOn(next) { if (!next && !trial) return; still(); trial = next; draw(); if (next?.ids?.length && ['enter', 'click', 'hover'].includes(EFFECTS[next.fx.id].group)) play(next.ids, next.fx.id); },
+    tryOn(next) { if (!next && !trial) return; still(); trial = next; draw(); if (next?.ids?.length && ['enter', 'click', 'hover'].includes(EFFECTS[next.fx.id].group)) play(next.ids, next.fx.id); if (next?.sec && EFFECTS[next.fx.id].group === 'enter') playSection(next.sec); },
     replay: () => { engine?.stop(); engineMode = ''; draw(); host.scrollTop = 0; },
     toTop: () => { host.scrollTop = 0; setMenu(false); },
     /* The section in the middle of the screen. */

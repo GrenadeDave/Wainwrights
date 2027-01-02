@@ -13,7 +13,7 @@ export function makeSection(id, next, data = {}) {
   const made = SECTIONS[id].make(data), els = made.els.flat(), groups = new Map();
   const bottom = els.length ? boxOf(els.map((e) => e.f)) : { y: 0, h: 0 };
   return {
-    id: next('s'), name: SECTIONS[id].label, rows: made.rows || bottom.y + bottom.h + 10, prows: 0, fill: made.fill || 't:bg', image: null, shade: 50, back: made.back || null, own: false,
+    id: next('s'), name: SECTIONS[id].label, rows: made.rows || bottom.y + bottom.h + 10, prows: 0, fill: made.fill || 't:bg', image: null, shade: 50, back: made.back || null, enter: null, gap: 0.08, own: false,
     els: els.map((e) => {
       if (e.g && !groups.has(e.g)) groups.set(e.g, next('g'));
       return { ...structuredClone(e), id: next('e'), g: groups.get(e.g) || '' };

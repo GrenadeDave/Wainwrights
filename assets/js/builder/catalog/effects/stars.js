@@ -2,7 +2,7 @@ import { color, num } from './field.js';
 /* A twinkling night sky. */
 export default {
   id: 'stars', label: 'Stars', group: 'back',
-  fields: { color: color('Colour', '#ffffff'), count: num('How many', 10, 300, 110), speed: num('Twinkle', 1, 10, 3) },
+  fields: { color: color('Colour', 't:accent2'), count: num('How many', 10, 300, 110), speed: num('Twinkle', 1, 10, 3) },
   vars: (p, paint) => ({ '--cc': paint(p.color) }),
   layer: '<i class="bk"><canvas></canvas></i>',
   css: '.bk canvas{width:100%;height:100%;color:var(--cc)}',

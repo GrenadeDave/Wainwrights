@@ -3,7 +3,7 @@
 import { PAGES } from '../catalog/pages.js';
 import { ELEMENTS } from '../catalog/elements.js';
 import { PROPS, SHARED } from '../catalog/props.js';
-import { BACKS, EFFECTS, fitsType } from '../catalog/effects/index.js';
+import { BACKS, EFFECTS, fitsType, SECTION_ENTERS } from '../catalog/effects/index.js';
 import { PALETTES, SITE_COLORS } from '../catalog/palettes.js';
 import { FONTS } from '../catalog/fonts.js';
 import { CONTENT, GOALS, LINKS, SITE_KIND, STYLE_OPTIONS, values } from '../catalog/options.js';
@@ -62,10 +62,11 @@ export function normalize(input) {
   const section = (r) => {
     const els = arr(r.els).map(obj).filter((e) => Object.hasOwn(ELEMENTS, e.type)).slice(0, LIMIT.els).map((e) => element(e, own(e.id, 'e')));
     const low = Math.max(0, ...els.map((e) => e.f.y + e.f.h)), phoneLow = Math.max(0, ...els.map((e) => (e.p ? e.p.y + e.p.h : 0)));
-    const back = effect(r.back);
+    const back = effect(r.back), enter = effect(r.enter);
     return {
       id: own(r.id, 's'), name: clip(r.name, 40) || 'Section', rows: clampTo(Math.round(Number(r.rows)) || 50, Math.max(3, low), LIMIT.rows * 2), prows: r.own ? clampTo(Math.round(Number(r.prows)) || 0, phoneLow, LIMIT.rows * 4) : 0,
-      fill: cleanColor(r.fill, 't:bg') || 't:bg', image: picture(r.image), shade: clampTo(Number.isFinite(Number(r.shade)) ? Math.round(Number(r.shade)) : 50, 0, 95), back: back && BACKS.includes(EFFECTS[back.id]) ? back : null, own: flag(r.own, false), els,
+      fill: cleanColor(r.fill, 't:bg') || 't:bg', image: picture(r.image), shade: clampTo(Number.isFinite(Number(r.shade)) ? Math.round(Number(r.shade)) : 50, 0, 95), back: back && BACKS.includes(EFFECTS[back.id]) ? back : null,
+      enter: enter && SECTION_ENTERS.includes(EFFECTS[enter.id]) ? enter : null, gap: Number.isFinite(Number(r.gap ?? 0.08)) ? clampTo(Number(r.gap ?? 0.08), 0, 0.6) : 0.08, own: flag(r.own, false), els,
     };
   };
 

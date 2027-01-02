@@ -25,8 +25,9 @@ export function effectParts(theme, list) {
   }
   return { cls: cls.join(' '), css: Object.entries(vars).map(([k, v]) => `;${k}:${v}`).join(''), layers, data: Object.keys(run).length ? ` data-fx="${esc(JSON.stringify(run))}"` : '' };
 }
-/* Elements with no entrance of their own use the one chosen for the site. */
-export function effectsOf(s, el, order = 0) {
+/* Elements with no entrance of their own use their section's, else the site's. */
+export function effectsOf(s, el, order = 0, sec = null) {
+  if (sec?.enter && !el.fx.some((p) => EFFECTS[p.id].group === 'enter')) return [...el.fx, { ...sec.enter, delay: Math.min(5, (sec.enter.delay || 0) + order * sec.gap) }];
   if (!s.style.enter || el.fx.some((p) => EFFECTS[p.id].group === 'enter')) return el.fx;
   return [...el.fx, { ...startingEffect(s.style.enter), delay: Math.min(0.5, order * 0.05) }];
 }
@@ -35,7 +36,7 @@ export function drawSection(ctx, sec, index) {
   const wide = placesOf(sec, 'f'), phone = placesOf(sec, 'p'), photo = sec.image && ctx.picture(sec.image.id), t = ctx.theme, fill = paint(t, sec.fill) || t.bg;
   const read = [...sec.els].sort((a, b) => a.f.y - b.f.y || a.f.x - b.f.x), deck = new Map(sec.els.map((e, i) => [e.id, i + 1]));
   const els = read.map((el, i) => {
-    const fx = effectParts(t, effectsOf(ctx.state, el, i)), skin = DRAW[el.type](ctx, sec, el, fx.layers);
+    const fx = effectParts(t, effectsOf(ctx.state, el, i, sec)), skin = DRAW[el.type](ctx, sec, el, fx.layers);
     if (!skin) return '';
     const p = phone.places.get(el.id) || { x: 0, y: 0, w: 24, h: 4 };
     const look = `--c:${colOf(el.f)};--r:${rowOf(el.f)};--pc:${colOf(p)};--pr:${rowOf(p)};z-index:${deck.get(el.id)}${el.rot ? `;rotate:${el.rot}deg` : ''}${el.op < 100 ? `;opacity:${el.op / 100}` : ''}${fx.css}`;

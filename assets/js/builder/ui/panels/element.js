@@ -1,7 +1,6 @@
 /* The chosen element: how it looks, what it does, where it sits. */
 import { PAGES } from '../../catalog/pages.js';
 import { ELEMENTS } from '../../catalog/elements.js';
-import { EFFECTS, EFFECT_GROUPS, effectsFor } from '../../catalog/effects/index.js';
 import { LINKS } from '../../catalog/options.js';
 import { PROPS, SHARED } from '../../catalog/props.js';
 import { findEl } from '../../model/paths.js';
@@ -9,6 +8,7 @@ import { placesOf } from '../../model/phone.js';
 import { themeTokens } from '../../model/theme.js';
 import { esc } from '../../model/text.js';
 import { act, choice, pictureField, select, setting, textField } from '../fields.js';
+import { elementEffects } from './effects.js';
 import { icon } from '../icons.js';
 
 /* Settings in the order people look for them; the second list folds away. */
@@ -33,16 +33,6 @@ function look(theme, s, el, picture) {
   <details class="bx-more" data-key="more"><summary>More settings</summary>${more.map(draw).join('')}${setting(theme, `${at}.op`, SHARED.op, el.op)}</details>
   ${act('sameLook', `Use this look for every ${ELEMENTS[el.type].label.toLowerCase()} like it here`, [], 'bx-btn bx-wide')}`;
 }
-export function effectTiles(list, on, sec = false) {
-  return `<div class="bx-fx">${list.map((e) => act('effect', `<b>${e.label}</b>`, [e.id], `bx-fxt${on.includes(e.id) ? ' is-on' : ''}`, `data-try="${e.id}"${sec ? ' data-try-sec' : ''} aria-pressed="${on.includes(e.id)}"`)).join('')}</div>`;
-}
-export const effectSettings = (theme, path, p) => Object.entries(EFFECTS[p.id].fields).map(([k, f]) => setting(theme, `${path}.${k}`, f, p[k])).join('');
-function effects(theme, el) {
-  const fits = effectsFor(el.type), on = el.fx.map((p) => p.id);
-  return `${el.fx.length ? `<section data-key="on"><h3>On this ${ELEMENTS[el.type].label.toLowerCase()}</h3>${el.fx.map((p, i) => `<details class="bx-more bx-fxon" data-key="x-${p.id}"${i === el.fx.length - 1 ? ' open' : ''}><summary>${EFFECTS[p.id].label}</summary>${effectSettings(theme, `el.${el.id}.fx.${i}`, p)}<div class="bx-actions">${act('play', `${icon('play')} Play`, [p.id])}${act('effect', 'Remove', [p.id])}</div></details>`).join('')}</section>` : ''}
-  <p class="bx-note">Point at one to try it on your ${ELEMENTS[el.type].label.toLowerCase()}. Click to keep it. They can be combined.</p>
-  ${EFFECT_GROUPS.map(([g, name]) => { const list = fits.filter((e) => e.group === g); return list.length ? `<section data-key="g-${g}"><h3>${name}</h3>${effectTiles(list, on)}</section>` : ''; }).join('')}`;
-}
 function spot(theme, s, v, el, sec) {
   const key = v.device === 'phone' ? 'p' : 'f', f = placesOf(sec, key).places.get(el.id) || el.f, b = (how, name) => act('align', name, [how]);
   return `<section><h3>Line up</h3><div class="bx-actions">${b('left', 'Left')}${b('center', 'Centre')}${b('right', 'Right')}${b('top', 'Top')}${b('middle', 'Middle')}${b('bottom', 'Bottom')}</div>${v.ids.length > 2 ? `<div class="bx-actions" style="margin-top:8px">${act('spread', 'Equal gaps across', ['x'])}${act('spread', 'Equal gaps down', ['y'])}</div>` : ''}</section>
@@ -53,5 +43,5 @@ function spot(theme, s, v, el, sec) {
 export function elementPanel({ state: s, view: v, picture }) {
   const { el, sec } = findEl(s, v.ids[0]), theme = themeTokens(s), n = v.ids.length, same = v.ids.every((id) => findEl(s, id).el.type === el.type), tab = n > 1 && !same && v.tab === 'look' ? 'place' : v.tab;
   const tabs = `<div class="bx-seg" role="group" aria-label="Settings">${[['look', 'Look'], ['effects', 'Effects'], ['place', 'Place']].map(([id, name]) => act('tab', name, [id], '', `aria-pressed="${tab === id}"${id === 'look' && !same ? ' disabled' : ''}`)).join('')}</div>`;
-  return `<div data-key="el-${tab}-${el.id}"><div class="bx-head">${act('nothing', icon('back'), [], 'bx-icon', 'aria-label="Back"')}<h2>${n > 1 ? `${n} items` : ELEMENTS[el.type].label}</h2></div>${tabs}${{ look: () => look(theme, s, el, picture), effects: () => effects(theme, el), place: () => spot(theme, s, v, el, sec) }[tab]()}</div>`;
+  return `<div data-key="el-${tab}-${el.id}"><div class="bx-head">${act('nothing', icon('back'), [], 'bx-icon', 'aria-label="Back"')}<h2>${n > 1 ? `${n} items` : ELEMENTS[el.type].label}</h2></div>${tabs}${{ look: () => look(theme, s, el, picture), effects: () => elementEffects(theme, el), place: () => spot(theme, s, v, el, sec) }[tab]()}</div>`;
 }

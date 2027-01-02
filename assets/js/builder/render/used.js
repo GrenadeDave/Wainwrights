@@ -10,6 +10,6 @@ export function facesUsed(s) {
   return [...ids].map((id) => FACES[id]).filter((f) => f.file);
 }
 export function effectsUsed(s) {
-  const ids = new Set([s.style.enter, ...shown(s).flatMap((sec) => [sec.back?.id, ...sec.els.flatMap((e) => e.fx.map((p) => p.id))])].filter(Boolean));
+  const ids = new Set([s.style.enter, ...shown(s).flatMap((sec) => [sec.back?.id, sec.enter?.id, ...sec.els.flatMap((e) => e.fx.map((p) => p.id))])].filter(Boolean));
   return [...ids].map((id) => EFFECTS[id]);
 }

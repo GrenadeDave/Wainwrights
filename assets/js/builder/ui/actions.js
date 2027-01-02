@@ -1,6 +1,6 @@
 /* Everything a button, a key or a drag can do, by name. The page toolbar, the
    panels and the keyboard all call these, so they can never disagree. */
-import { EFFECTS, startingEffect } from '../catalog/effects/index.js';
+import { EFFECTS, fitsType, startingEffect } from '../catalog/effects/index.js';
 import { ELEMENTS } from '../catalog/elements.js';
 import { PAGES } from '../catalog/pages.js';
 import { PALETTES } from '../catalog/palettes.js';
@@ -43,11 +43,16 @@ export function createActions({ store, session, say, get }) {
       if ((d.pages[v.page] && !d.pages[v.page].on) || (!d.pages[v.page] && !d.legal.on)) session.set({ page: 'home', ids: [], sec: null });
     },
 
-    choose(ids) { session.set({ ids, sec: null, typing: null, after: null }); },
-    section(id) { session.set({ ids: [], sec: id, typing: null, after: null }); },
+    choose(ids) { session.set({ ids, sec: null, typing: null, after: null, arm: null }); },
+    section(id) { session.set({ ids: [], sec: id, typing: null, after: null, arm: null }); },
     nothing() { session.set({ ids: [], sec: null, typing: null }); },
     page(id) { session.set({ page: id, ids: [], sec: null, typing: null }); },
-    panel(id) { session.set({ panel: id, ids: [], sec: null, typing: null, after: null }); },
+    panel(id) {
+      const v = view();
+      /* Effects stays with whatever is chosen. */
+      if (id === 'effects' && (v.ids.length || v.sec)) { session.set({ panel: id, tab: id, typing: null }); return; }
+      session.set({ panel: id, ids: [], sec: null, typing: null, after: null, arm: null, ...(id === 'effects' ? { tab: id } : {}) });
+    },
     tab(id) { session.set({ tab: id }); },
     addTab(id) { session.set({ add: id }); },
     device(id) { session.set({ device: id, typing: null }); },
@@ -90,12 +95,27 @@ export function createActions({ store, session, say, get }) {
 
     /* ---- effects ---- */
     effect(id) {
-      const { ids, sec } = view(), e = EFFECTS[id];
-      if (e.group === 'back') { store.change(e.label.toLowerCase(), (d) => { const x = findSection(d, sec).sec; x.back = x.back?.id === id ? null : startingEffect(id); }); return; }
-      const had = ids.every((x) => findEl(s(), x).el.fx.some((p) => p.id === id));
-      store.change(had ? `remove ${e.label.toLowerCase()}` : e.label.toLowerCase(), (d) => ids.forEach((x) => { const { el } = findEl(d, x); el.fx = el.fx.filter((p) => p.id !== id); if (!had) el.fx.push(startingEffect(id)); }));
+      const { ids, sec } = view(), e = EFFECTS[id], name = e.label.toLowerCase();
+      if (sec) {
+        const key = e.group === 'enter' ? 'enter' : 'back', had = findSection(s(), sec).sec[key]?.id === id;
+        store.change(had ? `remove ${name}` : name, (d) => { findSection(d, sec).sec[key] = had ? null : startingEffect(id); });
+        if (!had && key === 'enter') a.playSection();
+        return;
+      }
+      const fit = ids.filter((x) => fitsType(e, findEl(s(), x).el.type)), had = fit.every((x) => findEl(s(), x).el.fx.some((p) => p.id === id));
+      if (!fit.length) return;
+      store.change(had ? `remove ${name}` : name, (d) => fit.forEach((x) => { const { el } = findEl(d, x); el.fx = el.fx.filter((p) => p.id !== id); if (!had) el.fx.push(startingEffect(id)); }));
       if (!had) a.play(id);
     },
+    /* From the Effects list: wait for a click on the page, or a drop. */
+    arm(id) { const on = view().arm !== id; session.set({ arm: on ? id : null }); if (on) say(EFFECTS[id].group === 'back' ? 'Now click the section that should get it.' : 'Now click what should get it.'); },
+    /* to: { el } or { sec }. Gives it, and opens its settings. */
+    give(id, to) {
+      const { ids: mine, sec } = to, e = EFFECTS[id], has = sec ? findSection(s(), sec).sec[e.group === 'enter' ? 'enter' : 'back']?.id === id : mine.every((x) => !fitsType(e, findEl(s(), x).el.type) || findEl(s(), x).el.fx.some((p) => p.id === id));
+      session.set({ ids: mine || [], sec: sec || null, typing: null, tab: 'effects', panel: 'effects', arm: null, after: null });
+      if (!has) a.effect(id);
+    },
+    playSection: onSec((id) => get().canvas.playSection(id)),
     play(id) { get().canvas.play(view().ids, id); if (EFFECTS[id].group === 'scroll') say('Press Preview and scroll to see it.'); },
 
     /* ---- sections ---- */
