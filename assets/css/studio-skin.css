@@ -124,7 +124,7 @@ html[data-room="marble"] .site-footer { border-top: 2px solid #B98C36; }
 html[data-room="anime"] body::before { background: url("../img/studios/themes/anime-picnic.webp") 50% 100% / max(100vw, 1100px) auto no-repeat, var(--rm-page); }
 html[data-room="anime"] .studio > :is(section, div) { text-shadow: 0 0 3px #FFF9E8, 0 0 7px #FFF9E8, 0 0 12px #FFF9E8, 0 0 18px #FFF9E8; }
 html[data-room="anime"] .studio :is(.st-panel, .st-table, .st-special, .sv-next, .room-bar, .btn-primary, .sv-tags, .room-card, .st-phone-screen) { text-shadow: none; }
-html[data-room="anime"] .studio :is(.section-head, .st-hero-note, .st-try a, .st-rates-inner > :not(img), .sv-cols > :not(.st-panel), .st-start-copy, .st-flow, .faq, .pl-hours, .pl-terms-head, .sv-more, .sv-note, .room-tools, details:not(.faq details)):not(.st-panel *) { background: rgba(255,249,232,.76); box-shadow: 0 0 12px 12px rgba(255,249,232,.76); border-radius: 14px; }
+html[data-room="anime"] .studio :is(.section-head, .st-hero-note, .st-try a, .st-rates-inner > :not(img), .sv-cols > :not(.st-panel), .st-start-copy, .st-flow, .faq, .pl-hours, .pl-terms-head, .sv-more, .sv-note, .sv-asks, .sv-refs figcaption, .st-safe, .room-tools, details:not(.faq details)):not(.st-panel *) { background: rgba(255,249,232,.76); box-shadow: 0 0 12px 12px rgba(255,249,232,.76); border-radius: 14px; }
 html[data-room="anime"] .studio h1 { color: #fff; -webkit-text-stroke: 10px #3A2A1A; paint-order: stroke fill; text-shadow: 0 5px 0 rgba(58,42,26,.35); }
 html[data-room="anime"] .btn-primary, html[data-room="anime"] .btn-primary:hover { box-shadow: inset 0 2px 0 rgba(255,255,255,.35), inset 0 -3px 0 rgba(80,16,6,.35), 0 0 0 2px #6B2413; }
 html[data-room="anime"] .studio .st-btn-line { background: #FFF9E8; text-shadow: none; }
