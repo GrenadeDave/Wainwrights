@@ -1,0 +1,69 @@
+/* ==========================================================================
+   The website builder: the frame, the top bar and the tabs.
+   Uses the site's own colours, so light, dark and the Studio themes all work.
+   Panels are in panels.css; marks on the page being edited are in stage.css.
+   ========================================================================== */
+.bx {
+  --bx-panel: var(--surface, var(--white)); --bx-bg: var(--paper-2); --bx-ink: var(--ink); --bx-body: var(--body);
+  --bx-line: var(--line); --bx-edge: var(--muted); --bx-go: var(--amber-600); --bx-go-ink: #fff; --bx-mark: #256EC8; --bx-r: 10px;
+  color: var(--bx-body); background: var(--bx-bg); border-block: 1px solid var(--bx-line); font-size: 1rem; line-height: 1.45; text-shadow: none;
+}
+html[data-room] .bx {
+  --bx-panel: var(--rm-solid); --bx-bg: color-mix(in srgb, var(--rm-ink) 10%, var(--rm-solid)); --bx-ink: var(--rm-ink); --bx-body: var(--rm-body);
+  --bx-line: var(--rm-line); --bx-edge: var(--rm-body); --bx-go: var(--rm-btn); --bx-go-ink: var(--rm-btn-ink); text-shadow: none;
+}
+.bx-app {
+  display: grid; grid-template: auto minmax(0, 1fr) / 84px 348px minmax(0, 1fr); grid-template-areas: 'bar bar bar' 'tabs panel stage';
+  height: calc(100dvh - var(--header-h)); min-height: 560px;
+}
+.bx :is(button, select, input, textarea) { font: inherit; color: inherit; }
+.bx button { cursor: pointer; }
+.bx button:disabled { opacity: .45; cursor: default; }
+.bx :focus-visible { outline: 3px solid var(--bx-mark); outline-offset: 2px; }
+.bx svg { flex: none; display: block; }
+.studio .bx :is(h1, h2, h3) { margin: 0; color: var(--bx-ink); font-family: var(--f-body); letter-spacing: -.01em; line-height: 1.25; text-transform: none; font-style: normal; text-shadow: none; }
+.studio .bx :is(h1, h2, h3)::after { content: none; }
+
+/* Top bar */
+.bx-bar { grid-area: bar; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 14px; background: var(--bx-panel); border-bottom: 1px solid var(--bx-line); }
+.studio .bx-bar h1 { font-size: 1.1rem; font-weight: 700; }
+.bx-bar h1 + small { color: var(--bx-body); font-size: .9rem; }
+.bx-group { display: flex; align-items: center; gap: 4px; }
+.bx-group.is-end { margin-left: auto; }
+.bx-bar :is(button, select) { min-height: 44px; min-width: 44px; padding: 0 12px; border: 1px solid transparent; border-radius: var(--bx-r); background: none; color: var(--bx-ink); font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.bx-bar select { border-color: var(--bx-edge); background: var(--bx-panel); padding: 0 8px; max-width: 170px; }
+.bx-bar button:not(:disabled):hover { background: var(--bx-bg); }
+.bx-bar [aria-pressed="true"] { background: var(--bx-ink) !important; color: var(--bx-panel); }
+.bx-bar button[data-mode] { border-color: var(--bx-edge); }
+.bx-bar button[data-replay] svg { width: 18px; }
+
+/* Tabs */
+.bx-tabs { grid-area: tabs; display: flex; flex-direction: column; gap: 4px; padding: 10px 8px; background: var(--bx-panel); border-right: 1px solid var(--bx-line); overflow: auto; }
+.bx-tabs button { display: grid; justify-items: center; gap: 3px; min-height: 60px; padding: 8px 2px; border: 0; border-radius: var(--bx-r); background: none; color: var(--bx-body); font-size: .84rem; font-weight: 600; }
+.bx-tabs button:hover { background: var(--bx-bg); }
+.bx-tabs [aria-selected="true"] { background: var(--bx-ink) !important; color: var(--bx-panel); }
+
+/* Preview hides the tools and gives the page the whole width */
+.bx[data-mode="preview"] .bx-app { grid-template-areas: 'bar bar bar' 'stage stage stage'; }
+.bx[data-mode="preview"] :is(.bx-tabs, .bx-panel) { display: none; }
+
+.bx-loading { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; font-weight: 600; }
+.bx[data-ready] .bx-loading { display: none; }
+
+@media (max-width: 1180px) { .bx-app { grid-template-columns: 76px 300px minmax(0, 1fr); } }
+@media (max-width: 860px) {
+  .bx-app { grid-template: auto minmax(220px, 46%) auto minmax(0, 1fr) / minmax(0, 1fr); grid-template-areas: 'bar' 'stage' 'tabs' 'panel'; height: calc(100dvh - var(--header-h)); min-height: 620px; }
+  .bx[data-mode="preview"] .bx-app { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); grid-template-areas: 'bar' 'stage'; }
+  .bx-bar { padding: 6px 8px; gap: 4px 8px; }
+  .bx-bar h1, .bx-bar h1 + small, .bx-bar [data-keys] { display: none; }
+  .bx-bar :is(button, select) { padding: 0 9px; }
+  .bx-bar select { max-width: 110px; }
+  .bx-tabs { flex-direction: row; padding: 4px; border: solid var(--bx-line); border-width: 1px 0; }
+  .bx-tabs button { flex: 1 0 54px; min-height: 52px; padding: 5px 0; font-size: .78rem; }
+}
+@media (max-width: 520px) { .bx-bar .bx-group.is-end { margin-left: 0; width: 100%; justify-content: space-between; } }
+@media print { .bx { display: none; } }
+/* The Studio themes outline or glow their words to stand out from a picture. The builder sits on plain colour, so it needs neither. */
+html[data-room] .studio .bx, html[data-room] .studio .bx :is(h1, h2, h3) { text-shadow: none; -webkit-text-stroke: 0; }
+html[data-room] .studio .bx h1 { color: var(--bx-ink); }
+html[data-room] .studio .bx h1::after { content: none; }

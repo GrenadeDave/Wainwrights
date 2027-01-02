@@ -1,0 +1,14 @@
+/* Finish: what is missing, sending the plan, and taking the files away. */
+import { checkDesign } from '../../model/checks.js';
+import { esc } from '../../model/text.js';
+import { act } from '../fields.js';
+
+export function finishPanel({ state: s }) {
+  const left = checkDesign(s), file = (what, label, main) => `<button type="button" class="bx-btn bx-wide${main ? ' is-main' : ''}" data-file="${what}">${label}</button>`;
+  return `<h2>Finish</h2>
+  <section data-key="left">${left.length ? `<h3>Still to do (${left.length})</h3><ul class="bx-todo">${left.map((n) => `<li><button type="button" data-goto="${esc(JSON.stringify(n.go))}">${esc(n.text)}</button></li>`).join('')}</ul>` : '<p class="bx-good">Nothing is missing. It is ready to show people.</p>'}</section>
+  <section data-key="send"><h3>Have us build it</h3><p>Your plan opens in our estimate form. You can read it, change it and add your details before anything is sent.</p>${file('send', 'Ask for an estimate', true)}<p class="bx-note">The form sends the written plan, not the design itself. Save the design file below too, and email it to us so we can open exactly what you made.</p></section>
+  <section data-key="keep"><h3>Keep your design</h3>${file('design', 'Save the design file')}${file('open', 'Open a design file')}<p class="bx-note">Your work is kept in this browser only. The file is your backup, and moves it to another computer.</p></section>
+  <section data-key="files"><h3>Take the website</h3>${file('zip', 'Download the website (.zip)')}${file('single', 'Download as one file (.html)')}<p class="bx-note">These are finished pages that work on any web host.</p></section>
+  <section data-key="over">${act('startOver', 'Start over', [], 'bx-btn bx-wide')}</section>`;
+}
