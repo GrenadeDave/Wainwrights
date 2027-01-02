@@ -80,15 +80,28 @@
       g.beginPath(); g.moveTo(-s, 0); g.quadraticCurveTo(-s * .2, -s * .8, s * .9, -s * .34); g.lineTo(s * .62, 0);
       g.lineTo(s * .9, s * .34); g.quadraticCurveTo(-s * .2, s * .8, -s, 0); g.fill();
     })],
-    anime: [{
-      n: 6,   // small clouds crossing the sky
-      make: function (i) { return { x: r(-200, W), y: H * (.1 + i * .085), s: r(16, 34), v: r(8, 22) }; },
+    anime: [falling(9, ['#7FA944', '#A9C45A', '#5E8E42'], leaf), {
+      n: 26,   // dandelion seeds on the wind
+      make: function () { return { x: r(0, W), y: r(0, H), s: r(2, 4.5), v: r(14, 34), a: r(0, 6.3) }; },
       step: function (p, t) {
-        p.x += p.v * t; if (p.x > W + p.s * 5) p.x = -p.s * 5;
-        g.globalAlpha = .8; g.fillStyle = '#fff'; g.beginPath();
-        g.arc(p.x - p.s * 1.5, p.y, p.s * .6, Math.PI, 0); g.arc(p.x - p.s * .3, p.y, p.s, Math.PI, 0); g.arc(p.x + p.s * 1.2, p.y, p.s * .75, Math.PI, 0); g.fill();
+        p.a += t; p.x += p.v * t; p.y -= (5 + Math.sin(p.a) * 9) * t;
+        if (p.x > W + 10) { p.x = -10; p.y = r(H * .2, H); } if (p.y < -10) p.y = H;
+        g.globalAlpha = .85; g.strokeStyle = g.fillStyle = '#FFFDF2'; g.lineWidth = 1; g.beginPath();
+        for (var i = 0; i < 6; i++) { g.moveTo(p.x, p.y); g.lineTo(p.x + Math.cos(i * 1.05 + p.a * .3) * p.s, p.y + Math.sin(i * 1.05 + p.a * .3) * p.s); }
+        g.stroke(); g.beginPath(); g.arc(p.x, p.y, p.s * .35, 0, 6.3); g.fill();
       }
-    }, twinkle(16, ['#FFFFFF', '#FFF3A8', '#FFC2DA'], 20, 6)],
+    }, {
+      n: 12,   // steam from the ramen and the tea, placed to match anime-picnic.webp
+      make: function (i) { return { k: i / 12, tea: i % 4 === 0, d: r(-1, 1) }; },
+      step: function (p, t) {
+        p.k += .16 * t; if (p.k > 1) { p.k = 0; p.d = r(-1, 1); }
+        var w = W <= 700 ? 800 : Math.max(W, 1100), left = (W - w) * (W <= 700 ? .52 : .5), low = W <= 700 ? 64 : 0;
+        var x = left + w * (p.tea ? .847 : .452) + p.d * w * (p.tea ? .008 : .05) + Math.sin(p.k * 7 + p.d * 3) * 9;
+        var y = H - low - w * (p.tea ? .062 : .1) - p.k * w * .085, s = w * (.012 + .02 * p.k), f = g.createRadialGradient(x, y, 0, x, y, s);
+        f.addColorStop(0, 'rgba(255,255,255,.55)'); f.addColorStop(1, 'rgba(255,255,255,0)');
+        g.globalAlpha = Math.sin(p.k * 3.14); g.fillStyle = f; g.fillRect(x - s, y - s, s * 2, s * 2);
+      }
+    }],
     brick: [{
       n: 1,   // a string of warm bulbs, swaying a little
       make: function () { return { a: 0 }; },

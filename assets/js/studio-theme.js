@@ -13,7 +13,7 @@
     citrus: 'DM+Serif+Display', meadow: 'Nunito:wght@800', racing: 'Saira+Condensed:wght@800',
     glass: '', barn: 'Zilla+Slab:wght@700', steel: '', starry: 'Josefin+Sans:wght@700',
     goldrush: 'Rye', desktop: 'Pixelify+Sans:wght@600',
-    marble: 'Cinzel:wght@700', anime: 'Dela+Gothic+One', sakura: 'Shippori+Mincho:wght@800', brick: 'Alfa+Slab+One'
+    marble: 'Cinzel:wght@700', anime: 'Kiwi+Maru:wght@500', sakura: 'Shippori+Mincho:wght@800', brick: 'Alfa+Slab+One'
   };
   var now = '', mode = window.WWTheme ? window.WWTheme.get() : '';
 

@@ -8,7 +8,7 @@
   if (!T) return;
   var ROOMS = [
     ['marble', 'Black Marble', 'Gold veins and gold buttons'],
-    ['anime', 'Anime', 'Blue sky and bold ink'],
+    ['anime', 'Anime', 'A painted summer picnic'],
     ['sakura', 'Cherry Blossom', 'Mount Fuji in spring'],
     ['brick', 'Brick and Mortar', 'Downtown after dark'],
     ['glass', 'Liquid Glass', 'Clear, soft and minimal'],

@@ -120,12 +120,12 @@
   --rm-rim: drop-shadow(0 0 1px #F0CB74) drop-shadow(0 0 18px rgba(226,178,76,.45));
 }
 :is(html, .room-card)[data-room="anime"] {
-  --rm-solid: #BFE4FF; --rm-page: url("../img/studios/themes/anime-sky.webp") 50% 100% / cover;
-  --rm-ink: #10142E; --rm-body: #1E2547; --rm-link: #85003F; --rm-line: #10142E;
-  --rm-panel: #FFFFFF; --rm-p-link: #B4004F; --rm-p-line: #C9CFE4;
-  --rm-btn: #FFD21F; --rm-btn-ink: #10142E; --rm-foot: #10142E; --rm-bar: #FFFFFF;
-  --rm-head: 'Dela Gothic One', 'Arial Black', var(--f-head); --rm-hw: 400; --rm-ls: -.02em; --rm-r: 10px; --rm-br: 10px;
-  --rm-edge: 0 0 0 3px #10142E, 9px 9px 0 3px #10142E;
+  --rm-solid: #CBE7EF; --rm-page: url("../img/studios/themes/anime-meadow.webp") 50% 100% / cover;
+  --rm-ink: #2B2117; --rm-body: #392D20; --rm-link: #8A2A12; --rm-line: #B08D5E;
+  --rm-panel: #FFF9E8; --rm-p-link: #256138; --rm-p-line: #E3CFA4;
+  --rm-btn: #C23F26; --rm-btn-ink: #fff; --rm-foot: #24402B; --rm-bar: rgba(255,249,232,.97);
+  --rm-head: 'Kiwi Maru', 'Hiragino Maru Gothic ProN', Georgia, serif; --rm-hw: 500; --rm-ls: -.02em; --rm-r: 255px 18px 225px 18px / 18px 225px 18px 255px; --rm-br: 24px 18px 26px 16px / 18px 26px 16px 24px;
+  --rm-edge: 0 0 0 2px #7A5636, 0 14px 30px rgba(38,58,30,.32);
 }
 :is(html, .room-card)[data-room="sakura"] {
   --rm-solid: #FBE6E9; --rm-page: url("../img/studios/themes/sakura-branch.webp") 100% 0 / min(600px, 56vw) auto no-repeat, url("../img/studios/themes/sakura-dawn.webp") 50% 100% / cover;

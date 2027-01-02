@@ -55,6 +55,7 @@ html[data-room] .st-phone-screen { --pine-950: #00132B; --f-head: 'Archivo', Ari
 
 html[data-room] .st-flow::before { background: var(--rm-line); }
 html[data-room] .st-flow .flow-step::before { background: var(--rm-btn); color: var(--rm-btn-ink); box-shadow: none; border-radius: var(--rm-br); font-family: var(--f-body); }
+html[data-room] .st-flow .flow-step::before { text-shadow: none; }
 html[data-room] .faq summary::after { background-color: #fff; }
 
 /* Header, menu, call bar, footer */
@@ -119,14 +120,39 @@ html[data-room="marble"] .studio .section-head.center h2::after { margin-inline:
 html[data-room="marble"] .btn-primary, html[data-room="marble"] .btn-primary:hover { box-shadow: inset 0 1px 0 #FFF8DC, inset 0 -1px 0 #8A6216, 0 0 0 1px #8A6216, 0 8px 22px rgba(226,178,76,.28); }
 html[data-room="marble"] .site-header { box-shadow: inset 0 -2px 0 #B98C36; }
 html[data-room="marble"] .site-footer { border-top: 2px solid #B98C36; }
-/* Anime: ink outlines, printed dots, and a title card headline */
-html[data-room="anime"] .studio .st-panel { background: radial-gradient(130px 110px at 100% 0, transparent 0, #fff 100%), radial-gradient(circle, #FF9CC0 2.6px, transparent 3px) 0 0 / 12px 12px, var(--rm-panel); }
-html[data-room="anime"] .studio h1 { color: #fff; -webkit-text-stroke: 9px #10142E; paint-order: stroke fill; text-shadow: 6px 6px 0 #FF3D7F; }
-html[data-room="anime"] .studio > :is(section, div) h2 { text-shadow: 0 0 1px #fff, 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff; }
-html[data-room="anime"] .btn-primary, html[data-room="anime"] .btn-primary:hover { box-shadow: 0 0 0 3px #10142E, 4px 4px 0 3px #10142E; filter: none; }
-html[data-room="anime"] .btn-primary:active { box-shadow: 0 0 0 3px #10142E; translate: 3px 3px; }
-html[data-room="anime"] .studio .st-btn-line { background: #fff; }
-html[data-room="anime"] .site-header { box-shadow: 0 3px 0 #10142E; }
+/* Anime: a painted summer picnic. Words on the scenery sit on a soft wash of paper */
+html[data-room="anime"] body::before { background: url("../img/studios/themes/anime-picnic.webp") 50% 100% / max(100vw, 1100px) auto no-repeat, var(--rm-page); }
+html[data-room="anime"] .studio > :is(section, div) { text-shadow: 0 0 3px #FFF9E8, 0 0 7px #FFF9E8, 0 0 12px #FFF9E8, 0 0 18px #FFF9E8; }
+html[data-room="anime"] .studio :is(.st-panel, .st-table, .st-special, .sv-next, .room-bar, .btn-primary, .sv-tags, .room-card, .st-phone-screen) { text-shadow: none; }
+html[data-room="anime"] .studio :is(.section-head, .st-hero-note, .st-try a, .st-rates-inner > :not(img), .sv-cols > :not(.st-panel), .st-start-copy, .st-flow, .faq, .pl-hours, .pl-terms-head, .sv-more, .sv-note, .room-tools, details:not(.faq details)):not(.st-panel *) { background: rgba(255,249,232,.76); box-shadow: 0 0 12px 12px rgba(255,249,232,.76); border-radius: 14px; }
+html[data-room="anime"] .studio h1 { color: #fff; -webkit-text-stroke: 10px #3A2A1A; paint-order: stroke fill; text-shadow: 0 5px 0 rgba(58,42,26,.35); }
+html[data-room="anime"] .btn-primary, html[data-room="anime"] .btn-primary:hover { box-shadow: inset 0 2px 0 rgba(255,255,255,.35), inset 0 -3px 0 rgba(80,16,6,.35), 0 0 0 2px #6B2413; }
+html[data-room="anime"] .studio .st-btn-line { background: #FFF9E8; text-shadow: none; }
+html[data-room="anime"] .site-header { box-shadow: 0 2px 0 #7A5636; }
+html[data-room="anime"] .pc * { font-variant-numeric: normal; }
+/* ...and every big card has something to eat on its corner */
+html[data-room="anime"] .studio .st-panel { position: relative; overflow: visible; }
+html[data-room="anime"] .studio .st-panel::after { content: ''; position: absolute; right: 10px; top: -46px; width: 117px; height: 90px; background: url("../img/studios/themes/anime-food.webp") 0 0 / 702px 90px; pointer-events: none; filter: drop-shadow(0 4px 4px rgba(60,40,20,.3)); }
+html[data-room="anime"] .pc.st-panel::after { display: none; }
+html[data-room="anime"] .studio .st-panel:nth-of-type(6n+2)::after { background-position-x: -117px; }
+html[data-room="anime"] .studio .st-panel:nth-of-type(6n+3)::after { background-position-x: -234px; }
+html[data-room="anime"] .studio .st-panel:nth-of-type(6n+4)::after { background-position-x: -351px; }
+html[data-room="anime"] .studio .st-panel:nth-of-type(6n+5)::after { background-position-x: -468px; }
+html[data-room="anime"] .studio .st-panel:nth-of-type(6n)::after { background-position-x: -585px; }
+html[data-room="anime"] .studio .st-pair .st-panel:first-child::after { background-position-x: -234px; }
+html[data-room="anime"] .studio .st-pair .st-panel:last-child::after { background-position-x: -468px; }
+@media (max-width: 700px) {
+  html[data-room="anime"] body::before { background-size: 800px auto, cover; background-position: 52% calc(100% - 64px), 50% 100%; }
+  html[data-room="anime"] .studio .st-panel::after { width: 91px; height: 70px; top: -38px; background-size: 546px 70px; }
+  html[data-room="anime"] .studio .st-panel:nth-of-type(6n+2)::after { background-position-x: -91px; }
+  html[data-room="anime"] .studio .st-panel:nth-of-type(6n+3)::after { background-position-x: -182px; }
+  html[data-room="anime"] .studio .st-panel:nth-of-type(6n+4)::after { background-position-x: -273px; }
+  html[data-room="anime"] .studio .st-panel:nth-of-type(6n+5)::after { background-position-x: -364px; }
+  html[data-room="anime"] .studio .st-panel:nth-of-type(6n)::after { background-position-x: -455px; }
+  html[data-room="anime"] .studio .st-pair .st-panel:first-child::after { background-position-x: -182px; }
+  html[data-room="anime"] .studio .st-pair .st-panel:last-child::after { background-position-x: -364px; }
+}
+/* Cherry blossom */
 html[data-room="sakura"] .studio > :is(section, div) { text-shadow: 0 0 4px #FDEBEE, 0 0 8px #FDEBEE, 0 0 12px #FDEBEE; }
 html[data-room="sakura"] .studio :is(.st-panel, .st-table, .st-special, .sv-next, .room-bar, .btn-primary, .sv-tags, .room-card, .st-phone-screen) { text-shadow: none; }
 /* Cherry blossom: a brushed red seal beside the headings, waves on the cards */
