@@ -2,6 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://wainwrightshandyman.com/index.html</loc><priority>1.0</priority></url>
   <url><loc>https://wainwrightshandyman.com/services.html</loc><priority>0.8</priority></url>
+  <url><loc>https://wainwrightshandyman.com/studios.html</loc><priority>0.8</priority></url>
+  <url><loc>https://wainwrightshandyman.com/studio-websites.html</loc><priority>0.6</priority></url>
+  <url><loc>https://wainwrightshandyman.com/studio-apps.html</loc><priority>0.6</priority></url>
+  <url><loc>https://wainwrightshandyman.com/studio-computers.html</loc><priority>0.6</priority></url>
+  <url><loc>https://wainwrightshandyman.com/studio-special.html</loc><priority>0.6</priority></url>
+  <url><loc>https://wainwrightshandyman.com/studio-plans.html</loc><priority>0.5</priority></url>
   <url><loc>https://wainwrightshandyman.com/defensible-space.html</loc><priority>0.8</priority></url>
   <url><loc>https://wainwrightshandyman.com/projects.html</loc><priority>0.8</priority></url>
   <url><loc>https://wainwrightshandyman.com/about.html</loc><priority>0.8</priority></url>

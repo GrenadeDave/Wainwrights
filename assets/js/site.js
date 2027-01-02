@@ -55,7 +55,7 @@
     }, { passive: true });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 1240) setOpen(false);
+      if (window.innerWidth > 1280) setOpen(false);
     });
   }
 

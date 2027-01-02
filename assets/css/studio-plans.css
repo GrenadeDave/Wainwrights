@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Studio payment plans and terms, after studios.css. The heading and price
+   table styles at the top are shared with the service pages.
+   ========================================================================== */
+.st-plans-head { background: var(--st-sky); padding: clamp(36px, 5vw, 64px) 0; }
+.st-plans-head h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); }
+.st-plans-head .lede { color: var(--pine-950); margin: 0; }
+.st-crumbs, .st-crumbs a { color: var(--pine-950); font-weight: 600; }
+.st-crumbs a { display: inline-block; padding: 10px 0; text-decoration: underline; }
+.st-table { overflow-x: auto; margin: 24px 0; border-radius: 20px; background: var(--st-sky-100); }
+.st-table table { width: 100%; min-width: 560px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.st-table caption { caption-side: bottom; text-align: left; padding: 14px 20px; color: var(--body); font-size: 1rem; }
+.st-table th, .st-table td { padding: 14px 20px; text-align: right; border-bottom: 1px solid var(--st-sky-200); }
+.st-table th:first-child { text-align: left; }
+.st-table th { color: var(--pine-950); font-weight: 700; }
+
+/* Headline beside the big phone. The calculator itself is in studio-calc.css */
+.pl-hero-inner { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 32px clamp(32px, 5vw, 72px); align-items: end; padding-top: clamp(28px, 3vw, 44px); }
+.pl-hero-copy { align-self: center; padding-bottom: clamp(100px, 11vw, 150px); }
+.pl-hero h1 { font-size: clamp(2.4rem, 4.8vw, 4rem); margin-bottom: 26px; }
+.pl-hero .st-phone { z-index: 2; max-width: 460px; margin-bottom: 30px; }
+.pl-hero .st-phone img { display: block; width: 100%; height: auto; }
+html[data-room] .pl-hero-copy { padding-bottom: clamp(56px, 7vw, 96px); }
+
+.studio .pl-big { margin: 0 0 12px; font-family: var(--f-head); font-weight: 900; font-size: clamp(2.3rem, 4.6vw, 3.6rem); line-height: 1; letter-spacing: -.04em; color: var(--pine-950); }
+.pl-rates { margin-top: 0; }
+
+.pl-more { margin-top: 48px; }
+.pl-more summary { width: fit-content; margin-inline: auto; padding: 12px 4px; font-weight: 700; color: var(--st-link); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.pl-more .st-table { max-width: 860px; margin-inline: auto; background: #F7FBFD; }
+
+.pl-pay { margin-top: 0; }
+.pl-pay .st-panel { padding: 44px; }
+.pl-pay h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
+.pl-pay p:last-child { margin: 0; }
+.pl-pay .pl-big { font-size: clamp(3rem, 7vw, 5.2rem); }
+.pl-ways { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; padding: 0; }
+.pl-ways li { margin: 0; padding: 12px 22px; font-size: 1.15rem; border-radius: var(--rm-br, 99px); box-shadow: inset 0 0 0 2px var(--st-link); color: var(--pine-950); font-weight: 700; }
+
+/* A week drawn to show when the standard rate applies */
+.pl-hours { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); gap: clamp(32px, 5vw, 72px); align-items: center; margin-top: clamp(72px, 9vw, 120px); }
+.wk { display: grid; grid-template-columns: 52px repeat(7, minmax(0,1fr)); grid-template-rows: auto 56px 220px 56px; gap: 6px; font-weight: 700; color: var(--pine-950); }
+.wk-d { grid-row: 1; text-align: center; font-size: 1rem; padding-bottom: 4px; }
+.wk-d:nth-child(1) { grid-column: 2; } .wk-d:nth-child(2) { grid-column: 3; } .wk-d:nth-child(3) { grid-column: 4; } .wk-d:nth-child(4) { grid-column: 5; }
+.wk-d:nth-child(5) { grid-column: 6; } .wk-d:nth-child(6) { grid-column: 7; } .wk-d:nth-child(7) { grid-column: 8; }
+.wk-t { grid-column: 1; align-self: start; margin-top: -.9em; font-size: 1rem; }
+.wk-t1 { grid-row: 3; } .wk-t2 { grid-row: 4; }
+.wk-x, .wk-std { display: grid; place-items: center; text-align: center; border-radius: min(var(--st-r), 18px); line-height: 1.2; padding: 0 8px; }
+.wk-x { box-shadow: inset 0 0 0 2px var(--st-sky); }
+.wk-early { grid-area: 2 / 2 / 3 / 7; } .wk-late { grid-area: 4 / 2 / 5 / 7; } .wk-end { grid-area: 2 / 7 / 5 / 9; }
+.wk-std { grid-area: 3 / 2 / 4 / 7; background: var(--st-sky); font-family: var(--f-head); font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: var(--rm-hw, 900); }
+html[data-room] .wk-std { background: var(--rm-btn); color: var(--rm-btn-ink); }
+html[data-room="desktop"] .wk-std { box-shadow: var(--rm-edge); }
+
+.pl-terms { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.7fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.pl-terms-head { position: sticky; top: 110px; }
+.pl-end { display: block; justify-self: center; width: auto; height: 460px; max-width: 100%; object-fit: contain; object-position: bottom; }
+html[data-room] .pl-end { filter: var(--rm-rim); }
+
+@media (max-width: 920px) {
+  .pl-hero-inner { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 24px; }
+  .pl-hours, .pl-terms { grid-template-columns: 1fr; }
+  .pl-terms-head { position: static; }
+}
+@media (max-width: 760px) {
+  .pl-hero-inner { grid-template-columns: 1fr; }
+  .pl-hero-copy, html[data-room] .pl-hero-copy { padding-bottom: 0; }
+  .pl-hero .st-phone { max-width: 320px; }
+}
+@media (max-width: 640px) {
+  .pl-pay .st-panel { padding: 30px 24px; }
+  .wk { grid-template-columns: 44px repeat(7, minmax(0,1fr)); gap: 4px; grid-template-rows: auto 52px 180px 52px; }
+  .wk-t, .wk-d { font-size: .9rem; letter-spacing: -.04em; }
+  .pl-end { height: 320px; }
+}
