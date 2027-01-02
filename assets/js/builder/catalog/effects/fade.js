@@ -1,4 +1,4 @@
-import { secs } from './_field.js';
+import { secs } from './field.js';
 /* Fades in the first time it is seen. */
 export default {
   id: 'fade', label: 'Fade in', group: 'enter',

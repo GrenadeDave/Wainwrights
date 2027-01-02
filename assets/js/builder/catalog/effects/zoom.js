@@ -1,4 +1,4 @@
-import { secs, num } from './_field.js';
+import { secs, num } from './field.js';
 /* Grows into place. */
 export default {
   id: 'zoom', label: 'Grow in', group: 'enter',

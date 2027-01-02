@@ -1,4 +1,4 @@
-import { color, num } from './_field.js';
+import { color, num } from './field.js';
 /* A soft light follows the pointer across it. */
 export default {
   id: 'spot', label: 'Spotlight', group: 'hover', for: ['button', 'image', 'shape'],

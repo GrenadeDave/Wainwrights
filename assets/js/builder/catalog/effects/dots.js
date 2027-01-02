@@ -1,4 +1,4 @@
-import { color, num } from './_field.js';
+import { color, num } from './field.js';
 /* A dotted grid that lights up near the pointer. */
 export default {
   id: 'dots', label: 'Dot grid', group: 'back',

@@ -1,4 +1,4 @@
-import { num, secs } from './_field.js';
+import { num, secs } from './field.js';
 /* Grows and shrinks gently. */
 export default {
   id: 'pulse', label: 'Pulse', group: 'loop',

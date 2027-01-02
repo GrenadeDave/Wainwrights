@@ -1,4 +1,4 @@
-import { secs } from './_field.js';
+import { secs } from './field.js';
 /* Swings up like a page. */
 export default {
   id: 'flip', label: 'Flip up', group: 'enter',

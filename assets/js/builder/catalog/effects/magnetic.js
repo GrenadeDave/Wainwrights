@@ -1,4 +1,4 @@
-import { num } from './_field.js';
+import { num } from './field.js';
 /* Pulls toward the pointer, then springs back. */
 export default {
   id: 'magnetic', label: 'Magnetic pull', group: 'hover',

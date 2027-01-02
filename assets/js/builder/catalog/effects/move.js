@@ -1,4 +1,4 @@
-import { secs, num, pick } from './_field.js';
+import { secs, num, pick } from './field.js';
 /* Slides into place the first time it is seen. */
 export default {
   id: 'move', label: 'Slide in', group: 'enter',

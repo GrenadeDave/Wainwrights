@@ -1,4 +1,4 @@
-import { color, secs } from './_field.js';
+import { color, secs } from './field.js';
 /* Colours flow through the words or the shape. */
 export default {
   id: 'flow', label: 'Flowing colour', group: 'loop', for: ['text', 'button', 'shape'],

@@ -1,4 +1,4 @@
-import { num, color, pick, secs } from './_field.js';
+import { num, color, pick, secs } from './field.js';
 /* A streak of light runs across. */
 export default {
   id: 'shine', label: 'Shine', group: 'loop', for: ['button', 'image', 'shape'],

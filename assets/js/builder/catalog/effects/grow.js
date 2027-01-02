@@ -1,4 +1,4 @@
-import { num } from './_field.js';
+import { num } from './field.js';
 /* Gets bigger on hover. */
 export default {
   id: 'grow', label: 'Grow', group: 'hover',

@@ -1,4 +1,4 @@
-import { num, secs } from './_field.js';
+import { num, secs } from './field.js';
 /* Types itself out. */
 export default {
   id: 'typed', label: 'Typed out', group: 'enter', for: ['text'],

@@ -1,4 +1,4 @@
-import { secs } from './_field.js';
+import { secs } from './field.js';
 /* Numbers in the words count up from zero. */
 export default {
   id: 'count', label: 'Count up', group: 'enter', for: ['text'],

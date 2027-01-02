@@ -1,4 +1,4 @@
-import { num, secs } from './_field.js';
+import { num, secs } from './field.js';
 /* A quick shake now and then, to catch the eye. */
 export default {
   id: 'wiggle', label: 'Wiggle', group: 'loop',

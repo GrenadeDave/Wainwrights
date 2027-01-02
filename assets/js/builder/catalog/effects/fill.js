@@ -1,4 +1,4 @@
-import { color, pick } from './_field.js';
+import { color, pick } from './field.js';
 /* A second colour sweeps in on hover. */
 export default {
   id: 'fill', label: 'Colour sweep', group: 'hover', for: ['button', 'shape'],

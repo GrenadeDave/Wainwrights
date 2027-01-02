@@ -1,4 +1,4 @@
-import { num } from './_field.js';
+import { num } from './field.js';
 /* Squashes under the finger. */
 export default {
   id: 'press', label: 'Press down', group: 'click',

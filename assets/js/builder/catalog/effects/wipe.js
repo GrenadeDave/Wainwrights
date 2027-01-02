@@ -1,4 +1,4 @@
-import { secs, pick } from './_field.js';
+import { secs, pick } from './field.js';
 /* Is uncovered from one side. */
 export default {
   id: 'wipe', label: 'Wipe', group: 'enter',

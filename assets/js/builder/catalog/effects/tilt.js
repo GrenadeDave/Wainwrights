@@ -1,4 +1,4 @@
-import { num } from './_field.js';
+import { num } from './field.js';
 /* Leans in 3D as the pointer moves over it. */
 export default {
   id: 'tilt', label: 'Tilt in 3D', group: 'hover',

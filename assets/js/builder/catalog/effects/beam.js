@@ -1,4 +1,4 @@
-import { num, color, secs } from './_field.js';
+import { num, color, secs } from './field.js';
 /* A light travels round the border. */
 export default {
   id: 'beam', label: 'Border light', group: 'loop', for: ['button', 'image', 'shape'],

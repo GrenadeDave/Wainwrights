@@ -1,4 +1,4 @@
-import { num } from './_field.js';
+import { num } from './field.js';
 /* Moves slower or faster than the page, for depth. */
 export default {
   id: 'parallax', label: 'Parallax', group: 'scroll',

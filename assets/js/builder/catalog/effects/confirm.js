@@ -1,4 +1,4 @@
-import { words, secs, color } from './_field.js';
+import { words, secs, color } from './field.js';
 /* Shows it is working, then that it is done, then follows its link. */
 export default {
   id: 'confirm', label: 'Loading, then done', group: 'click', for: ['button'],

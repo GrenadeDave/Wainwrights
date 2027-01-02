@@ -1,4 +1,4 @@
-import { color, num } from './_field.js';
+import { color, num } from './field.js';
 /* Bubbles rise slowly. */
 export default {
   id: 'bubbles', label: 'Bubbles', group: 'back',

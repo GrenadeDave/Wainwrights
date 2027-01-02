@@ -1,4 +1,4 @@
-import { pick, secs } from './_field.js';
+import { pick, secs } from './field.js';
 /* Turns round and round. */
 export default {
   id: 'spin', label: 'Spin', group: 'loop',

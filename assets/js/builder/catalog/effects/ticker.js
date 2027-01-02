@@ -1,4 +1,4 @@
-import { num } from './_field.js';
+import { num } from './field.js';
 /* Runs across in a loop, like a news ticker. */
 export default {
   id: 'ticker', label: 'Running line', group: 'loop', for: ['text'],

@@ -1,4 +1,4 @@
-import { secs, num } from './_field.js';
+import { secs, num } from './field.js';
 /* Comes into focus. */
 export default {
   id: 'blur', label: 'Come into focus', group: 'enter',

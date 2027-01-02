@@ -1,4 +1,4 @@
-import { num, secs } from './_field.js';
+import { num, secs } from './field.js';
 /* Drifts up and down. */
 export default {
   id: 'float', label: 'Float', group: 'loop',

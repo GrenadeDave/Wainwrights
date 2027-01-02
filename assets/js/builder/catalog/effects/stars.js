@@ -1,4 +1,4 @@
-import { color, num } from './_field.js';
+import { color, num } from './field.js';
 /* A twinkling night sky. */
 export default {
   id: 'stars', label: 'Stars', group: 'back',

@@ -1,4 +1,4 @@
-import { num } from './_field.js';
+import { num } from './field.js';
 /* The picture zooms inside its frame on hover. */
 export default {
   id: 'zoomin', label: 'Zoom inside', group: 'hover', for: ['image'],

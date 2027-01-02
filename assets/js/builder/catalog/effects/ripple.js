@@ -1,4 +1,4 @@
-import { color } from './_field.js';
+import { color } from './field.js';
 /* A ring spreads from where it is pressed. */
 export default {
   id: 'ripple', label: 'Ripple', group: 'click', for: ['button', 'image', 'shape'],

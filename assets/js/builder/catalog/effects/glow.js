@@ -1,4 +1,4 @@
-import { num, color, pick, secs } from './_field.js';
+import { num, color, pick, secs } from './field.js';
 /* A light around the edge. Follows the real outline, even of a cut-out picture. */
 export default {
   id: 'glow', label: 'Glow', group: 'loop',

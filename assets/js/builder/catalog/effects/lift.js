@@ -1,4 +1,4 @@
-import { num } from './_field.js';
+import { num } from './field.js';
 /* Rises on hover, with a shadow underneath. */
 export default {
   id: 'lift', label: 'Lift', group: 'hover',

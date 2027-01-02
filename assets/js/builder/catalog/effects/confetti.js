@@ -1,4 +1,4 @@
-import { num } from './_field.js';
+import { num } from './field.js';
 /* Throws confetti when pressed. */
 export default {
   id: 'confetti', label: 'Confetti', group: 'click',

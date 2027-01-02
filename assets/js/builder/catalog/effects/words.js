@@ -1,4 +1,4 @@
-import { secs } from './_field.js';
+import { secs } from './field.js';
 /* Words arrive one after another. */
 export default {
   id: 'words', label: 'Word by word', group: 'enter', for: ['text'],

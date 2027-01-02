@@ -1,4 +1,4 @@
-import { color, secs, num } from './_field.js';
+import { color, secs, num } from './field.js';
 /* Soft colours drift behind the section. */
 export default {
   id: 'aurora', label: 'Drifting colour', group: 'back',
