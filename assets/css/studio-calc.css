@@ -2,7 +2,7 @@
 html:not(.js) .pc { display: none; }
 .pc { --on: var(--pine-950); --on-ink: var(--st-sky-100); background: #fff; padding: 30px 34px; }
 html[data-room] .pc { --on: var(--rm-btn); --on-ink: var(--rm-btn-ink); }
-html[data-room="desktop"] .studio .pl-hero .pc { margin-top: 56px; }
+html:is([data-room="desktop"], [data-room="brick"]) .studio .pl-hero .pc { margin-top: 56px; }
 html[data-room="desktop"] .pc { --on: #00007C; --on-ink: #fff; }
 .pc-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .pc label, .pc legend { font-weight: 700; color: var(--pine-950); }

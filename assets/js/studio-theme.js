@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Studio theme: which of the twelve looks is on. Loaded in the <head> of every
+   Studio theme: which of the sixteen looks is on. Loaded in the <head> of every
    Studio page, before the stylesheets, so the page never flashes its own look.
 
    The choice is kept on this device only. Colours live in studio-rooms.css,
@@ -12,7 +12,8 @@
     hacker: 'JetBrains+Mono:wght@700', nature: 'Bitter:wght@700', tokyo: 'M+PLUS+Rounded+1c:wght@800',
     citrus: 'DM+Serif+Display', meadow: 'Nunito:wght@800', racing: 'Saira+Condensed:wght@800',
     glass: '', barn: 'Zilla+Slab:wght@700', steel: '', starry: 'Josefin+Sans:wght@700',
-    goldrush: 'Rye', desktop: 'Pixelify+Sans:wght@600'
+    goldrush: 'Rye', desktop: 'Pixelify+Sans:wght@600',
+    marble: 'Cinzel:wght@700', anime: 'Dela+Gothic+One', sakura: 'Shippori+Mincho:wght@800', brick: 'Alfa+Slab+One'
   };
   var now = '', mode = window.WWTheme ? window.WWTheme.get() : '';
 

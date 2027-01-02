@@ -1,5 +1,5 @@
 /* ==========================================================================
-   The theme picker. Fills [data-room-picker] on studios.html with twelve
+   The theme picker. Fills [data-room-picker] on studios.html with sixteen
    cards, and shows a small bar on the other Studio pages while a theme is on.
    ========================================================================== */
 (function () {
@@ -7,6 +7,10 @@
   var T = window.StudioTheme;
   if (!T) return;
   var ROOMS = [
+    ['marble', 'Black Marble', 'Gold veins and gold buttons'],
+    ['anime', 'Anime', 'Blue sky and bold ink'],
+    ['sakura', 'Cherry Blossom', 'Mount Fuji in spring'],
+    ['brick', 'Brick and Mortar', 'Downtown after dark'],
     ['glass', 'Liquid Glass', 'Clear, soft and minimal'],
     ['barn', 'Barn Wood', 'Rough boards and cream paint'],
     ['steel', 'Stainless Steel', 'Brushed, polished, riveted'],
