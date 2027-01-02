@@ -3,6 +3,7 @@
    --------------------------------------------------------------------------
    Bryan's own figures, from the questionnaire he filled in (September 2026),
    each raised $5 an hour on 2026-09-30 at the family's request.
+   Handyman repairs went from $35–45 to $45 an hour in January 2027.
    He charges by the hour. Where he gave a range, the range is shown.
 
    Every price carries an asterisk, and the asterisk says "Prices negotiable" —
@@ -41,8 +42,7 @@ window.WAINWRIGHTS_RATES = {
   services: {
     repairs: {
       label: 'Handyman Repairs',
-      from:  35,
-      to:    45,
+      from:  45,
       unit:  'per hour',
       note:  'Small jobs grouped into one visit work out cheaper than separate call-outs.'
     },
