@@ -1,7 +1,8 @@
 /* Collects fonts and pictures, builds the files and hands them to the browser. */
 import { FONT_LICENCE } from '../catalog/fonts.js';
 import { slugify } from '../model/text.js';
-import { asDataUrl, getPicture, packPictures, pictureIds } from '../store/images.js';
+import { pictureIds } from '../model/pictures.js';
+import { asDataUrl, getPicture, packPictures } from '../store/images.js';
 import { facesUsed } from '../render/used.js';
 import { buildFiles, singleFile } from './build.js';
 import { writeDesign } from './design-file.js';

@@ -5,7 +5,7 @@ import { growEl } from '../model/els.js';
 import { ROW } from '../model/grid.js';
 import { findEl } from '../model/paths.js';
 
-const WORDS = new Set(['text', 'button', 'faq', 'form', 'details']);
+const WORDS = new Set(['text', 'button', 'faq', 'tabs', 'form', 'details']);
 export function createSettle({ canvas, store, session }) {
   const natural = (el) => { const was = el.style.alignSelf; el.style.alignSelf = 'start'; const h = el.offsetHeight; el.style.alignSelf = was; return h; };
   return () => {

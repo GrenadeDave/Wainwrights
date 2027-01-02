@@ -4,11 +4,14 @@
    element  { id, type, f, p, g, hide, lock, rot, op, st, fx, link, url, ... }
             f and p are its place on a computer and on a phone ({x,y,w,h} in
             grid cells). Later in els means further forward.
+   pop, pin a section can be a pop-up, or stay put while the page scrolls
+   at, len  an element's own start and length on the timeline, in seconds
    own      the phone places were set by hand; otherwise model/phone.js works
             them out. */
 import { SITE_COLORS } from '../catalog/palettes.js';
 import { PAGES } from '../catalog/pages.js';
 import { STYLE_OPTIONS } from '../catalog/options.js';
+import { blankPage } from './pages.js';
 import { makeSection } from '../catalog/sections/index.js';
 
 export const VERSION = 4;
@@ -24,8 +27,12 @@ export function idMaker(s) {
 export function freshState() {
   const s = {
     version: VERSION,
-    business: { name: '', tagline: '', about: '', phone: '', email: '', address: '', hours: '', goal: 'calls', logo: null },
-    pages: Object.fromEntries(PAGES.map((p) => [p.id, { on: p.on, label: p.label }])),
+    business: { trade: '', name: '', tagline: '', about: '', phone: '', email: '', address: '', hours: '', goal: 'calls', logo: null, booking: '', payment: '', formTo: '' },
+    pages: Object.fromEntries(PAGES.map((p) => [p.id, blankPage(p.label, p.on)])),
+    order: PAGES.map((p) => p.id),
+    menu: { links: [], button: { label: '', link: 'auto', url: '' } },
+    footer: { look: 'columns', about: '', pages: true, contact: true, social: [], small: '' },
+    site: { url: '' },
     legal: { on: true, privacy: '', terms: '' },
     sections: Object.fromEntries(PAGES.map((p) => [p.id, []])),
     style: { palette: 'ember', own: Object.fromEntries(SITE_COLORS.map(([k]) => [k, ''])), font: 'studio', ...Object.fromEntries(Object.entries(STYLE_OPTIONS).map(([k, o]) => [k, o.options[0][0]])) },
@@ -36,5 +43,3 @@ export function freshState() {
   for (const p of PAGES) s.sections[p.id] = p.start.map((id) => makeSection(id, next, { page: p.label }));
   return s;
 }
-/* The pages that are on, in order. */
-export const pagesOn = (s) => PAGES.filter((p) => p.fixed || s.pages[p.id].on).map((p) => ({ ...p, label: s.pages[p.id].label }));

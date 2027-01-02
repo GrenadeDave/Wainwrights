@@ -22,6 +22,7 @@ function natural(e, room) {
     case 'icon': return { w: Math.max(3, Math.round(w / SCALE)), h };
     case 'image': { const wide = w > 22 ? room : Math.min(room, Math.round(w * 0.9)); return { w: wide, h: Math.round(Math.min(56, Math.max(8, (h * wide * CELL) / (w * 12.5)))) }; }
     case 'shape': return e.st.shape === 'line' || e.st.shape === 'wave' ? { w: Math.min(room, Math.max(4, Math.round((w / 96) * FULL * 1.4))), h } : { w: Math.min(room, Math.max(3, Math.round(w / 2))), h: Math.round(Math.min(h, (h * Math.min(room, w / 2) * CELL) / (w * 12.5))) };
+    case 'slides': case 'compare': case 'map': return { w: room, h: Math.round(Math.min(46, Math.max(24, (h * room * CELL) / (w * 12.5)))) };
     case 'embed': return { w: room, h: Math.round((room * CELL * 9) / 16 / 8) };
     default: return { w: room, h };
   }
@@ -50,7 +51,7 @@ function place(nodes, x, y, room, out) {
   }
   /* Overlapping on purpose: shrink the whole arrangement. Pure background
      pieces that only reach behind others go first, then the rest on top. */
-  const words = nodes.filter((n) => /text|button|form|faq|details/.test(n.e.type) || n.kids.length), art = nodes.filter((n) => !words.includes(n));
+  const words = nodes.filter((n) => /text|button|form|faq|tabs|details/.test(n.e.type) || n.kids.length), art = nodes.filter((n) => !words.includes(n));
   if (words.length && art.length) return place(words, x, place(art, x, y, room, out) + 2, room, out);
   if (words.length) return [...words].sort((a, b) => a.f.y - b.f.y || a.f.x - b.f.x).reduce((at, n, i) => single(n, x, at + (i ? 2 : 0), room, out), y);
   const b = boxOf(nodes.map((n) => n.f)), k = room / b.w, tall = (k * CELL) / 12.5;

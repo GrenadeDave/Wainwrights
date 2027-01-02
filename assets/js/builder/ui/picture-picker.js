@@ -1,19 +1,9 @@
-/* Choosing pictures: from a file window, or dropped onto the page. */
-import { addPicture } from '../store/images.js';
+/* Puts a picture where one is wanted: chosen from the library, or dropped onto
+   the page. */
 import { findEl, getAt, setAt } from '../model/paths.js';
 
-export function createPictures({ root, canvas, store, session, actions, say }) {
-  const input = root.querySelector('[data-picture-input]');
-  let spot = null;
-  async function place(file, path) {
-    if (!file?.type.startsWith('image/')) { say('That file is not a picture.'); return; }
-    say('Adding the picture…');
-    let p;
-    try { p = await addPicture(file); } catch { say('That picture could not be opened. Try a JPG or PNG.'); return; }
-    store.change('add a picture', (d) => setAt(d, path, { id: p.id, alt: getAt(d, path)?.alt || '' }));
-    say(p.saved ? 'Done. Now describe it in the panel, for people who cannot see it.' : 'Added, but this browser will not store pictures. Save your design file before you close this page.');
-  }
-  input.addEventListener('change', () => { if (spot && input.files.length) place(input.files[0], spot); input.value = ''; });
+export function createPictures({ canvas, store, session, actions, library, say }) {
+  const put = (path, id) => { store.change('add a picture', (d) => setAt(d, path, { id, alt: getAt(d, path)?.alt || '' })); say('Done. Now describe it in the panel, for people who cannot see it.'); };
   /* Dropped on a picture it replaces that one; anywhere else it becomes a new one. */
   const files = (e) => [...(e.dataTransfer?.types || [])].includes('Files');
   canvas.host.addEventListener('dragover', (e) => { if (files(e)) e.preventDefault(); });
@@ -21,9 +11,12 @@ export function createPictures({ root, canvas, store, session, actions, say }) {
     if (!files(e)) return;
     e.preventDefault();
     if (session.get().mode !== 'edit') return;
-    const path = e.composedPath(), id = path.find((n) => n.dataset?.el)?.dataset.el, sec = path.find((n) => n.dataset?.sec)?.dataset.sec, el = id && findEl(store.get(), id).el, [file] = e.dataTransfer.files;
-    if (el?.type === 'image') { actions.choose([id]); place(file, `el.${id}.pic`); return; }
-    if (sec) { actions.addPart('image', actions.spotAt(sec, e.clientX, e.clientY)); place(file, `el.${session.get().ids[0]}.pic`); }
+    const path = e.composedPath(), id = path.find((n) => n.dataset?.el)?.dataset.el, sec = path.find((n) => n.dataset?.sec)?.dataset.sec, el = id && findEl(store.get(), id).el, spot = sec && actions.spotAt(sec, e.clientX, e.clientY);
+    const made = await library.upload(e.dataTransfer.files);
+    if (!made.length) return;
+    if (el?.type === 'image') { actions.choose([id]); put(`el.${id}.pic`, made[0]); return; }
+    if (el?.type === 'slides') { actions.choose([id]); actions.putSlides(id, made); return; }
+    for (const pic of spot ? made : []) { actions.addPart('image', { ...spot }); put(`el.${session.get().ids[0]}.pic`, pic); spot.x += 3; spot.y += 3; }
   });
-  return { choose(path) { spot = path; input.click(); } };
+  return { choose: (path) => library.choose(([id]) => id && put(path, id)), put };
 }

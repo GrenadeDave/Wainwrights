@@ -27,7 +27,7 @@ html[data-room] .bx {
 /* Top bar */
 .bx-bar { grid-area: bar; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 14px; background: var(--bx-panel); border-bottom: 1px solid var(--bx-line); }
 .studio .bx-bar h1 { font-size: 1.1rem; font-weight: 700; }
-.bx-bar h1 + small { color: var(--bx-body); font-size: .9rem; }
+.bx-bar h1 + small { min-width: 148px; color: var(--bx-body); font-size: .9rem; }
 .bx-group { display: flex; align-items: center; gap: 4px; }
 .bx-group.is-end { margin-left: auto; }
 .bx-bar :is(button, select) { min-height: 44px; min-width: 44px; padding: 0 12px; border: 1px solid transparent; border-radius: var(--bx-r); background: none; color: var(--bx-ink); font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
@@ -65,7 +65,7 @@ html[data-room] .bx {
   .bx-tabs { flex-direction: row; padding: 4px; border: solid var(--bx-line); border-width: 1px 0; }
   .bx-tabs button { flex: 1 0 54px; min-height: 52px; padding: 5px 0; font-size: .78rem; }
 }
-@media (max-width: 520px) { .bx-bar .bx-group.is-end { margin-left: 0; width: 100%; justify-content: space-between; } }
+@media (max-width: 520px) { .bx-bar :is([data-find], [data-versions]) span { display: none; } .bx-bar .bx-group.is-end { margin-left: 0; width: 100%; justify-content: space-between; } }
 @media print { .bx { display: none; } }
 /* The Studio themes outline or glow their words to stand out from a picture. The builder sits on plain colour, so it needs neither. */
 html[data-room] .studio .bx, html[data-room] .studio .bx :is(h1, h2, h3) { text-shadow: none; -webkit-text-stroke: 0; }

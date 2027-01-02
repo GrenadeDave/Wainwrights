@@ -1,44 +1,28 @@
 /* Pictures. Each one is shrunk in the browser, which also strips the location a
    phone hides inside a photo, and kept in this browser's own database. The
    design only holds the picture's id. */
-const DB = 'ww-site-builder', STORE = 'pictures', LONGEST = 1600;
-const pictures = new Map();                                 // id -> { blob, url, w, h, ext }
+import { pictureIds } from '../model/pictures.js';
+import { all, drop, keys, put } from './db.js';
 
-function open() {
-  return new Promise((ok, no) => {
-    const r = indexedDB.open(DB, 1);
-    r.onupgradeneeded = () => r.result.createObjectStore(STORE);
-    r.onsuccess = () => ok(r.result);
-    r.onerror = () => no(r.error);
-  });
-}
-async function run(mode, work) {
-  const db = await open();
-  try {
-    return await new Promise((ok, no) => {
-      const tx = db.transaction(STORE, mode), r = work(tx.objectStore(STORE));
-      tx.oncomplete = () => ok(r?.result);
-      tx.onerror = tx.onabort = () => no(tx.error);
-    });
-  } finally { db.close(); }
-}
+const LONGEST = 1600;
+const pictures = new Map();                                 // id -> { blob, url, w, h, ext, name, at }
 
 const EXT = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png' };
-function hold(id, blob, w, h) {
+function hold(id, blob, w, h, name = '', at = 0) {
   const old = pictures.get(id);
   if (old) URL.revokeObjectURL(old.url);
-  pictures.set(id, { blob, w, h, url: URL.createObjectURL(blob), ext: EXT[blob.type] || 'jpg' });
+  pictures.set(id, { blob, w, h, name, at, url: URL.createObjectURL(blob), ext: EXT[blob.type] || 'jpg' });
 }
 const toBlob = (canvas, type, q) => new Promise((ok) => canvas.toBlob(ok, type, q));
 
-async function shrink(file) {
+async function shrink(file, longest = LONGEST, quality = 0.84) {
   const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
-  const scale = Math.min(1, LONGEST / Math.max(bitmap.width, bitmap.height));
+  const scale = Math.min(1, longest / Math.max(bitmap.width, bitmap.height));
   const canvas = Object.assign(document.createElement('canvas'), { width: Math.max(1, Math.round(bitmap.width * scale)), height: Math.max(1, Math.round(bitmap.height * scale)) });
   const pen = canvas.getContext('2d');
   pen.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
-  let blob = await toBlob(canvas, 'image/webp', 0.84);
+  let blob = await toBlob(canvas, 'image/webp', quality);
   if (!blob || blob.type !== 'image/webp') {                // Safari cannot write WebP
     pen.globalCompositeOperation = 'destination-over'; pen.fillStyle = '#fff'; pen.fillRect(0, 0, canvas.width, canvas.height);
     blob = await toBlob(canvas, 'image/jpeg', 0.85);
@@ -50,34 +34,31 @@ async function shrink(file) {
 export async function addPicture(file) {
   const { blob, w, h } = await shrink(file);
   const id = `img-${crypto.getRandomValues(new Uint32Array(2)).join('-')}`;
-  hold(id, blob, w, h);
+  hold(id, blob, w, h, file.name || '', Date.now());
   return { id, saved: await keep(id) };
 }
 async function keep(id) {
-  const { blob, w, h } = pictures.get(id);
-  try { await run('readwrite', (s) => s.put({ blob, w, h }, id)); return true; } catch { return false; }
+  const { blob, w, h, name, at } = pictures.get(id);
+  try { await put('pictures', id, { blob, w, h, name, at }); return true; } catch { return false; }
 }
+/* Makes one picture lighter in place. Returns the bytes saved. */
+export async function lighten(id) {
+  const was = pictures.get(id), { blob, w, h } = await shrink(was.blob, 1200, 0.72);
+  if (blob.size >= was.blob.size) return 0;
+  hold(id, blob, w, h, was.name, was.at);
+  await keep(id);
+  return was.blob.size - blob.size;
+}
+/* Everything ever added here, newest first. */
+export const allPictures = () => [...pictures].map(([id, p]) => ({ id, ...p })).sort((a, b) => b.at - a.at);
+export async function dropPicture(id) { const p = pictures.get(id); if (!p) return; pictures.delete(id); URL.revokeObjectURL(p.url); try { await drop('pictures', id); } catch { /* it was never kept */ } }
 export const getPicture = (id) => pictures.get(id) || null;
 
-export function pictureIds(s) {
-  const found = new Set(), look = (v) => {
-    if (!v || typeof v !== 'object') return;
-    if (typeof v.id === 'string' && v.id.startsWith('img-')) found.add(v.id);
-    Object.values(v).forEach(look);
-  };
-  look(s);
-  return found;
-}
-/* On opening the editor: load what the design uses, drop what nothing uses. */
-export async function loadPictures(s) {
-  const used = pictureIds(s);
+/* On opening the editor. Pictures no design uses stay in the library. */
+export async function loadPictures() {
   try {
-    const keys = await run('readonly', (st) => st.getAllKeys());
-    for (const id of keys) {
-      if (!used.has(id)) { await run('readwrite', (st) => st.delete(id)); continue; }
-      const row = await run('readonly', (st) => st.get(id));
-      if (row) hold(id, row.blob, row.w, row.h);
-    }
+    const [ids, rows] = await Promise.all([keys('pictures'), all('pictures')]);
+    ids.forEach((id, i) => hold(id, rows[i].blob, rows[i].w, rows[i].h, rows[i].name, rows[i].at));
   } catch { /* no database: pictures last until the tab closes */ }
 }
 

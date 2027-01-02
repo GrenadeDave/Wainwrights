@@ -15,6 +15,11 @@ import { boxOf } from '../model/grid.js';
 import { findEl, findSection, getAt, setAt } from '../model/paths.js';
 import { placesOf } from '../model/phone.js';
 import { clone, freshState, idMaker } from '../model/state.js';
+import { keepActions } from './actions/keep.js';
+import { lineActions } from './actions/line.js';
+import { lookActions } from './actions/looks.js';
+import { windowActions } from './actions/windows.js';
+import { siteActions } from './actions/site.js';
 import { colAt, rowAt, tracksOf } from './geometry.js';
 
 export function createActions({ store, session, say, get }) {
@@ -33,6 +38,9 @@ export function createActions({ store, session, say, get }) {
   }
 
   const a = {
+    homeSec, clearSpot,
+    /* Where a new section goes: after the chosen one, else last. */
+    nextSection() { const v = view(), list = s().sections[s().sections[v.page] ? v.page : 'home']; return findSection(s(), v.after || v.sec)?.index + 1 || list.length; },
     undo() { const what = store.undo(); if (what) say(`Undone: ${what}`); },
     redo() { const what = store.redo(); if (what) say(`Redone: ${what}`); },
     /* After a change the chosen things or page may be gone. */
@@ -43,9 +51,9 @@ export function createActions({ store, session, say, get }) {
       if ((d.pages[v.page] && !d.pages[v.page].on) || (!d.pages[v.page] && !d.legal.on)) session.set({ page: 'home', ids: [], sec: null });
     },
 
-    choose(ids) { session.set({ ids, sec: null, typing: null, after: null, arm: null }); },
-    section(id) { session.set({ ids: [], sec: id, typing: null, after: null, arm: null }); },
-    nothing() { session.set({ ids: [], sec: null, typing: null }); },
+    choose(ids) { session.set({ ids, sec: null, typing: null, after: null, arm: null, crop: null }); },
+    section(id) { session.set({ ids: [], sec: id, typing: null, after: null, arm: null, crop: null }); },
+    nothing() { session.set({ ids: [], sec: null, typing: null, crop: null, brush: null, line: false }); },
     page(id) { session.set({ page: id, ids: [], sec: null, typing: null }); },
     panel(id) {
       const v = view();
@@ -56,7 +64,7 @@ export function createActions({ store, session, say, get }) {
     tab(id) { session.set({ tab: id }); },
     addTab(id) { session.set({ add: id }); },
     device(id) { session.set({ device: id, typing: null }); },
-    mode(id) { session.set({ mode: id, ids: [], sec: null, typing: null }); },
+    mode(id) { session.set({ mode: id, ids: [], sec: null, typing: null, crop: null, brush: null, line: false }); },
 
     /* ---- elements ---- */
     addPart(id, at = null) {
@@ -120,7 +128,7 @@ export function createActions({ store, session, say, get }) {
 
     /* ---- sections ---- */
     addSection(id, index = null) {
-      const v = view(), page = s().sections[v.page] ? v.page : 'home', at = index ?? (findSection(s(), v.after || v.sec)?.index + 1 || s().sections[page].length);
+      const v = view(), page = s().sections[v.page] ? v.page : 'home', at = index ?? a.nextSection();
       const made = store.change(`add ${SECTIONS[id].label.toLowerCase()}`, (d) => secs.addSection(d, page, id, at));
       if (!made) { say('This page cannot hold any more sections.'); return; }
       session.set({ page, ids: [], sec: made, typing: null, after: null });
@@ -143,6 +151,7 @@ export function createActions({ store, session, say, get }) {
     themeColours() { store.change('the theme colours', (d) => { for (const k of Object.keys(d.style.own)) d.style.own[k] = ''; }); },
     starter(id) {
       const kit = STARTERS.find((k) => k.id === id);
+      a.safety(`starting from ${kit.label}`);
       store.change(`start from ${kit.label}`, (d) => {
         const next = idMaker(d);
         for (const p of PAGES) { if (!p.fixed) d.pages[p.id].on = kit.pages[p.id]; d.sections[p.id] = (p.id === 'home' ? kit.home : p.start).map((x) => makeSection(x, next, { page: p.label })); }
@@ -154,8 +163,9 @@ export function createActions({ store, session, say, get }) {
       get().canvas.toTop();
       undoable(`${kit.label} is on. Your business details were kept.`);
     },
-    startOver() { store.change('start over', (d) => { Object.assign(d, freshState()); }); session.set({ page: 'home', ids: [], sec: null, panel: 'add' }); undoable('Started over.'); },
-    replace(design) { store.change('open a saved design', (d) => { for (const k of Object.keys(d)) delete d[k]; Object.assign(d, design); }); session.set({ page: 'home', ids: [], sec: null }); undoable('Design opened.'); },
+    startOver() { a.safety('starting over'); store.change('start over', (d) => { Object.assign(d, freshState()); }); session.set({ page: 'home', ids: [], sec: null, panel: 'add' }); undoable('Started over.'); },
+    replace(design, done = 'Design opened.') { store.change('open a saved design', (d) => { for (const k of Object.keys(d)) delete d[k]; Object.assign(d, design); }); session.set({ page: 'home', ids: [], sec: null }); undoable(done); },
   };
-  return a;
+  const kit = { store, session, say, get, a };
+  return Object.assign(a, keepActions(kit), lookActions(kit), siteActions(kit), lineActions(kit), windowActions(kit));
 }

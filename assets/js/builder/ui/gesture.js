@@ -125,7 +125,7 @@ export function createGesture({ root, canvas, store, session, actions, edit, mar
         near.box.y = Math.max(0, near.box.y);
         to = { sec: sec.id, x: near.box.x, y: near.box.y }; marks.show(t, near.box, near.guides);
       },
-      drop: () => { if (to) { if (what.section) actions.addSection(what.section, to.index); else actions.addPart(what.part, to); } },
+      drop: () => { if (to) { if (what.mine) actions.addMine(what.mine, what.section ? { index: to.index } : to); else if (what.section) actions.addSection(what.section, to.index); else actions.addPart(what.part, to); } },
       stop: () => { ghost.hidden = true; root.classList.remove('is-dragging'); },
     });
   }
@@ -149,6 +149,7 @@ export function createGesture({ root, canvas, store, session, actions, edit, mar
   const wordsIn = (node, target) => target.closest?.('[data-edit]') || node.querySelector('[data-edit]');
   site.addEventListener('pointerdown', (e) => {
     if (session.get().mode !== 'edit' || e.button) return;
+    if (session.get().brush) { e.preventDefault(); const id = e.target.closest('[data-el]')?.dataset.el, sec = e.target.closest('[data-sec]')?.dataset.sec; if (sec) actions.paintOn(id && !session.get().brush.sec ? { ids: [id], sec } : { sec }); return; }
     if (session.get().arm) { e.preventDefault(); const { arm } = session.get(), to = takes(arm, e.clientX, e.clientY); if (to) actions.give(arm, to); return; }
     const v = session.get(), head = e.target.closest('.site-head, .site-foot, .legal');
     if (head) { const w = e.target.closest('[data-edit]'); if (w && v.typing !== w.dataset.edit) { e.preventDefault(); edit.begin(w.dataset.edit, { x: e.clientX, y: e.clientY }); } else if (!w) { edit.end(); actions.panel(head.classList.contains('legal') ? 'pages' : 'business'); } return; }
@@ -163,7 +164,7 @@ export function createGesture({ root, canvas, store, session, actions, edit, mar
     if (e.shiftKey) { actions.choose(held ? was.filter((x) => !mine.includes(x)) : [...was, ...mine]); return; }
     const alone = held && was.length === 1, words = wordsIn(node, e.target);
     /* A second click on words that are already chosen starts typing. */
-    e.tapped = () => { if (alone && at.el.type === 'image' && !at.el.pic) actions.picture(`el.${id}.pic`); else if (alone && words && /text|button|faq/.test(at.el.type)) edit.begin(words.dataset.edit, { x: e.clientX, y: e.clientY }); else if (held && at.el.g && was.length > 1 && was.length === mine.length) actions.choose([id]); else if (!held || was.length > 1) actions.choose(mine); };
+    e.tapped = () => { if (alone && at.el.type === 'image' && !at.el.pic) actions.picture(`el.${id}.pic`); else if (alone && words && /text|button|faq|tabs/.test(at.el.type)) edit.begin(words.dataset.edit, { x: e.clientX, y: e.clientY }); else if (held && at.el.g && was.length > 1 && was.length === mine.length) actions.choose([id]); else if (!held || was.length > 1) actions.choose(mine); };
     if (e.pointerType === 'touch' && !held) { const from = e.clientY; addEventListener('pointerup', (u) => { if (Math.abs(u.clientY - from) < 6) actions.choose(mine); }, { once: true }); return; }
     if (!held) actions.choose(mine);
     const job = moving(held ? was : mine);
@@ -175,7 +176,7 @@ export function createGesture({ root, canvas, store, session, actions, edit, mar
     const { el } = findEl(store.get(), node.dataset.el), words = wordsIn(node, e.target);
     if (el.lock) return;
     actions.choose([el.id]);
-    if (words) edit.begin(words.dataset.edit, { x: e.clientX, y: e.clientY }); else if (el.type === 'image') actions.picture(`el.${el.id}.pic`);
+    if (words) edit.begin(words.dataset.edit, { x: e.clientX, y: e.clientY }); else if (el.type === 'image') { if (el.pic) session.set({ crop: el.id }); else actions.picture(`el.${el.id}.pic`); } else if (el.type === 'slides') actions.addSlides(el.id);
   });
   site.addEventListener('focusin', (e) => { const node = e.target.closest('[data-el]'); if (node && e.target === node && session.get().mode === 'edit' && !session.get().ids.includes(node.dataset.el) && node.matches(':focus-visible')) actions.choose([node.dataset.el]); });
   return { bring, lend, resize, stretch };

@@ -5,7 +5,7 @@
    pictures: { 'img-…': { w, h, ext, bytes, url } }                         */
 import { FONT_LICENCE } from '../catalog/fonts.js';
 import { LEGAL } from '../catalog/pages.js';
-import { pagesOn } from '../model/state.js';
+import { pagesOn } from '../model/pages.js';
 import { themeTokens } from '../model/theme.js';
 import { slugify, esc } from '../model/text.js';
 import { documentCss, siteCss } from '../render/css/index.js';
@@ -13,7 +13,7 @@ import { folderContext, singleContext } from '../render/context.js';
 import { markSvg, pageHtml, pageMain, siteFooter, siteHeader, svgUrl } from '../render/page.js';
 import { siteScriptFor } from '../render/site-script.js';
 import { facesUsed } from '../render/used.js';
-import { htmlDocument, pageMeta } from './document.js';
+import { htmlDocument, pageMeta, siteUrl } from './document.js';
 import { estimateText, readmeText } from './notes.js';
 
 const pageIds = (s) => [...pagesOn(s).map((p) => p.id), ...(s.legal.on ? LEGAL.map((p) => p.id) : [])];
@@ -34,12 +34,14 @@ export function buildFiles(s, { fonts = {}, pictures = {}, estimate, design }) {
   const theme = themeTokens(s), text = (v) => new TextEncoder().encode(v), files = [], add = (name, data) => files.push({ name, data: typeof data === 'string' ? text(data) : data });
   const find = (id) => pictures[id] && { ...pictures[id], src: `assets/img/${id}.${pictures[id].ext}` };
   for (const id of pageIds(s)) {
-    const ctx = folderContext(s, id, find);
-    add(id === 'home' ? 'index.html' : ctx.href(id), htmlDocument(s, {
-      meta: pageMeta(s, id), body: pageHtml(ctx),
+    const ctx = folderContext(s, id, find), meta = pageMeta(s, id);
+    add(ctx.href(id), htmlDocument(s, {
+      meta, file: ctx.href(id), image: meta.picture && find(meta.picture.id)?.src, body: pageHtml(ctx),
       head: '<link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">\n<link rel="stylesheet" href="assets/css/site.css">\n<script src="assets/js/site.js" defer></script>',
     }));
   }
+  const at = siteUrl(s);
+  if (at) { add('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pagesOn(s).map((p) => `<url><loc>${esc(at + (p.id === 'home' ? '' : p.file))}</loc></url>`).join('\n')}\n</urlset>\n`); add('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${at}sitemap.xml\n`); }
   add('assets/css/site.css', documentCss(theme) + siteCss(s, theme, (f) => (fonts[f] ? `../fonts/${f}` : '')));
   add('assets/js/site.js', siteScriptFor(s));
   add('assets/img/mark.svg', markSvg(s, theme));

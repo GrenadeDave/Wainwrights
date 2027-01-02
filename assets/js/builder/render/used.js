@@ -2,7 +2,7 @@
 import { FACES, FONTS } from '../catalog/fonts.js';
 import { EFFECTS } from '../catalog/effects/index.js';
 import { runFaces } from '../model/runs.js';
-import { pagesOn } from '../model/state.js';
+import { pagesOn } from '../model/pages.js';
 
 const shown = (s) => pagesOn(s).flatMap((p) => s.sections[p.id]);
 export function facesUsed(s) {

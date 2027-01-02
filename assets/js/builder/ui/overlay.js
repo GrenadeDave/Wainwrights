@@ -34,21 +34,21 @@ export function createOverlay({ root, canvas, store, session, edit, gesture }) {
     const tint = one && ('fill' in st || el.type === 'icon') ? `<label class="bx-dot" title="Colour"><input type="color" data-bind="el.${el.id}.st.${'fill' in st ? 'fill' : 'color'}" aria-label="Colour" value="${paint(theme, st['fill' in st ? 'fill' : 'color']) || theme.ink}"></label>` : '';
     return `<span class="bx-who">${esc(many ? (grouped ? 'Group' : `${all.length} items`) : ELEMENTS[el.type].label)}</span>${text}${tint}
       ${act('panel', `${icon('spark')}Effects`, ['effects'], 'bx-t is-fx', 'aria-label="Effects" title="Effects and animations"')}${many ? tool(grouped ? 'ungroup' : 'group', grouped ? 'ungroup' : 'group', grouped ? 'Ungroup' : 'Group') : ''}
-      ${tool('layer', 'front', 'Bring forward', ['up'])}${tool('layer', 'behind', 'Send back', ['down'])}${tool('duplicate', 'copy', 'Duplicate')}${tool('remove', 'bin', 'Delete')}`;
+      ${one ? tool('brush', 'brush', 'Copy this look onto something', [], Boolean(v.brush)) : ''}${one && el.type === 'image' && el.pic ? tool('crop', 'crop', 'Move or zoom the picture', [el.id]) : ''}${tool('layer', 'front', 'Bring forward', ['up'])}${tool('layer', 'behind', 'Send back', ['down'])}${tool('duplicate', 'copy', 'Duplicate')}${tool('remove', 'bin', 'Delete')}`;
   }
   const put = (el, l, t, w, h) => { el.style.transform = `translate(${Math.round(l)}px,${Math.round(t)}px)`; if (w !== undefined) { el.style.width = `${w}px`; el.style.height = `${h}px`; } };
 
   function place() {
     const v = session.get(), s = store.get(), f = stage.getBoundingClientRect(), h = canvas.host.getBoundingClientRect();
     const nodes = v.mode === 'edit' ? v.ids.map(canvas.elOf).filter(Boolean) : [], rects = nodes.map((n) => n.getBoundingClientRect()).filter((r) => r.width);
-    sel.hidden = tools.hidden = !rects.length;
+    sel.hidden = tools.hidden = !rects.length || Boolean(v.crop);
     frames.innerHTML = rects.length > 1 ? rects.map((r) => `<i style="left:${r.left - f.left}px;top:${r.top - f.top}px;width:${r.width}px;height:${r.height}px"></i>`).join('') : '';
     const at = v.mode === 'edit' && v.sec && findSection(s, v.sec), secEl = at && canvas.secOf(v.sec);
     secbar.hidden = !secEl;
     if (secEl) {
       const r = secEl.getBoundingClientRect();
       put(secbar, h.left - f.left, r.top - f.top, r.width, r.height);
-      morph(secbar, `<div class="bx-sectools">${esc(at.sec.name)}${act('panel', `${icon('spark')}Effects`, ['effects'], 'bx-t is-fx', 'aria-label="Section effects" title="Effects and animations for this section"')}${tool('secMove', 'up', 'Move section up', [-1], false, !at.index)}${tool('secMove', 'down', 'Move section down', [1], false, at.index === at.list.length - 1)}${tool('secCopy', 'copy', 'Duplicate section')}${tool('secRemove', 'bin', 'Delete section')}</div>${act('secBelow', `${icon('plus')} Add a section here`, [], 'bx-below')}<i class="bx-stretch" data-stretch title="Drag to change the height"></i>`);
+      morph(secbar, `<div class="bx-sectools">${esc(at.sec.name)}${act('panel', `${icon('spark')}Effects`, ['effects'], 'bx-t is-fx', 'aria-label="Section effects" title="Effects and animations for this section"')}${tool('line', 'clock', 'Timeline', [], v.line)}${tool('secMove', 'up', 'Move section up', [-1], false, !at.index)}${tool('secMove', 'down', 'Move section down', [1], false, at.index === at.list.length - 1)}${tool('secCopy', 'copy', 'Duplicate section')}${tool('secRemove', 'bin', 'Delete section')}</div>${act('secBelow', `${icon('plus')} Add a section here`, [], 'bx-below')}<i class="bx-stretch" data-stretch title="Drag to change the height"></i>`);
       secbar.firstElementChild.style.top = `${Math.max(6, h.top - r.top + 6)}px`;
     }
     if (!rects.length) return;

@@ -3,8 +3,11 @@
    function so it can be read and checked, then turned into text. */
 import { effectsUsed } from './used.js';
 import { fxEngine } from './fx-engine.js';
+import { pagesOn } from '../model/pages.js';
+import { widgetEngine } from './widget-engine.js';
+import { WIDGETS, widgetsUsed } from './widgets/index.js';
 
-/* global document, window, location, FX */
+/* global document, window, location, FX, WD */
 function siteScript() {
   var site = document.querySelector('.site');
   if (!site) return;
@@ -20,6 +23,7 @@ function siteScript() {
 
   var pages = [].slice.call(site.querySelectorAll('[data-page]'));
   function route() {
+    if (/^#pop-/.test(location.hash)) return;
     var id = decodeURIComponent(location.hash.slice(1)) || 'home', spot = null;
     var page = pages.filter(function (p) { return p.getAttribute('data-page') === id; })[0];
     if (!page) { spot = document.getElementById(id); page = (spot && spot.closest('[data-page]')) || pages[0]; }
@@ -34,18 +38,12 @@ function siteScript() {
 
   fxEngine(site, FX, {}).sync();
 
-  site.querySelectorAll('[data-contact-form]').forEach(function (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var v = function (n) { return form.elements[n].value.trim(); };
-      window.location.href = 'mailto:' + form.getAttribute('data-email') + '?subject=' + encodeURIComponent('Message from ' + v('name')) +
-        '&body=' + encodeURIComponent(v('message') + '\n\nFrom: ' + v('name') + ' <' + v('email') + '>');
-    });
-  });
+  widgetEngine(site, WD, {}).sync();
 }
 /* Effects are written as methods, so "run(el, p, env) {" becomes a function. */
 const asFunction = (fn) => `function ${String(fn)}`;
 export function siteScriptFor(s) {
   const runs = effectsUsed(s).filter((e) => e.run).map((e) => `${e.id}:${asFunction(e.run)}`);
-  return `(function(){\nvar FX={${runs.join(',\n')}};\n${fxEngine}\n(${siteScript})();\n})();\n`;
+  const parts = widgetsUsed(pagesOn(s).flatMap((p) => s.sections[p.id])).map((id) => `${id}:${asFunction(WIDGETS[id].run)}`);
+  return `(function(){\nvar FX={${runs.join(',\n')}};\nvar WD={${parts.join(',\n')}};\n${fxEngine}\n${widgetEngine}\n(${siteScript})();\n})();\n`;
 }

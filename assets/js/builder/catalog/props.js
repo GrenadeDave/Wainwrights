@@ -46,6 +46,10 @@ export const PROPS = {
   form: { button: words('Button words', 'Send message', 40), radius: num('Corners', -1, 60, -1, { unit: 'px' }), panel: flag('On a card', true) },
   faq: { radius: num('Corners', -1, 60, -1, { unit: 'px' }), look: pick('Look', [['cards', 'Cards'], ['lines', 'Lines']]) },
   details: { size: num('Size', 12, 40, 17, { unit: 'px' }), look: pick('Look', [['list', 'List'], ['row', 'In a row']]), color: color('Colour') },
+  slides: { auto: num('Change by itself', 0, 20, 0, { unit: 's' }), fit: pick('Fit', [['cover', 'Fill the frame'], ['contain', 'Show it all']]), radius: num('Corners', -1, 200, -1, { unit: 'px' }), shadow: SHADOW },
+  compare: { start: num('Starts at', 5, 95, 50, { unit: '%' }), left: words('Left label', 'Before', 30), right: words('Right label', 'After', 30), radius: num('Corners', -1, 200, -1, { unit: 'px' }), shadow: SHADOW },
+  tabs: { radius: num('Corners', -1, 60, -1, { unit: 'px' }) },
+  map: { zoom: num('How close', 3, 19, 13), radius: num('Corners', -1, 200, -1, { unit: 'px' }), shadow: SHADOW },
   embed: { radius: num('Corners', -1, 200, -1, { unit: 'px' }) },
 };
 /* These belong to every element. */

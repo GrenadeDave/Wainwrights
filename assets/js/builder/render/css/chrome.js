@@ -18,6 +18,7 @@ export const chromeCss = (t) => `
 .site-foot a{color:${t.footInk};text-decoration:none;display:inline-block;padding:4px 0}.site-foot a:hover{text-decoration:underline}
 .site .site-foot h2{color:${t.footInk};font-family:inherit;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
 .site .foot-name{font-family:var(--head);font-weight:var(--hw);font-size:1.15rem;color:${t.footInk};margin-bottom:8px}.foot-blurb{max-width:44ch}
-.foot-grid{display:grid;gap:26px}@container site (min-width:720px){.foot-grid{grid-template-columns:1.5fr 1fr 1fr;gap:36px}}
+.foot-grid{display:grid;gap:26px}@container site (min-width:720px){.foot-grid{grid-template-columns:1.5fr;grid-auto-columns:1fr;grid-auto-flow:column;gap:36px}}
+.foot-simple,.foot-centred{display:flex;flex-wrap:wrap;gap:10px 34px;align-items:center;justify-content:space-between}.foot-centred{flex-direction:column;text-align:center}:is(.foot-simple,.foot-centred) ul{display:flex;flex-wrap:wrap;gap:4px 22px}.foot-centred ul{justify-content:center}.foot-centred~.foot-base{text-align:center}
 .site .foot-base{margin-top:32px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);font-size:.86rem}
 `;

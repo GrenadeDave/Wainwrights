@@ -36,12 +36,14 @@ import ripple from './ripple.js';
 import confetti from './confetti.js';
 import press from './press.js';
 import parallax from './parallax.js';
+import drive from './drive.js';
+import read from './read.js';
 import aurora from './aurora.js';
 import stars from './stars.js';
 import bubbles from './bubbles.js';
 import dots from './dots.js';
 
-export const EFFECTS = Object.fromEntries([move, fade, zoom, blur, flip, wipe, words, typed, count, glow, shine, beam, float, pulse, spin, wiggle, flow, ticker, magnetic, tilt, lift, grow, fill, spot, zoomin, confirm, ripple, confetti, press, parallax, aurora, stars, bubbles, dots].map((e) => [e.id, e]));
+export const EFFECTS = Object.fromEntries([move, fade, zoom, blur, flip, wipe, words, typed, count, glow, shine, beam, float, pulse, spin, wiggle, flow, ticker, magnetic, tilt, lift, grow, fill, spot, zoomin, confirm, ripple, confetti, press, parallax, drive, read, aurora, stars, bubbles, dots].map((e) => [e.id, e]));
 export const EFFECT_GROUPS = [['hover', 'Under the pointer'], ['click', 'When pressed'], ['loop', 'All the time'], ['enter', 'First time it is seen'], ['scroll', 'While scrolling']];
 export const fitsType = (e, type) => e.group !== 'back' && (!e.for || e.for.includes(type));
 export const effectsFor = (type) => Object.values(EFFECTS).filter((e) => fitsType(e, type));

@@ -51,6 +51,7 @@ export function frameLook(ctx, el) {
   const { st } = el, soft = st.mask === 'fade';
   return css({ 'border-radius': CURVES[st.mask] || (CLIPS[st.mask] || soft ? '' : round(ctx.state, st.radius)), 'clip-path': CLIPS[st.mask], border: CLIPS[st.mask] ? '' : outline(ctx, st), 'box-shadow': soft ? '' : SHADOWS[st.shadow], '-webkit-mask-image': soft && 'radial-gradient(closest-side,#000 45%,transparent)', 'mask-image': soft && 'radial-gradient(closest-side,#000 45%,transparent)' });
 }
+export const boxLook = (ctx, st) => css({ 'border-radius': round(ctx.state, st.radius), 'box-shadow': SHADOWS[st.shadow] });
 export const photoLook = ({ st }) => css({
   'object-fit': st.fit, 'object-position': `${st.px}% ${st.py}%`, transform: st.zoom > 100 && `scale(${st.zoom / 100})`, 'transform-origin': st.zoom > 100 && `${st.px}% ${st.py}%`,
   filter: [st.bright !== 100 && `brightness(${st.bright}%)`, st.contrast !== 100 && `contrast(${st.contrast}%)`, st.sat !== 100 && `saturate(${st.sat}%)`, st.blur && `blur(${st.blur}px)`].filter(Boolean).join(' '),

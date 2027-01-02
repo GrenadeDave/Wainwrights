@@ -19,6 +19,8 @@ export const CANVAS_CSS = `
 .is-edit.is-busy.has-grid .gr::after{opacity:1}
 .is-edit .sec.is-on::after{content:"";position:absolute;inset:0;border:2px solid #2F7DE1;pointer-events:none;z-index:9}
 ::selection{background:rgba(60,140,250,.34)}::highlight(bx-kept){background:rgba(60,140,250,.34)}
+.pin{--view:var(--tall,100vh)}.is-edit .sld *,.is-edit .cmp *,.is-edit .tb-l,.is-edit .tb-p{pointer-events:none}.is-edit .tbs [data-edit]{pointer-events:auto}.is-edit :is(.sl-b,.sl-d){pointer-events:none}
+.is-edit .sec.is-pop{outline:2px dashed #2F7DE1;outline-offset:-2px}.is-edit .sec.is-pop::before{content:"Pop-up";position:absolute;top:8px;right:8px;z-index:5;padding:3px 10px;border-radius:99px;background:#2F7DE1;color:#fff;font:600 13px/1.4 system-ui,sans-serif}
 .bare{padding:120px 24px;text-align:center;font-weight:600}
 .is-edit .site-head,.is-edit .site-foot{cursor:pointer}
 `;

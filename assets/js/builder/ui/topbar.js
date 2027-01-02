@@ -1,6 +1,6 @@
 /* The bar across the top: undo, which page, which device, edit or preview. */
 import { LEGAL } from '../catalog/pages.js';
-import { pagesOn } from '../model/state.js';
+import { pagesOn } from '../model/pages.js';
 import { esc } from '../model/text.js';
 import { SHORTCUTS } from './keys.js';
 
@@ -19,8 +19,10 @@ export function createTopbar({ root, store, session, actions, canvas }) {
     if ('full' in b.dataset) session.set({ full: !session.get().full });
     if ('replay' in b.dataset) canvas.replay();
     if ('keys' in b.dataset) help.showModal();
+    if ('find' in b.dataset) actions.find();
+    if ('versions' in b.dataset) actions.panel('versions');
   });
-  help.addEventListener('click', (e) => { if (e.target === help || e.target.closest('button')) help.close(); });
+  help.addEventListener('click', (e) => { if (e.target === help || e.target.closest('button')) help.close(); if (e.target.closest('[data-round]')) actions.tour(); });
   pages.addEventListener('change', () => actions.page(pages.value));
 
   tabs.addEventListener('click', (e) => { const t = e.target.closest('[data-tab]'); if (t) actions.panel(t.dataset.tab); });

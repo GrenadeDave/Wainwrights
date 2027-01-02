@@ -70,3 +70,5 @@
 @media (forced-colors: active) { .bx-tools, .bx-toast, .bx-view { border: 1px solid CanvasText; } .bx-land, .bx-sel, .bx-guide { border: 1px solid Highlight; } }
 .bx-dot.is-words { position: relative; width: 30px; height: 34px; place-items: center; } .bx-dot.is-words b { box-shadow: 0 1.5px 0 #fff; border-bottom: 5px solid; line-height: 1.15; padding-inline: 2px; } .bx .bx-dot.is-words input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .bx .bx-t.is-fx { display: inline-flex; align-items: center; gap: 5px; margin-inline: 5px; padding: 0 11px 0 8px; background: #FFB45C; color: #10192A; font-size: .92rem; font-weight: 700; } .bx .bx-t.is-fx:hover { background: #FFC67F; }
+/* Drawn here, because some browsers paint their own pale box behind the white words. */
+.bx-tools select { appearance: none; padding-right: 22px; background: #10192A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 7px center / 10px; }

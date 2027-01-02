@@ -3,9 +3,12 @@
    ids     the chosen elements          sec    the chosen section
    typing  address of the words being typed right now
    arm     an effect waiting for a click on what should get it
+   brush   a look waiting for a click on what should get it
+   crop    the picture being moved inside its frame
+   line    the timeline is open
    after   a new section goes below this one */
 export function createSession() {
-  const view = { page: 'home', panel: 'add', ids: [], sec: null, typing: null, tab: 'look', add: 'parts', after: null, arm: null, grid: true, full: false, device: matchMedia('(max-width: 600px)').matches ? 'phone' : 'computer', mode: 'edit' };
+  const view = { page: 'home', panel: 'add', ids: [], sec: null, typing: null, tab: 'look', add: 'parts', pagesTab: 'pages', after: null, arm: null, brush: null, crop: null, line: false, grid: true, full: false, device: matchMedia('(max-width: 600px)').matches ? 'phone' : 'computer', mode: 'edit' };
   const listeners = new Set();
   return {
     get: () => view,

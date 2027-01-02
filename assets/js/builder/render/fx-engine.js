@@ -13,7 +13,7 @@
 export function fxEngine(root, runs, opts) {
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches, mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !calm;
   var live = new Map(), seen = null, NO = function () { return false; };
-  var ENTER = { words: 1, typed: 1, count: 1 }, LATER = { ticker: 1, parallax: 1 };
+  var ENTER = { words: 1, typed: 1, count: 1 }, LATER = { ticker: 1, parallax: 1, drive: 1, read: 1 };
   function start(el, only) {
     var list = JSON.parse(el.getAttribute('data-fx')), stops = [];
     var env = { calm: calm, mouse: mouse, scroller: opts.scroller || null, held: opts.held || NO, off: opts.off || NO, stay: !!opts.stay, skin: el.querySelector('.skin'), move: el.querySelector('.c') };

@@ -4,8 +4,10 @@ import { LEGAL } from '../catalog/pages.js';
 import { PALETTES, SITE_COLORS } from '../catalog/palettes.js';
 import { FONTS } from '../catalog/fonts.js';
 import { CONTENT, GOALS, STYLE_OPTIONS, labelOf } from '../catalog/options.js';
-import { pagesOn, siteName } from '../model/state.js';
+import { siteName } from '../model/state.js';
+import { pagesOn } from '../model/pages.js';
 import { effectsUsed, facesUsed } from '../render/used.js';
+import { formTarget } from '../render/links.js';
 import { money } from '../model/money.js';
 
 const paletteName = (s) => { const own = SITE_COLORS.filter(([k]) => s.style.own[k]).map(([k, name]) => `${name.toLowerCase()} ${s.style.own[k]}`); return `${PALETTES[s.style.palette].label} theme${own.length ? ` with own ${own.join(', ')}` : ''}`; };
@@ -58,7 +60,7 @@ Open index.html to see the site. single-file.html is the whole site in one file.
 - design.json: open this in the builder to carry on editing
 - ESTIMATE.md: the planning estimate
 
-To put it online, upload everything to any web host. No server or build step is needed. The message form opens the visitor's own email app. The privacy and terms pages are starting points, not legal advice.
+To put it online, upload everything to any web host. No server or build step is needed. ${formTarget(s.business.formTo).to ? 'The message form sends straight to you through the form service you chose: send yourself a test message first.' : "The message form opens the visitor's own email app."} The privacy and terms pages are starting points, not legal advice.
 
 Made with the website builder from Wainwright's Handy Studios, wainwrightshandyman.com
 `;

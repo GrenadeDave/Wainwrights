@@ -6,6 +6,10 @@ export const PAGES = [
   { id: 'about',    file: 'about.html',    label: 'About',    on: true,  start: ['title', 'about', 'cta'] },
   { id: 'contact',  file: 'contact.html',  label: 'Contact',  on: true,  start: ['title', 'contact'] },
 ];
+/* Pages people add themselves have ids x1, x2 and so on. */
+export const MAX_EXTRA = 15;
+export const isExtra = (id) => /^x\d{1,3}$/.test(id);
+export const EXTRA_START = ['title', 'words', 'cta'];
 export const PAGE_IDS = PAGES.map((p) => p.id);
 export const pageDef = (id) => PAGES.find((p) => p.id === id);
 

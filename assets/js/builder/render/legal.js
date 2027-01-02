@@ -1,10 +1,15 @@
 /* Starting words for the privacy and terms pages. Both can be edited. */
+import { formTarget } from './links.js';
+import { pagesOn } from '../model/pages.js';
 import { siteName } from '../model/state.js';
 
 export function legalText(s, id) {
   if (s.legal[id].trim()) return s.legal[id];
+  const used = pagesOn(s).flatMap((p) => s.sections[p.id]).flatMap((sec) => sec.els), has = (type) => used.some((e) => e.type === type), sends = has('form') && formTarget(s.business.formTo).to;
+  const others = [has('map') && 'Google Maps', has('embed') && 'YouTube or Vimeo'].filter(Boolean);
+  const outside = `${others.length ? ` Some pages show something from ${others.join(' and ')}, which may set their own cookies.` : ''}${sends ? ` The contact form is delivered by ${new URL(sends).hostname}, which handles the message for us.` : ''}`;
   const name = siteName(s), email = s.business.email.trim() || 'the contact address shown on this site';
-  if (id === 'privacy') return `${name} respects your privacy. This website has no accounts, no advertising trackers and no analytics cookies.
+  if (id === 'privacy') return `${name} respects your privacy. This website has no accounts, no advertising trackers and no analytics cookies of its own.${outside}
 
 If you call, email or use the contact form, we receive only the details you choose to share, such as your name, contact details and message. We use them to answer you and do the work you asked for. We do not sell your details or share them for advertising.
 

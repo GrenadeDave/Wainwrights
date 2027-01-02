@@ -19,12 +19,14 @@ export function moveSection(s, id, index) {
   at.list.splice(to, 0, at.list.splice(at.index, 1)[0]);
   return true;
 }
-export function duplicateSection(s, id) {
-  const at = findSection(s, id), next = idMaker(s), groups = new Map();
-  if (at.list.length >= LIMIT.sections) return null;
-  const copy = { ...clone(at.sec), id: next('s') };
+export const duplicateSection = (s, id) => { const at = findSection(s, id); return putSection(s, at.page, at.sec, at.index + 1); };
+/* A copy of a section, with ids of its own, on any page. */
+export function putSection(s, page, sec, index) {
+  const list = s.sections[page], next = idMaker(s), groups = new Map();
+  if (list.length >= LIMIT.sections) return null;
+  const copy = { ...clone(sec), id: next('s') };
   copy.els = copy.els.map((e) => { if (e.g && !groups.has(e.g)) groups.set(e.g, next('g')); return { ...e, id: next('e'), g: groups.get(e.g) || '' }; });
-  at.list.splice(at.index + 1, 0, copy);
+  list.splice(Math.max(0, Math.min(list.length, index)), 0, copy);
   return copy.id;
 }
 /* Cannot be shorter than what is in it. */

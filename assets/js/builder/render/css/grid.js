@@ -20,7 +20,7 @@ export const gridCss = () => `
 .btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:.45em 1.1em;font-size:clamp(var(--ps,17px),var(--fw,17px),var(--fs,17px));line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s}
 .lb{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-width:0}.lb svg{width:1.25em;height:1.25em;flex:none}
 .pic{overflow:hidden}.m-circle{aspect-ratio:1;max-height:100%;max-width:100%;width:100%;place-self:center}.pic img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.is-shape,.is-image,.is-embed{min-height:0}.s-circle{aspect-ratio:1;max-height:100%;max-width:100%;place-self:center;width:100%}.is-shape .s-line{min-height:2px;align-self:center;height:100%;max-height:100%}
+:is(.is-shape,.is-image,.is-embed,.is-slides,.is-compare,.is-map){min-height:0}.s-circle{aspect-ratio:1;max-height:100%;max-width:100%;place-self:center;width:100%}.is-shape .s-line{min-height:2px;align-self:center;height:100%;max-height:100%}
 .ico svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .vid{width:100%;height:100%;border:0;min-height:200px}
 .frm.is-card{padding:28px;border:1px solid var(--c-line);border-radius:var(--r);background:var(--c-surface)}.field{display:grid;gap:6px;margin-bottom:14px}.field label{font-size:15px;font-weight:600}

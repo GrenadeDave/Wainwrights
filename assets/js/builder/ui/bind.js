@@ -1,5 +1,6 @@
 /* Saves what is changed in any control and runs what any button asks for. Used
    by the side panel and by the toolbar on the page. */
+import { renameHeading } from '../model/pages.js';
 import { findEl, getAt, setAt } from '../model/paths.js';
 
 export function bind(area, { store, session, actions }) {
@@ -7,6 +8,8 @@ export function bind(area, { store, session, actions }) {
   function change(path, value, options) {
     const ids = session.get().ids, part = /^el\.(e\d+)\.(st\..+|op|rot|hide|fx\.\d+\..+)$/.exec(path);
     store.change(options.label, (d) => {
+      const page = /^pages\.(x\d+)\.label$/.exec(path);
+      if (page) renameHeading(d, page[1], value);
       setAt(d, path, value);
       if (!part || ids.length < 2) return;
       const fx = /^fx\.(\d+)\.(.+)$/.exec(part[2]), id = fx && findEl(d, part[1]).el.fx[fx[1]].id;

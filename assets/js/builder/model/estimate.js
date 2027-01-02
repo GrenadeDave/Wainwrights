@@ -1,23 +1,23 @@
 /* The planning estimate. Hours per piece are the Studio's; the rate comes from
    rates.js and the payment terms from plan-terms.js. */
-import { PAGES, pageDef } from '../catalog/pages.js';
+import { pagesOn } from './pages.js';
 import { PLAN_TERMS } from '../catalog/plan-terms.js';
 import { effectsUsed } from '../render/used.js';
 import { plural } from './text.js';
 import { split } from './money.js';
 
-const PAGE_HOURS = { home: 2.5, services: 2, products: 2.5, about: 1, contact: 1.5 };
+const PAGE_HOURS = { home: 2.5, services: 2, products: 2.5, about: 1, contact: 1.5 }, EXTRA_PAGE = 1.5;
 const LEGAL_HOURS = 1, SECTION_HOURS = 0.5, EFFECT_HOURS = 0.25, FREE_EFFECTS = 8;
 const half = (h) => Math.round(h * 2) / 2;
 
 /* Sections beyond the ones a page's own hours already cover: four on Home. */
 export function extraSections(s) {
-  return PAGES.filter((p) => s.pages[p.id].on).reduce((n, p) => n + Math.max(0, s.sections[p.id].filter((x) => x.els.length).length - (p.id === 'home' ? 4 : pageDef(p.id).start.length)), 0);
+  return pagesOn(s).reduce((n, p) => n + Math.max(0, s.sections[p.id].filter((x) => x.els.length).length - (p.id === 'home' ? 4 : p.start.length)), 0);
 }
 
 export function estimate(s, rate) {
   const lines = [], add = (label, hours) => { if (hours > 0) lines.push({ label, hours }); };
-  for (const p of PAGES) if (s.pages[p.id].on) add(p.id === 'home' ? 'Home page' : p.id === 'contact' ? 'Contact page and form' : `${s.pages[p.id].label || p.label} page`, PAGE_HOURS[p.id]);
+  for (const p of pagesOn(s)) add(p.id === 'home' ? 'Home page' : p.id === 'contact' ? 'Contact page and form' : `${p.label || 'Another'} page`, PAGE_HOURS[p.id] ?? EXTRA_PAGE);
   if (s.legal.on) add('Privacy and terms pages', LEGAL_HOURS);
   const extra = extraSections(s), fancy = Math.max(0, effectsUsed(s).length - FREE_EFFECTS);
   add(plural(extra, 'extra section'), extra * SECTION_HOURS);

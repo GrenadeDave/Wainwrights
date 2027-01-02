@@ -5,6 +5,7 @@ import { PARTS } from '../catalog/parts.js';
 import { SECTIONS } from '../catalog/sections/index.js';
 import { boxOf } from '../model/grid.js';
 import { findEl, findSection } from '../model/paths.js';
+import { mine, versions } from '../store/library.js';
 import { getPicture } from '../store/images.js';
 import { createDemos } from './demos.js';
 import { morph } from './morph.js';
@@ -18,9 +19,10 @@ import { finishPanel } from './panels/finish.js';
 import { layersPanel } from './panels/layers.js';
 import { pagesPanel } from './panels/pages.js';
 import { sectionPanel } from './panels/section.js';
+import { versionsPanel } from './panels/versions.js';
 import { stylePanel } from './panels/style.js';
 
-const PANELS = { add: addPanel, effects: effectsPanel, layers: layersPanel, pages: pagesPanel, business: businessPanel, style: stylePanel, estimate: estimatePanel, finish: finishPanel };
+const PANELS = { add: addPanel, effects: effectsPanel, layers: layersPanel, pages: pagesPanel, business: businessPanel, style: stylePanel, estimate: estimatePanel, finish: finishPanel, versions: versionsPanel };
 
 export function createPanels({ root, store, session, actions, canvas, gesture, files, rate }) {
   const panel = root.querySelector('[data-panel]'), demos = createDemos({ panel, store });
@@ -28,7 +30,7 @@ export function createPanels({ root, store, session, actions, canvas, gesture, f
 
   function draw({ jump = false } = {}) {
     const v = session.get(), layers = v.panel === 'layers' && !v.sec, chosen = !layers && (v.ids.length ? elementPanel : v.sec ? sectionPanel : null);
-    const now = chosen ? `${v.ids.join() || v.sec}:${v.tab}` : `${v.panel}:${v.add}`;
+    const now = chosen ? `${v.ids.join() || v.sec}:${v.tab}` : `${v.panel}:${v.add}:${v.pagesTab}`;
     morph(panel, (chosen || PANELS[v.panel])({ state: store.get(), view: v, picture: getPicture, rate }), jump ? null : document.activeElement);
     /* A new effect opens its settings and folds the others away. */
     const fx = [...panel.querySelectorAll('.bx-fxon')];
@@ -45,13 +47,16 @@ export function createPanels({ root, store, session, actions, canvas, gesture, f
   });
   /* Tiles drag with a mouse; on touch the list must scroll, and a tap adds. */
   panel.addEventListener('pointerdown', (e) => {
-    const tile = e.target.closest('[data-part],[data-section],[data-give]');
+    const tile = e.target.closest('[data-part],[data-section],[data-give],[data-mine]');
     if (!tile || e.pointerType === 'touch') return;
     if (tile.dataset.give) { gesture.lend(e, tile.dataset.give); return; }
-    const { part, section } = tile.dataset;
+    const own = tile.dataset.mine && mine.get(tile.dataset.mine), { part, section } = tile.dataset;
+    if (own) { gesture.bring(e, { mine: own.id, section: own.kind === 'section', label: own.name, box: own.els && boxOf(own.els.map((x) => x.f)) }); return; }
     gesture.bring(e, { part, section, label: part ? PARTS[part].label : SECTIONS[section].label, box: part && boxOf(PARTS[part].make().map((x) => x.f)) });
   });
   /* Point at an effect to see it on the thing itself. */
+  panel.addEventListener('change', (e) => { const { version } = e.target.dataset; if (version && e.target.value.trim()) versions.rename(version, e.target.value.trim()); });
+  for (const shelf of [mine, versions]) shelf.subscribe(() => { if (root.dataset.ready !== undefined) draw(); });
   const calm = () => { clearTimeout(timer); canvas.tryOn(null); };
   panel.addEventListener('pointerover', (e) => {
     const small = e.target.closest('[data-try],[data-give]');
@@ -66,9 +71,10 @@ export function createPanels({ root, store, session, actions, canvas, gesture, f
   panel.addEventListener('pointerdown', () => clearTimeout(timer));
   makeSortable(panel, (list, from, to) => actions.stack(list.slice(7), from, to));
 
-  function goTo({ el, sec, panel: name, focus }) {
+  function goTo({ el, sec, panel: name, focus, page }) {
     const at = el ? findEl(store.get(), el) : sec ? findSection(store.get(), sec) : null;
     session.set({ mode: 'edit' });
+    if (page) { actions.page(page); return; }
     if (!at) { actions.panel(name); panel.querySelector(`[data-bind="${focus}"]`)?.focus(); return; }
     actions.page(at.page);
     if (el) { actions.choose([el]); actions.tab('look'); } else actions.section(sec);
