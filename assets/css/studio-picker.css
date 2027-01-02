@@ -12,6 +12,8 @@
 .room-card::before, .room-card::after { content: ''; position: absolute; top: 18px; height: 30px; }
 .room-card::before { left: 18px; width: 64px; background: var(--rm-panel); box-shadow: var(--rm-edge); border-radius: min(var(--rm-r), 10px); }
 .room-card::after { left: 94px; width: 46px; background: var(--rm-btn); border-radius: var(--rm-br); }
+.room-card[data-room="sakura"] { background-size: 120px auto, cover; }
+.room-card[data-room="anime"] { background: linear-gradient(transparent 25%, rgba(255,249,232,.9) 62%), url("../img/studios/themes/anime-meadow.webp") 54% 90% / 260% auto; }
 .room-card b { font: var(--rm-hw) 1.3rem/1.15 var(--rm-head); letter-spacing: var(--rm-ls); text-transform: var(--rm-case); color: var(--rm-ink); }
 .room-card:hover { transform: translateY(-4px); }
 .room-card:focus-visible { outline: 3px solid var(--st-link); outline-offset: 4px; }

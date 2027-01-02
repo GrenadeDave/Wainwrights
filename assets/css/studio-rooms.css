@@ -1,5 +1,5 @@
 /* ==========================================================================
-   The twelve Studio themes: colours and materials only, one block each.
+   The sixteen Studio themes: colours and materials only, one block each.
    Used twice: on <html data-room> to dress the whole page, and on each picker
    card as its own preview. studio-skin.css decides where the colours go.
 
@@ -106,4 +106,39 @@
   --rm-btn: #C6C6C6; --rm-btn-ink: #000; --rm-foot: #002B2B; --rm-bar: #C6C6C6;
   --rm-head: 'Pixelify Sans', 'Courier New', monospace; --rm-hw: 600; --rm-ls: 0; --rm-r: 0; --rm-br: 0;
   --rm-edge: inset 2px 2px 0 #fff, inset -2px -2px 0 #5A5A5A, 0 0 0 1px #111;
+}
+
+/* ---- Four more ---------------------------------------------------------- */
+:is(html, .room-card)[data-room="marble"] {
+  --rm-solid: #0B0B0E; --rm-page: url("../img/studios/themes/marble-black.webp") 0 0 / 1200px 900px;
+  --rm-ink: #FBF4E2; --rm-body: #DDD6C6; --rm-link: #F0CB74; --rm-line: #6E5524;
+  --rm-panel: url("../img/studios/themes/marble-white.webp") 30% 20% / 1200px 900px;
+  --rm-p-ink: #17140E; --rm-p-body: #37332B; --rm-p-link: #6F4C00; --rm-p-line: #CDB277;
+  --rm-btn: linear-gradient(165deg, #FBEDB8, #E0B34C 42%, #C18E2C 62%, #F0CF7C); --rm-btn-ink: #1D1302; --rm-foot: #050506; --rm-bar: rgba(11,11,14,.97);
+  --rm-head: 'Cinzel', 'Times New Roman', serif; --rm-hw: 700; --rm-ls: -.01em; --rm-r: 4px; --rm-br: 4px; --rm-mode: dark;
+  --rm-edge: 0 0 0 2px #D9AE4C, 0 0 0 7px #0B0B0E, 0 0 0 8px #9A7630, 0 22px 44px rgba(0,0,0,.6);
+  --rm-rim: drop-shadow(0 0 1px #F0CB74) drop-shadow(0 0 18px rgba(226,178,76,.45));
+}
+:is(html, .room-card)[data-room="anime"] {
+  --rm-solid: #CBE7EF; --rm-page: url("../img/studios/themes/anime-meadow.webp") 50% 100% / cover;
+  --rm-ink: #2B2117; --rm-body: #392D20; --rm-link: #8A2A12; --rm-line: #B08D5E;
+  --rm-panel: #FFF9E8; --rm-p-link: #256138; --rm-p-line: #E3CFA4;
+  --rm-btn: #C23F26; --rm-btn-ink: #fff; --rm-foot: #24402B; --rm-bar: rgba(255,249,232,.97);
+  --rm-head: 'Kiwi Maru', 'Hiragino Maru Gothic ProN', Georgia, serif; --rm-hw: 500; --rm-ls: -.02em; --rm-r: 255px 18px 225px 18px / 18px 225px 18px 255px; --rm-br: 24px 18px 26px 16px / 18px 26px 16px 24px;
+  --rm-edge: 0 0 0 2px #7A5636, 0 14px 30px rgba(38,58,30,.32);
+}
+:is(html, .room-card)[data-room="sakura"] {
+  --rm-solid: #FBE6E9; --rm-page: url("../img/studios/themes/sakura-branch.webp") 100% 0 / min(600px, 56vw) auto no-repeat, url("../img/studios/themes/sakura-dawn.webp") 50% 100% / cover;
+  --rm-ink: #2B2148; --rm-body: #2F2547; --rm-link: #8F1830; --rm-line: #E0AEBD;
+  --rm-panel: #FFFBF7; --rm-p-line: #EBCBD3; --rm-btn: #BE2B33; --rm-btn-ink: #fff; --rm-foot: #2B2148; --rm-bar: rgba(255,246,246,.96);
+  --rm-head: 'Shippori Mincho', 'Hiragino Mincho ProN', Georgia, serif; --rm-hw: 800; --rm-ls: -.02em; --rm-r: 3px 34px 3px 34px;
+  --rm-edge: 0 0 0 1px #EBC3CD, 0 16px 34px -10px rgba(140,60,90,.3);
+}
+:is(html, .room-card)[data-room="brick"] {
+  --rm-solid: #46211A; --rm-page: radial-gradient(90% 70% at 50% 0%, rgba(255,186,96,.2), transparent 70%), linear-gradient(rgba(20,10,8,.3), rgba(20,10,8,.5)), url("../img/studios/themes/brick.webp") 0 0 / 960px 640px;
+  --rm-ink: #FFF6E6; --rm-body: #FBE9D2; --rm-link: #FFD27A; --rm-line: #A8765F;
+  --rm-panel: #F7F1E4; --rm-p-ink: #1B1E20; --rm-p-body: #3B3E40; --rm-p-link: #0E5A43; --rm-p-line: #CFC5AF;
+  --rm-btn: #0F6B4F; --rm-btn-ink: #fff; --rm-foot: #141617; --rm-bar: rgba(27,30,32,.98);
+  --rm-head: 'Alfa Slab One', Rockwell, Georgia, serif; --rm-hw: 400; --rm-ls: -.005em; --rm-r: 4px; --rm-br: 6px; --rm-mode: dark;
+  --rm-edge: 0 0 0 5px #1F2325, 0 0 0 6px #4B5154, 0 20px 34px rgba(0,0,0,.55);
 }
