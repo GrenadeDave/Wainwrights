@@ -1,0 +1,16 @@
+/* ==========================================================================
+   The door to the Studio — one band, used on index.html and services.html.
+   Same sky ground as studios.html, so the colour change starts here.
+   ========================================================================== */
+.studio-door { background: #76CAF0; border-radius: 32px; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 32px; align-items: end; padding: 0 56px; }
+.studio-door > div { align-self: center; padding: 44px 0; }
+.studio-door h2, .studio-door h3 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); font-weight: 800; color: var(--pine-950); }
+.studio-door p { color: var(--pine-950); max-width: 52ch; margin-bottom: 24px; }
+.studio-door .btn { border-radius: var(--r-pill); font-family: var(--f-cond); font-size: 1.2rem; letter-spacing: .04em; box-shadow: none; }
+.studio-door > img { width: auto; height: 330px; margin-top: 28px; }
+@media (max-width: 640px) {
+  .studio-door { grid-template-columns: 1fr; padding: 0 22px; gap: 0; border-radius: 24px; }
+  .studio-door > div { padding: 30px 0 8px; }
+  .studio-door > img { height: 250px; justify-self: center; margin-top: 16px; }
+}

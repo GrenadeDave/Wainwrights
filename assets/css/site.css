@@ -1258,16 +1258,16 @@ body.header-hidden .dst-panel { top: 20px; }
 /* --------------------------------------------------------------------------
    19. Responsive
    -------------------------------------------------------------------------- */
-/* Header: logo + six links + Customer Login + Call Now + Free Estimate is a
+/* Header: logo + seven links + Customer Login + Call Now + Free Estimate is a
    lot for one row, so it gets a little more width than page content, then
    tightens in stages rather than ever clipping the estimate button. */
 .site-header .wrap { max-width: 1440px; }
+.header-phone:not(.header-login) .hp-label { display: none; }   /* Call Now: phone icon */
 @media (max-width: 1440px) {
-  .header-phone:not(.header-login) .hp-label { display: none; }   /* Call Now: phone icon */
   .nav a { padding-inline: 10px; }
   .nav a::after { left: 10px; right: 10px; }
 }
-@media (max-width: 1240px) {
+@media (max-width: 1280px) {
   .nav { display: none; }
   .nav-toggle { display: inline-flex; }
 }
@@ -1670,7 +1670,7 @@ h2 .soon-tag { font-size: .75rem; position: relative; top: -4px; }
 
 /* "Free Rough Estimate" is longer than the old label: on medium desktops the
    Customer Login link drops to its lock icon (it keeps its aria-label). */
-@media (max-width: 1400px) and (min-width: 1241px) {
+@media (max-width: 1400px) and (min-width: 1281px) {
   .header-login .hp-label { display: none; }
 }
 
